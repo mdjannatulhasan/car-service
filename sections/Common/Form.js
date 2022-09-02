@@ -119,15 +119,29 @@ export const Form = ({ api, method, fields, success, button, columns = 1 }) => {
                         )
                     }
                 })}
+                {button?.colSpan && <GridItem>
+                    {/* submit button */}
+                    <Button type="submit" mt={4} w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }}>
+                        <HStack>
+                            {isLoading && <Spinner size="sm" />}
+                            {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}
+                        </HStack>
+                    </Button>
+                </GridItem>
+                }
             </Grid>
 
             {/* submit button */}
-            <Button type="submit" mt={4} w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }}>
-                <HStack>
-                    {isLoading && <Spinner size="sm" />}
-                    {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}
-                </HStack>
-            </Button>
+            {!button?.colSpan && <GridItem>
+                {/* submit button */}
+                <Button type="submit" mt={4} w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }}>
+                    <HStack>
+                        {isLoading && <Spinner size="sm" />}
+                        {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}
+                    </HStack>
+                </Button>
+            </GridItem>
+            }
         </form>
     )
 }

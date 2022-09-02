@@ -10,16 +10,16 @@ function MyApp({ Component, pageProps }) {
 
     const colors = {
         brand: {
-            900: '#82310c',
-            800: '#a1390b',
-            700: '#cc4902',
-            600: '#ff6600',
-            500: '#ff7f0a',
-            400: '#ff9d32',
-            300: '#ffc26d',
-            200: '#FDF1E9',
-            100: '#fff0d3',
-            50: '#fff8ec',
+            900: '#7e1b10',
+            800: '#9d1e0f',
+            700: '#c62208',
+            600: '#ef3407',
+            500: '#fe4e11',
+            400: '#FF773D',
+            300: '#ffa571',
+            200: '#ffcaa8',
+            100: '#ffe6d4',
+            50: '#fff4ed',
             'btn': '#FF773D'
         },
         linkText: {
