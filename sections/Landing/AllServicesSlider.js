@@ -1,24 +1,25 @@
 import { Box, Container } from '@chakra-ui/react';
 import React from 'react';
-import { Navigation, Pagination } from 'swiper';
+import { Navigation } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import TextBlock from '../../components/atoms/TextBlock';
 import SingleSlideAllService from '../../components/molecules/LandingPage/SingleSlideAllService';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
 import GetServices from '../../hooks/GetServices';
+import TextPrimary from '../../components/atoms/TextPrimary';
 
 const AllServicesSlider = ({ path }) => {
     const { data, isLoading } = GetServices();
     return (
         <Box as='section' py={16} px={{ base: 5, lg: 0 }}>
-            <Container maxW='container.xl' pb={8}>
-                <SectionTitle>Alle våre tjenester</SectionTitle>
+            <Container maxW='container.2xl' pb={8}>
+                <SectionTitle>Alle våre <TextPrimary>tjenester</TextPrimary></SectionTitle>
                 <TextBlock>Les mer eller bestill en av våre tjnester</TextBlock>
                 <Box>
                     <Swiper
                         className='allServiceSlider'
-                        modules={[Pagination, Navigation]}
+                        modules={[Navigation]}
                         spaceBetween={30}
                         slidesPerView={4}
                         speed={800}
@@ -53,7 +54,7 @@ const AllServicesSlider = ({ path }) => {
                                     imageIcon={service?.imageIcon}
                                     sliderTitle={service?.name}
                                     buttonTitle='Les Mer'
-                                    price='$15.99'
+                                    text='Leave the work to a professional dealer and expect a higher selling price than if you sell privately'
                                     url={`/tjenester/${service?.slug}`}
                                     path={path}
                                 />

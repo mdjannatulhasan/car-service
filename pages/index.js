@@ -8,6 +8,7 @@ import { Form } from '../sections/Common/Form'
 import FrontendHeader from '../sections/Common/FrontendHeader'
 import herobg from './../images/hero.png'
 import * as yup from 'yup'
+import AllServicesSlider from '../sections/Landing/AllServicesSlider'
 
 export default function Home() {
     return (
@@ -15,7 +16,7 @@ export default function Home() {
             <Head>
                 <title>Fixbil</title>
             </Head>
-            <Container maxW='container.2xl' py={104} px='50px' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover'>
+            <Container maxW='container.2xl' py={{ base: 16, lg: 104 }} px={{ base: 8, lg: '50px' }} bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover'>
                 <Box color='white'>
                     <HeroTitle>
                         <TextPrimary>Foretrukket verksted</TextPrimary><br />
@@ -33,6 +34,7 @@ export default function Home() {
                         <Flex bg='white' px={4} py={3} alignItems='center'>
                             <Form
                                 columns={5}
+                                columnsSm={2}
                                 fields={{
                                     date: {
                                         colSpan: 1,
@@ -60,7 +62,10 @@ export default function Home() {
                                     },
                                 }}
                                 button={{
-                                    colSpan: 1,
+                                    colSpanLg: 1,
+                                    colSpanMd: 2,
+                                    colSpanSm: 2,
+                                    colSpanBase: 1,
                                     text: "Send",
                                     loadingText: "Sending...",
                                 }}
@@ -69,6 +74,7 @@ export default function Home() {
                     </Flex>
                 </Box>
             </Container>
+            <AllServicesSlider />
         </>
     )
 }

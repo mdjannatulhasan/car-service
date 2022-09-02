@@ -118,7 +118,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
                         )
                     }
                 })}
-                {button?.colSpan && <GridItem>
+                {button?.colSpanBase && <GridItem colSpan={{ base: button.colSpanBase || 1, md: button.colSpanMd || 1, sm: button.colSpanSm || 1, lg: button.colSpanLg || 1, }}>
                     {/* submit button */}
                     <Button type="submit" w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }} height='40px'>
                         <HStack>
@@ -131,7 +131,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
             </Grid>
 
             {/* submit button */}
-            {!button?.colSpan && <GridItem>
+            {!button?.colSpanBase && <GridItem>
                 {/* submit button */}
                 <Button type="submit" mt={4} w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }}>
                     <HStack>

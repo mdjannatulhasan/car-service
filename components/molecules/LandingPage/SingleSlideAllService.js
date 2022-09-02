@@ -4,21 +4,16 @@ import React from 'react';
 import AllServiceSliderTitle from '../../atoms/AllServiceSliderTitle';
 import ToastBox from '../../atoms/ToastBox';
 
-const SingleSlideAllService = ({ percent, imageIcon, sliderTitle, buttonTitle, url, price, color, path }) => {
+const SingleSlideAllService = ({ percent, imageIcon, sliderTitle, buttonTitle, url, text, color, path }) => {
     return (
-        <Box bg='brand.200' p={6} _hover={{ boxShadow: '0 1px 3px 0 rgba(0,0,0,.1)' }}>
+        <Box p={6} boxShadow='0px 4px 12px -3px rgba(0, 0, 0, 0.14), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)' borderRadius={8} textAlign='center'>
             {/* <ToastBox color={color}>{percent}</ToastBox> */}
-            <Link fontSize={18} href={url}><Image src={path ? `${path + imageIcon}` : `${imageIcon}`} alt='el-bil' height='100px' p={2} my={6}></Image></Link>
+            <Link bg='brand.100' display='inline-flex' borderRadius={100} width='80px' height='80px' fontSize={18} href={url}><Image src={path ? `${path + imageIcon}` : `${imageIcon}`} alt='el-bil' p={5} mx='auto'></Image></Link>
             <Link fontSize={18} href={url} _hover={{ textDecoration: 'none' }}><AllServiceSliderTitle>{sliderTitle}</AllServiceSliderTitle></Link>
             <HStack mt={3} fontWeight={700}>
                 {/* <Link fontSize={18} href={url} color='linkText.500'>{buttonTitle}</Link>  */}
-                <Text textDecoration='line-through' color='blackAlpha.600' fontSize={14}>{price}</Text>
+                <Text color='blackAlpha.600' fontWeight={400} fontSize={14}>{text}</Text>
             </HStack>
-            <Box mt={3} textAlign='end'>
-                <Link fontSize={18} href={url}><Button bg='' color='blackAlpha.600' border='1px solid' borderColor='blackAlpha.600' p={3}>
-                    <PlusIcon width={23} />
-                </Button></Link>
-            </Box>
         </Box>
     );
 };
