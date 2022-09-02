@@ -50,7 +50,7 @@
     /* top: 156px; */
     /* bottom: 0; */
     /* background-color: #ff6600; */
-    background-color: #5475E4;
+    background-color: #ffa571;
     color: white;
     height: 40px;
     width: 40px;
@@ -94,14 +94,6 @@
     }
     .reviewSlider {
         background-color: #ffffff !important;
-    }
-    .allServiceSlider .swiper-button-prev{
-        left: unset;
-        right: 50px;
-    }
-    .allServiceSlider .swiper-button-next{
-        left: unset;
-        right: 0px;
     }
 }
 .newSlider1.swiper, .newSlider1 .swiper-wrapper{

@@ -63,7 +63,7 @@ const AllServicesSlider = ({ path }) => {
                     </Swiper>
                 </Box>
                 <Box mt={10}>
-                    <PrimaryButton>All Products</PrimaryButton>
+                    <PrimaryButton>Alle Tjenester</PrimaryButton>
                 </Box>
             </Container>
         </Box>
