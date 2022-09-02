@@ -33,7 +33,7 @@ import axios from "axios"
 /**
  * Exported Component
  */
-export const Form = ({ api, method, fields, success, button, columns = 1 }) => {
+export const Form = ({ api, method, fields, success, button, columns = 1, columnsSm = 1, columnsMd = 1, columnsBase = 1 }) => {
     const toast = useToast()
     const initialValues = {},
         validationRules = {}
@@ -73,7 +73,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1 }) => {
     return (
         <form onSubmit={formik.handleSubmit}>
             {/* render form inputs */}
-            <Grid templateColumns={`repeat(${columns}, 1fr)`} gap={4}>
+            <Grid templateColumns={{ base: `repeat(${columnsBase}, 1fr)`, sm: `repeat(${columnsSm}, 1fr)`, md: `repeat(${columnsMd}, 1fr)`, lg: `repeat(${columns}, 1fr)` }} gap={4}>
                 {Object.entries(fields).map(([key, field]) => {
                     if (field.type == 'radio') {
                         return (
@@ -94,7 +94,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1 }) => {
                         return (
                             <GridItem key={key} colSpan={field.colSpan || 1}>
                                 <FormControl isInvalid={formik.touched[key] && formik.errors[key]}>
-                                    <FormLabel color='sectionText.500'>{field.label}</FormLabel>
+                                    {field.label && <FormLabel color='sectionText.500'>{field?.label}</FormLabel>}
                                     <Textarea
                                         value={value}
                                         // onChange={handleInputChange}
@@ -109,9 +109,8 @@ export const Form = ({ api, method, fields, success, button, columns = 1 }) => {
                         return (
                             <GridItem key={key} colSpan={field.colSpan || 1}>
                                 <FormControl isInvalid={formik.touched[key] && formik.errors[key]}>
-
-                                    <FormLabel color='sectionText.500'>{field.label}</FormLabel>
-                                    <Input type={field.type} {...formik.getFieldProps(key)} />
+                                    {field.label && <FormLabel color='sectionText.500'>{field?.label}</FormLabel>}
+                                    <Input type={field.type} {...formik.getFieldProps(key)} placeholder={field?.placeholder} />
                                     <FormErrorMessage>{formik.errors[key]}</FormErrorMessage>
 
                                 </FormControl>
@@ -121,7 +120,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1 }) => {
                 })}
                 {button?.colSpan && <GridItem>
                     {/* submit button */}
-                    <Button type="submit" mt={4} w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }}>
+                    <Button type="submit" w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }} height='40px'>
                         <HStack>
                             {isLoading && <Spinner size="sm" />}
                             {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}

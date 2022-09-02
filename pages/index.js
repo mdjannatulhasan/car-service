@@ -26,32 +26,46 @@ export default function Home() {
                             Våre bilverksteder i Bergen og omegn utfører reperasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.
                         </TextBlock>
                     </Box>
-                    <Flex>
-                        <Box>
+                    <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }}>
+                        <Box minW='200px' mb={{ base: 5, lg: 0 }}>
                             <PrimaryButton>Bestill Time</PrimaryButton>
                         </Box>
-                        <Form
-                            columns={4}
-                            fields={{
-                                fullName: {
+                        <Flex bg='white' px={4} py={3} alignItems='center'>
+                            <Form
+                                columns={5}
+                                fields={{
+                                    date: {
+                                        colSpan: 1,
+                                        placeholder: "Valg dato",
+                                        type: "text",
+                                        validate: yup.string().required(),
+                                    },
+                                    skiltNummer: {
+                                        colSpan: 1,
+                                        placeholder: "Skilt Nummer",
+                                        type: "text",
+                                        validate: yup.string().required(),
+                                    },
+                                    telefon: {
+                                        colSpan: 1,
+                                        placeholder: "Telefon",
+                                        type: "tel",
+                                        validate: yup.string().required(),
+                                    },
+                                    mail: {
+                                        colSpan: 1,
+                                        placeholder: "Mail",
+                                        type: "email",
+                                        validate: yup.string().required(),
+                                    },
+                                }}
+                                button={{
                                     colSpan: 1,
-                                    label: "Full Name",
-                                    type: "text",
-                                    validate: yup.string().required(),
-                                },
-                                email: {
-                                    colSpan: 1,
-                                    label: "Email",
-                                    type: "email",
-                                    validate: yup.string().email().required(),
-                                },
-                            }}
-                            button={{
-                                colSpan: 1,
-                                text: "Send",
-                                loadingText: "Sending...",
-                            }}
-                        />
+                                    text: "Send",
+                                    loadingText: "Sending...",
+                                }}
+                            />
+                        </Flex>
                     </Flex>
                 </Box>
             </Container>
