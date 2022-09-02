@@ -1,0 +1,133 @@
+/**
+ * Import UI Components
+ */
+import {
+    Button,
+    FormControl,
+    FormErrorMessage,
+    FormLabel,
+    Grid,
+    GridItem,
+    HStack,
+    Input,
+    Radio,
+    RadioGroup,
+    Spinner,
+    Stack,
+    Textarea,
+    useToast,
+} from "@chakra-ui/react"
+
+/**
+ * Import Hooks
+ */
+import { useFormik, Field } from "formik"
+import React, { useState } from "react"
+
+/**
+ * Import Utils
+ */
+import * as yup from 'yup'
+import axios from "axios"
+
+/**
+ * Exported Component
+ */
+export const Form = ({ api, method, fields, success, button, columns = 1 }) => {
+    const toast = useToast()
+    const initialValues = {},
+        validationRules = {}
+
+    // extract initial values and validation rules from props
+    Object.keys(fields).forEach((key) => {
+        initialValues[key] = fields[key].initialValue || ""
+        validationRules[key] = fields[key].validate
+    })
+
+    // chakra for handling radio
+    const [value, setValue] = useState('1')
+
+    // formik for handling forms
+    const [isLoading, setIsLoading] = useState(false)
+    const formik = useFormik({
+        initialValues,
+        validationSchema: yup.object().shape(validationRules),
+        onSubmit: async (data) => {
+            setIsLoading(true)
+            try {
+                await axios({
+                    method: method,
+                    url: api,
+                    data,
+                })
+                if (success.message) toast({ status: "success", title: success.message })
+                if (success.redirect) push(success.redirect)
+            } catch (err) {
+                const errorMessage = err.response?.data?.message || err.message
+                toast({ status: "error", title: errorMessage })
+            }
+            setIsLoading(false)
+        },
+    })
+
+    return (
+        <form onSubmit={formik.handleSubmit}>
+            {/* render form inputs */}
+            <Grid templateColumns={`repeat(${columns}, 1fr)`} gap={4}>
+                {Object.entries(fields).map(([key, field]) => {
+                    if (field.type == 'radio') {
+                        return (
+                            <GridItem key={key} colSpan={field.colSpan || 1}>
+                                <FormControl isInvalid={formik.touched[key] && formik.errors[key]}>
+                                    <FormLabel color='sectionText.500'>{field.label}</FormLabel>
+                                    <RadioGroup onChange={setValue} value={value}>
+                                        <Stack direction='column' color='sectionText.500'>
+                                            {field.radioValues.map((radio, index) =>
+                                                <Radio value={radio.value} id={index} key={index}>{radio.label}</Radio>
+                                            )}
+                                        </Stack>
+                                    </RadioGroup>
+                                </FormControl>
+                            </GridItem>
+                        )
+                    } else if (field.type == 'textarea') {
+                        return (
+                            <GridItem key={key} colSpan={field.colSpan || 1}>
+                                <FormControl isInvalid={formik.touched[key] && formik.errors[key]}>
+                                    <FormLabel color='sectionText.500'>{field.label}</FormLabel>
+                                    <Textarea
+                                        value={value}
+                                        // onChange={handleInputChange}
+                                        placeholder={field.placeholder}
+                                        size='sm'
+                                        borderRadius={6}
+                                    />
+                                </FormControl>
+                            </GridItem>
+                        )
+                    } else {
+                        return (
+                            <GridItem key={key} colSpan={field.colSpan || 1}>
+                                <FormControl isInvalid={formik.touched[key] && formik.errors[key]}>
+
+                                    <FormLabel color='sectionText.500'>{field.label}</FormLabel>
+                                    <Input type={field.type} {...formik.getFieldProps(key)} />
+                                    <FormErrorMessage>{formik.errors[key]}</FormErrorMessage>
+
+                                </FormControl>
+                            </GridItem>
+                        )
+                    }
+                })}
+            </Grid>
+
+            {/* submit button */}
+            <Button type="submit" mt={4} w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }}>
+                <HStack>
+                    {isLoading && <Spinner size="sm" />}
+                    {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}
+                </HStack>
+            </Button>
+        </form>
+    )
+}

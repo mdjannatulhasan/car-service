@@ -1,0 +1,124 @@
+.newSlider .swiper-pagination {
+    bottom: 50% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.newSlider .swiper-pagination::after {
+    content: '';
+    width: 2px;
+    height: 90px;
+    background-color: #fdf2e9;
+    position: absolute;
+    top: 150%;
+    right: 7px;
+
+}
+
+.newSlider .swiper-pagination::before {
+    content: '';
+    width: 2px;
+    height: 90px;
+    background-color: #fdf2e9;
+    position: absolute;
+    bottom: 150%;
+    right: 7px;
+
+}
+
+.newSlider .swiper-pagination .swiper-pagination-bullet {
+    height: 10px;
+    width: 10px;
+}
+
+.newSlider .swiper-wrapper {
+    align-items: flex-end;
+}
+
+
+.allServiceSlider .swiper-wrapper {
+    min-height: 390px !important;
+}
+
+.allServiceSlider .swiper-pagination {
+    text-align: start;
+}
+.allServiceSlider .swiper-horizontal>.swiper-pagination-bullets,.allServiceSlider .swiper-pagination-bullets.swiper-pagination-horizontal{
+    bottom: 15px;
+}
+.allServiceSlider .swiper-pagination .swiper-pagination-bullet {
+    height: 3px;
+    width: 5%;
+    border-radius: 0;
+    margin: 0 0 !important;
+}
+
+.allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
+    top: 156px;
+    /* bottom: 0; */
+    /* background-color: #ff6600; */
+    background-color: #5475E4;
+    color: white;
+    height: 40px;
+    width: 40px;
+    z-index: 100;
+    border-radius: 4px;
+}
+.allServiceSlider .swiper-button-prev::after, .allServiceSlider .swiper-button-next::after,
+.reviewSlider .swiper-button-prev::after, .reviewSlider .swiper-button-next::after{
+    font-size: 16px !important;
+    font-weight: 700;
+}
+
+.reviewSlider  .swiper-button-prev{
+    left: unset;
+    right: 100px;
+}
+.reviewSlider .swiper-button-next{
+    left: unset;
+    right: 50px;
+}
+.reviewSlider .swiper-button-prev, .reviewSlider .swiper-button-next {
+    top: unset;
+    bottom: 25px;
+    /* background-color: #ff6600; */
+    background-color: #5475E4;
+    color: white;
+    height: 40px;
+    width: 40px;
+    z-index: 100;
+    border-radius: 4px;
+}
+
+.singleBlog .blogItemBody:hover .hoverableBorder, .singleBlog .imgWrapper:hover ~ div .hoverableBorder{
+    border-color: #f59460;
+}
+
+
+@media only screen and (max-width: 767px){
+    .allServiceSlider .swiper-pagination .swiper-pagination-bullet {
+        width: 5%;
+    }
+    .reviewSlider .swiper-button-prev, .reviewSlider .swiper-button-next {
+        bottom: 25px;
+    }
+    .reviewSlider {
+        background-color: #ffffff !important;
+    }
+    .allServiceSlider .swiper-pagination {
+        margin-left: 0px;
+    }
+    .allServiceSlider .swiper-button-prev{
+        left: unset;
+        right: 50px;
+    }
+    .allServiceSlider .swiper-button-next{
+        left: unset;
+        right: 0px;
+    }
+}
+.newSlider1.swiper, .newSlider1 .swiper-wrapper{
+    overflow: visible !important;
+}
