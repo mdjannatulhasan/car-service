@@ -42,6 +42,9 @@
     padding: 20px 0;
 }
 
+.swiper-button-disabled{
+    display: none !important;
+}
 
 .allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
     /* top: 156px; */

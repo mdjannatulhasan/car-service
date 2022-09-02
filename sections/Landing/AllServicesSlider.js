@@ -13,8 +13,8 @@ const AllServicesSlider = ({ path }) => {
     const { data, isLoading } = GetServices();
     return (
         <Box as='section' py={16} px={{ base: 5, lg: 0 }}>
-            <Container maxW='container.2xl' pb={8}>
-                <SectionTitle>Alle våre <TextPrimary>tjenester</TextPrimary></SectionTitle>
+            <Container maxW='container.2xl' pb={8} textAlign='center'>
+                <SectionTitle>Utvalgte <TextPrimary>tjenester</TextPrimary></SectionTitle>
                 <TextBlock>Les mer eller bestill en av våre tjnester</TextBlock>
                 <Box>
                     <Swiper
