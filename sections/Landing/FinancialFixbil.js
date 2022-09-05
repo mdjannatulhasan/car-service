@@ -15,7 +15,6 @@ const FinancialFixbil = () => {
                             allerede i dag!</SectionTitle>
                         <Text fontSize={22} color='white' maxW='430px' mt={5} mb={14}>Del opp faktura i 3, 6, 9 eller 12 måneder.
                             Så svare med en gang!</Text>
-
                         <PrimaryButton bg='btn.secondary'>Søk om finansiering</PrimaryButton>
                     </GridItem>
                     <GridItem>

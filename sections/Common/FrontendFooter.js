@@ -6,7 +6,7 @@ import PrimaryButton from '../../components/atoms/PrimaryButton';
 
 const FrontendFooter = () => {
     return (
-        <Box as='footer' bg='#081232' py={16}>
+        <Box as='footer' bg='linear-gradient(163.52deg, #515056 11.42%, #38373C 67.85%);' py={16}>
             <Container maxW='container.xl'>
                 <Grid templateColumns={{ lg: 'repeat(5, 1fr)' }} gap={10}>
                     <GridItem order={{ base: 2, lg: 1 }}>
