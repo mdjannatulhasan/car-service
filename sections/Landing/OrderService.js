@@ -2,7 +2,7 @@ import { Box, Container, Grid, GridItem, Image } from '@chakra-ui/react';
 import React from 'react';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
 import SectionTitle from '../../components/atoms/SectionTitle';
-import IconWithDescription from '../../components/molecules/LandingPage/iconWithDescription';
+import IconWithDescription from '../../components/molecules/LandingPage/IconWithDescription';
 import IconWithTitle from '../../components/molecules/LandingPage/IconWithTitle';
 import car from './../../images/car.svg'
 import carImg from './../../images/carImage.png'
