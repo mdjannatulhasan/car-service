@@ -12,7 +12,7 @@ import TextPrimary from '../../components/atoms/TextPrimary';
 const AllServicesSlider = ({ path }) => {
     const { data, isLoading } = GetServices();
     return (
-        <Box as='section' py={16} px={{ base: 5, lg: 0 }}>
+        <Box as='section' pt={16} pb={12} px={{ base: 5, lg: 0 }}>
             <Container maxW='container.2xl' pb={8} textAlign='center'>
                 <SectionTitle>Utvalgte <TextPrimary>tjenester</TextPrimary></SectionTitle>
                 <TextBlock>Les mer eller bestill en av våre tjnester</TextBlock>

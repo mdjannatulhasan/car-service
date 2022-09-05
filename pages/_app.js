@@ -30,6 +30,9 @@ function MyApp({ Component, pageProps }) {
             500: '#586a8d',
             600: '#909ebb',
             700: '#324770',
+        },
+        btn: {
+            secondary: '#262125'
         }
     }
 

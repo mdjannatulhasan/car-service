@@ -9,6 +9,7 @@ import FrontendHeader from '../sections/Common/FrontendHeader'
 import herobg from './../images/hero.png'
 import * as yup from 'yup'
 import AllServicesSlider from '../sections/Landing/AllServicesSlider'
+import FinancialFixbil from '../sections/Landing/FinancialFixbil'
 
 export default function Home() {
     return (
@@ -75,6 +76,7 @@ export default function Home() {
                 </Box>
             </Container>
             <AllServicesSlider />
+            <FinancialFixbil></FinancialFixbil>
         </>
     )
 }
