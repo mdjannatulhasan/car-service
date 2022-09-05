@@ -10,7 +10,6 @@ const GetServices = () => {
     } = useQuery(["serviceList"], () => {
         return axios.get("/api/services");
     })
-    console.log(isLoading)
     return { data, isLoading };
 };
 

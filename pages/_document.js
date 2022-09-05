@@ -5,7 +5,7 @@ export default function Document() {
         <Html>
             <Head>
                 <link rel="shortcut icon" href='favicon.svg' />
-                <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"></link>
+                <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
             </Head>
             <body>
                 <Main />

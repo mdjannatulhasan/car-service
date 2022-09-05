@@ -3,7 +3,7 @@ import React from 'react';
 
 const SectionTitle = ({ children, color, baseFont, fontLg, textAlign }) => {
     return (
-        <Heading color={color} fontSize={{ base: baseFont || '36px', lg: fontLg || '48px' }} textAlign={textAlign}>
+        <Heading color={color || 'inherit'} fontWeight={600} fontSize={{ base: baseFont || '36px', lg: fontLg || '48px' }} textAlign={textAlign || 'inherit'}>
             {children}
         </Heading>
     );

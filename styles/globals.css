@@ -1,3 +1,6 @@
+body{
+    font-family: 'Lexend', sans-serif;
+}
 .newSlider .swiper-pagination {
     bottom: 50% !important;
     display: flex !important;
@@ -47,9 +50,6 @@
 }
 
 .allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
-    /* top: 156px; */
-    /* bottom: 0; */
-    /* background-color: #ff6600; */
     background-color: #ffa571;
     color: white;
     height: 40px;
@@ -74,7 +74,6 @@
 .reviewSlider .swiper-button-prev, .reviewSlider .swiper-button-next {
     top: unset;
     bottom: 25px;
-    /* background-color: #ff6600; */
     background-color: #5475E4;
     color: white;
     height: 40px;

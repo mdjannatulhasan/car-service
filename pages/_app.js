@@ -45,8 +45,8 @@ function MyApp({ Component, pageProps }) {
             }
         },
         fonts: {
-            heading: `'DM Sans', sans-serif`,
-            body: `'DM Sans', sans-serif`,
+            heading: `'Lexend', sans-serif`,
+            body: `'Lexend', sans-serif`,
         },
     })
     const queryClient = new QueryClient()
