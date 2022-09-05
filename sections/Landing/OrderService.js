@@ -6,12 +6,12 @@ const OrderService = () => {
     return (
         <Box as='section' bg='#F7F7F7' py={16}>
             <Container maxW='container.2xl'>
-                <Grid templateColumns={{ lg: 'repeat(2,1fr)' }}>
+                <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} color='white'>
                     <GridItem bg='linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%);' py={10} px={8}>
                         <SectionTitle fontLg='42px' textAlign='center'>Bestill online</SectionTitle>
                     </GridItem>
-                    <GridItem>
-                        <SectionTitle fontLg='42px'>Bestill online</SectionTitle>
+                    <GridItem bg='linear-gradient(163.52deg, #515056 11.42%, #38373C 67.85%);' py={10} px={8}>
+                        <SectionTitle fontLg='42px' textAlign='center'>Våre tjenester</SectionTitle>
                     </GridItem>
                 </Grid>
             </Container>
