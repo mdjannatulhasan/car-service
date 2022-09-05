@@ -15,6 +15,8 @@ import FrontendFooter from '../sections/Common/FrontendFooter'
 import AboutUs from '../sections/Landing/AboutUs'
 import Testimonial from '../sections/Landing/Testimonial'
 import BrandService from '../sections/Landing/BrandService'
+import SubscriptionLetter from '../sections/Landing/SubscriptionLetter'
+import FAQSection from '../sections/Landing/FAQSection'
 
 export default function Home() {
     return (
@@ -86,6 +88,9 @@ export default function Home() {
             <AboutUs />
             <Testimonial />
             <BrandService />
+            <AllServicesSlider />
+            <SubscriptionLetter />
+            <FAQSection></FAQSection>
 
             <FrontendFooter />
         </>

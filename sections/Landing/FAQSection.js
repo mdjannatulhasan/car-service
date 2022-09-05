@@ -5,7 +5,7 @@ import FAQSingleItem from '../../components/molecules/LandingPage/FAQSingleItem'
 
 const FAQSection = () => {
     return (
-        <Box bg='brand.200' py={10}>
+        <Box py={10}>
             <Container maxW='container.xl'>
                 <SectionTitle>FAQs</SectionTitle>
                 <Accordion allowMultiple mt={9}>
