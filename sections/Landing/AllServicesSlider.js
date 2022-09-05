@@ -16,7 +16,6 @@ const AllServicesSlider = ({ path }) => {
         <Box as='section' pt={16} pb={12} px={{ base: 5, lg: 0 }}>
             <Container maxW='container.2xl' pb={8} textAlign='center'>
                 <SectionTitle>Våre <TextPrimary>tjenester</TextPrimary></SectionTitle>
-                <TextBlock>Les mer eller bestill en av våre tjnester</TextBlock>
                 <Box>
                     <ServicesSlider data={data} isLoading={isLoading} path={path} />
                 </Box>
