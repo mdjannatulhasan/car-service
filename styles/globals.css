@@ -1,6 +1,7 @@
 body{
     font-family: 'Lexend', sans-serif;
 }
+
 .newSlider .swiper-pagination {
     bottom: 50% !important;
     display: flex !important;
