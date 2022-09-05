@@ -14,6 +14,7 @@ import OrderService from '../sections/Landing/OrderService'
 import FrontendFooter from '../sections/Common/FrontendFooter'
 import AboutUs from '../sections/Landing/AboutUs'
 import Testimonial from '../sections/Landing/Testimonial'
+import BrandService from '../sections/Landing/BrandService'
 
 export default function Home() {
     return (
@@ -84,6 +85,7 @@ export default function Home() {
             <OrderService />
             <AboutUs />
             <Testimonial />
+            <BrandService />
 
             <FrontendFooter />
         </>
