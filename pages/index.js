@@ -12,6 +12,8 @@ import AllServicesSlider from '../sections/Landing/AllServicesSlider'
 import FinancialFixbil from '../sections/Landing/FinancialFixbil'
 import OrderService from '../sections/Landing/OrderService'
 import FrontendFooter from '../sections/Common/FrontendFooter'
+import AboutUs from '../sections/Landing/AboutUs'
+import Testimonial from '../sections/Landing/Testimonial'
 
 export default function Home() {
     return (
@@ -80,6 +82,9 @@ export default function Home() {
             <AllServicesSlider />
             <FinancialFixbil />
             <OrderService />
+            <AboutUs />
+            <Testimonial />
+
             <FrontendFooter />
         </>
     )
