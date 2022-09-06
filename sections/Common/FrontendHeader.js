@@ -22,6 +22,7 @@ const FrontendHeader = () => {
                     <Flex justify='space-between' py={2} align='center'>
                         <Button bg='transparent' _hover='transparent' onClick={menuOpen} px={0} minW='100px' justifyContent='left'>{!open && <MenuAlt1Icon width={26} />} {open && <XIcon width={20} />} Menu</Button>
                         <Image alt='' src={fixbilLogo?.src}></Image>
+                        {/* <Box display={{ base: 'none', lg: 'block' }} visibility={open && 'hidden'}><PrimaryButton>Bestill Time</PrimaryButton></Box> */}
                         <Box display={{ base: 'none', lg: 'block' }}><PrimaryButton>Bestill Time</PrimaryButton></Box>
                     </Flex>
                 </Container>
@@ -44,9 +45,9 @@ const FrontendHeader = () => {
                                 </Link>
                                 <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={7} pb={1} fontWeight={600}><Flex justify='space-between' align='center'><Box as='span'>Tjenester</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
                                 </Link>
+                                <Box display={{ base: 'block', lg: '' }}><PrimaryButton display='block'>Bestill Time</PrimaryButton></Box>
                             </GridItem>
                         </Grid>
-                        <Box display={{ base: 'block', lg: 'none' }}><PrimaryButton display='block'>Bestill Time</PrimaryButton></Box>
                     </Container>
                 </Flex>
             </Box>
