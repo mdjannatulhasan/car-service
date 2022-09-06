@@ -9,27 +9,21 @@ const FloatingButton = () => {
         const handleScroll = () => {
             setScrollY(window.scrollY);
         };
-
-        // just trigger this so that the initial state 
-        // is updated as soon as the component is mounted
-        // related: https://stackoverflow.com/a/63408216
         handleScroll();
 
         window.addEventListener("scroll", handleScroll);
         return () => {
             window.removeEventListener("scroll", handleScroll);
         };
-
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     return (
-        <Container position='fixed' maxW='container.2xl' left='50%' transform='translateX(-50%)' width='100%' zIndex={80}>
+        <Container position='fixed' maxW='container.2xl' left='50%' transform='translateX(-50%)' width='100%' zIndex={80} top='100px' textAlign='right'>
             <Menu>
-                <MenuButton bg='white' className='menuBtn'>
-                    <Flex boxShadow='0 0.0625rem 0.375rem rgb(0 0 0 / 16%)' p={2} align='center'>
+                <MenuButton bg='white' className='menuBtn' borderRadius={100}>
+                    <Flex boxShadow='0 0.0625rem 0.375rem rgb(0 0 0 / 16%)' p={2} align='center' borderRadius={100}>
                         <MenuAlt1Icon width={30} />
                         <Box className={`floatingBtnTxt ${scrollY > 10 && 'hideTxt'}`}>
-                            <Text>Menu</Text>
+                            <Text px={3}>Menu</Text>
                         </Box>
                     </Flex>
                 </MenuButton>
