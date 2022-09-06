@@ -24,64 +24,66 @@ export default function Home() {
             <Head>
                 <title>Fixbil</title>
             </Head>
-            <Container maxW='container.2xl' py={{ base: 16, lg: 104 }} px={{ base: 8, lg: '50px' }} bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover'>
-                <Box color='white'>
-                    <HeroTitle>
-                        <TextPrimary>Foretrukket verksted</TextPrimary><br />
-                        i Bergen, Sotra, Askøy & Alver
-                    </HeroTitle>
-                    <Box maxW='450px' fontWeight={500}>
-                        <TextBlock color='white'>
-                            Våre bilverksteder i Bergen og omegn utfører reperasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.
-                        </TextBlock>
-                    </Box>
-                    <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }}>
-                        <Box minW='200px' mb={{ base: 5, lg: 0 }}>
-                            <PrimaryButton>Bestill Time</PrimaryButton>
+            <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover'>
+                <Container maxW='container.2xl' py={{ base: 16, lg: 104 }} px={{ base: 8, lg: '50px' }}>
+                    <Box color='white'>
+                        <HeroTitle>
+                            <TextPrimary>Foretrukket verksted</TextPrimary><br />
+                            i Bergen, Sotra, Askøy & Alver
+                        </HeroTitle>
+                        <Box maxW='450px' fontWeight={500}>
+                            <TextBlock color='white'>
+                                Våre bilverksteder i Bergen og omegn utfører reperasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.
+                            </TextBlock>
                         </Box>
-                        <Flex bg='white' px={4} py={3} alignItems='center'>
-                            <Form
-                                columns={5}
-                                columnsSm={2}
-                                fields={{
-                                    date: {
-                                        colSpan: 1,
-                                        placeholder: "Valg dato",
-                                        type: "text",
-                                        validate: yup.string().required(),
-                                    },
-                                    skiltNummer: {
-                                        colSpan: 1,
-                                        placeholder: "Skilt Nummer",
-                                        type: "text",
-                                        validate: yup.string().required(),
-                                    },
-                                    telefon: {
-                                        colSpan: 1,
-                                        placeholder: "Telefon",
-                                        type: "tel",
-                                        validate: yup.string().required(),
-                                    },
-                                    mail: {
-                                        colSpan: 1,
-                                        placeholder: "Mail",
-                                        type: "email",
-                                        validate: yup.string().required(),
-                                    },
-                                }}
-                                button={{
-                                    colSpanLg: 1,
-                                    colSpanMd: 2,
-                                    colSpanSm: 2,
-                                    colSpanBase: 1,
-                                    text: "Send",
-                                    loadingText: "Sending...",
-                                }}
-                            />
+                        <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }}>
+                            <Box minW='200px' mb={{ base: 5, lg: 0 }}>
+                                <PrimaryButton>Bestill Time</PrimaryButton>
+                            </Box>
+                            <Flex bg='white' px={4} py={3} alignItems='center'>
+                                <Form
+                                    columns={5}
+                                    columnsSm={2}
+                                    fields={{
+                                        date: {
+                                            colSpan: 1,
+                                            placeholder: "Valg dato",
+                                            type: "text",
+                                            validate: yup.string().required(),
+                                        },
+                                        skiltNummer: {
+                                            colSpan: 1,
+                                            placeholder: "Skilt Nummer",
+                                            type: "text",
+                                            validate: yup.string().required(),
+                                        },
+                                        telefon: {
+                                            colSpan: 1,
+                                            placeholder: "Telefon",
+                                            type: "tel",
+                                            validate: yup.string().required(),
+                                        },
+                                        mail: {
+                                            colSpan: 1,
+                                            placeholder: "Mail",
+                                            type: "email",
+                                            validate: yup.string().required(),
+                                        },
+                                    }}
+                                    button={{
+                                        colSpanLg: 1,
+                                        colSpanMd: 2,
+                                        colSpanSm: 2,
+                                        colSpanBase: 1,
+                                        text: "Send",
+                                        loadingText: "Sending...",
+                                    }}
+                                />
+                            </Flex>
                         </Flex>
-                    </Flex>
-                </Box>
-            </Container>
+                    </Box>
+                </Container>
+            </Box>
             <AllServicesSlider />
             <FinancialFixbil />
             <OrderService />
