@@ -1,23 +1,18 @@
 import { Box, Container } from '@chakra-ui/react';
 import React from 'react';
-import { Navigation } from 'swiper';
-import { Swiper, SwiperSlide } from 'swiper/react';
 import SectionTitle from '../../components/atoms/SectionTitle';
-import TextBlock from '../../components/atoms/TextBlock';
-import SingleSlideAllService from '../../components/molecules/LandingPage/SingleSlideAllService';
-import PrimaryButton from '../../components/atoms/PrimaryButton';
-import GetServices from '../../hooks/GetServices';
 import TextPrimary from '../../components/atoms/TextPrimary';
 import ServicesSlider from '../../components/molecules/LandingPage/ServicesSlider';
+import GetWorkshops from '../../hooks/GetWorkshops';
 
 const AllServicesSlider = ({ path }) => {
-    const { data, isLoading } = GetServices();
+    const { data, isLoading } = GetWorkshops();
     return (
         <Box as='section' pt={16} pb={12} px={{ base: 5, lg: 0 }}>
             <Container maxW='container.2xl' pb={8} textAlign='center'>
-                <SectionTitle>Våre <TextPrimary>tjenester</TextPrimary></SectionTitle>
+                <SectionTitle>Våre <TextPrimary>Verksteder</TextPrimary></SectionTitle>
                 <Box mt={8}>
-                    <ServicesSlider data={data} isLoading={isLoading} path={path} />
+                    <ServicesSlider roundedBg='#58F267' data={data} isLoading={isLoading} path={path} />
                 </Box>
             </Container>
         </Box>

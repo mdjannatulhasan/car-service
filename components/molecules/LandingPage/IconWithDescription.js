@@ -5,7 +5,7 @@ const IconWithDescription = ({ imageNew, number, title, desc, connector }) => {
     return (
         <Flex align='center' gap={4} mb={6} position='relative'>
             <Text fontSize='32px' fontWeight={500} color='rgba(255,255,255,.40)'>{number}</Text>
-            <Flex bg='rgba(255,255,255,0.25)' height='70px' width='70px' borderRadius='100px' align='center' justify='center' display={{ base: 'none', lg: 'block' }}>
+            <Flex bg='rgba(255,255,255,0.25)' height='70px' width='70px' borderRadius='100px' align='center' justify='center' display={{ base: 'none', lg: 'flex' }}>
                 <Image alt='/' src={imageNew?.src}></Image>
             </Flex>
             <Box maxW='320px'>

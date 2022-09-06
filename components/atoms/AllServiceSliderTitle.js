@@ -3,7 +3,7 @@ import React from 'react';
 
 const AllServiceSliderTitle = ({ children }) => {
     return (
-        <Heading fontSize={20}>{children}</Heading>
+        <Heading fontSize={20} fontWeight={600}>{children}</Heading>
     );
 };
 

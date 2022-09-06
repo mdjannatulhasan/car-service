@@ -3,7 +3,7 @@ import { Navigation } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SingleSlideAllService from './SingleSlideAllService';
 
-const ServicesSlider = ({ data, isLoading, path }) => {
+const ServicesSlider = ({ data, isLoading, path, roundedBg }) => {
     return (
         <Swiper
             className='allServiceSlider'
@@ -44,7 +44,9 @@ const ServicesSlider = ({ data, isLoading, path }) => {
                         buttonTitle='Les Mer'
                         text='Leave the work to a professional dealer and expect a higher selling price than if you sell privately'
                         url={`/tjenester/${service?.slug}`}
+                        tel={service?.mobile}
                         path={path}
+                        roundedBg={roundedBg}
                     />
                 </SwiperSlide>)
             }

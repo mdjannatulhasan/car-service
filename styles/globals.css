@@ -1,7 +1,24 @@
 body{
     font-family: 'Lexend', sans-serif;
 }
-
+.menuBtn .floatingBtnTxt{
+    max-width: 90px;
+    max-height: 24px;
+    overflow: hidden;
+    transition: max-width 250ms ease-in-out, visibility 0s ease-in-out .2s;
+    visibility: visible;
+}
+.menuBtn:hover .hideTxt{
+    max-width: 90px !important;
+    transition: max-width 250ms ease-in-out, visibility 0s ease-in-out .2s;
+    visibility: visible;
+}
+.menuBtn .hideTxt{
+    max-width: 0;
+    transition: max-width 250ms ease-in-out, visibility 0s ease-in-out 0s;
+    visibility: hidden;
+    overflow: hidden;
+}
 .newSlider .swiper-pagination {
     bottom: 50% !important;
     display: flex !important;
@@ -101,4 +118,7 @@ body{
 }
 form{
     width: 100%;
+}
+.swiper-slide{
+    height: auto !important;
 }

@@ -17,6 +17,7 @@ import Testimonial from '../sections/Landing/Testimonial'
 import BrandService from '../sections/Landing/BrandService'
 import SubscriptionLetter from '../sections/Landing/SubscriptionLetter'
 import FAQSection from '../sections/Landing/FAQSection'
+import FloatingButton from '../components/atoms/FloatingButton'
 
 export default function Home() {
     return (
@@ -24,8 +25,9 @@ export default function Home() {
             <Head>
                 <title>Fixbil</title>
             </Head>
+            <FloatingButton />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover'>
-                <Container maxW='container.2xl' py={{ base: 16, lg: 104 }} px={{ base: 8, lg: '50px' }}>
+                <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <Box color='white'>
                         <HeroTitle>
                             <TextPrimary>Foretrukket verksted</TextPrimary><br />
@@ -40,7 +42,7 @@ export default function Home() {
                             <Box minW='200px' mb={{ base: 5, lg: 0 }}>
                                 <PrimaryButton>Bestill Time</PrimaryButton>
                             </Box>
-                            <Flex bg='white' px={4} py={3} alignItems='center'>
+                            <Flex bg='white' px={4} py={3} alignItems='center' color='#000000'>
                                 <Form
                                     columns={5}
                                     columnsSm={2}
@@ -49,25 +51,25 @@ export default function Home() {
                                             colSpan: 1,
                                             placeholder: "Valg dato",
                                             type: "text",
-                                            validate: yup.string().required(),
+                                            validate: yup.string().required('*obligatorisk'),
                                         },
                                         skiltNummer: {
                                             colSpan: 1,
                                             placeholder: "Skilt Nummer",
                                             type: "text",
-                                            validate: yup.string().required(),
+                                            validate: yup.string().required('*obligatorisk'),
                                         },
                                         telefon: {
                                             colSpan: 1,
                                             placeholder: "Telefon",
                                             type: "tel",
-                                            validate: yup.string().required(),
+                                            validate: yup.string().required('*obligatorisk'),
                                         },
                                         mail: {
                                             colSpan: 1,
                                             placeholder: "Mail",
                                             type: "email",
-                                            validate: yup.string().required(),
+                                            validate: yup.string().email('Vennligst legg til en gyldig e-post').required('*obligatorisk'),
                                         },
                                     }}
                                     button={{
