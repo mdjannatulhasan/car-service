@@ -17,21 +17,21 @@ const FrontendHeader = () => {
     return (
         <>
             <FloatingButton />
-            <Box position='relative'>
-                <Container maxW='container.2xl' >
+            <Box position='fixed' top={0} left={0} right={0} bg='white' zIndex={90}>
+                <Container maxW='container.2xl' position='relative' zIndex={100} bg='white'>
                     <Flex justify='space-between' py={2} align='center'>
-                        <Button bg='transparent' _hover='transparent' onClick={menuOpen} px={0}>{!open && <MenuAlt1Icon width={26} />} {open && <XIcon width={20} />} Menu</Button>
+                        <Button bg='transparent' _hover='transparent' onClick={menuOpen} px={0} minW='100px' justifyContent='left'>{!open && <MenuAlt1Icon width={26} />} {open && <XIcon width={20} />} Menu</Button>
                         <Image alt='' src={fixbilLogo?.src}></Image>
-                        <Box><PrimaryButton>Bestill Time</PrimaryButton></Box>
+                        <Box display={{ base: 'none', lg: 'block' }}><PrimaryButton>Bestill Time</PrimaryButton></Box>
                     </Flex>
                 </Container>
-                <Flex position='absolute' bg='white' left={0} right={0} zIndex='90' height={!open ? '0px' : '550px'} overflow='hidden' transition='all 250ms ease-in' boxShadow='0 5px 0.375rem rgb(0 0 0 / 10%)' align='center'>
+                <Flex position='absolute' bg='white' left={0} right={0} zIndex='90' top={!open ? '-500px' : '100%'} overflow='hidden' transition='all 250ms ease-in' boxShadow='0 5px 0.375rem rgb(0 0 0 / 10%)' align='center'>
                     <Container maxW='container.2xl' py={{ base: 10, lg: 16 }}>
-                        <Grid templateColumns='repeat(2,1fr)' gap={16}>
+                        <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={{ lg: 16 }}>
                             <GridItem>
                                 <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={5} pb={1} fontWeight={600}><Flex justify='space-between' align='center'><Box as='span'>Tjenester</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
                                 </Link>
-                                <Grid templateColumns='repeat(2,1fr)' gap={2}>
+                                <Grid templateColumns='repeat(2,1fr)' gap={2} display={{ base: 'none', lg: 'grid' }}>
                                     {servicesData?.data.map(service => <Link key={service?.id} href={`/tjenester/${service?.slug}`} fontSize={18} _hover={{ textDecoration: 'none', color: 'brand.500' }}>{service?.name}</Link>)}
                                 </Grid>
                             </GridItem>
@@ -46,6 +46,7 @@ const FrontendHeader = () => {
                                 </Link>
                             </GridItem>
                         </Grid>
+                        <Box display={{ base: 'block', lg: 'none' }}><PrimaryButton display='block'>Bestill Time</PrimaryButton></Box>
                     </Container>
                 </Flex>
             </Box>
