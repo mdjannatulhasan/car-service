@@ -3,7 +3,7 @@ import React from 'react';
 
 const TextBlock = ({ children, pt, pb, fontSize, color }) => {
     return (
-        <Text fontSize={fontSize || 18} pt={pt || 5} pb={pb || 10} color={color || '#586a8d'} textTransform='inherit'>
+        <Text fontSize={{ base: 16, lg: fontSize || 18 }} pt={pt || 5} pb={pb || 10} color={color || '#586a8d'} textTransform='inherit'>
             {children}
         </Text>
     );

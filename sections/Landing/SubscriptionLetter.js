@@ -12,7 +12,7 @@ const SubscriptionLetter = () => {
             <Container maxW='container.2xl'>
                 <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={16} alignItems='center'>
                     <GridItem>
-                        <SectionTitle textAlign='center'>Join our <TextPrimary>customer club</TextPrimary></SectionTitle>
+                        <SectionTitle>Join our <TextPrimary>customer club</TextPrimary></SectionTitle>
                         <Text mt={3} fontSize={18} fontWeight={300} pb={10}>We regularly give out gift vouchers, prizes and competitions</Text>
                         <Image alt='' src={joinus?.src}></Image>
                     </GridItem>

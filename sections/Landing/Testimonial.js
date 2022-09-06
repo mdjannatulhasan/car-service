@@ -9,7 +9,7 @@ const Testimonial = () => {
         <Box as='section' py={16}>
             <Container maxW='container.2xl'>
                 <SectionTitle textAlign='center'>Fornøyde <TextPrimary>kunder</TextPrimary></SectionTitle>
-                <Grid templateColumns={{ lg: 'repeat(4,1fr)' }} gap={5} mt={8}>
+                <Grid templateColumns={{ sm: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} gap={5} mt={8}>
                     <TestimonialColumn
                         mb={5}
                         name='Erik Madsen'

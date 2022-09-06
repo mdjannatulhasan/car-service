@@ -8,7 +8,7 @@ const FAQSingleItem = ({ query, answer }) => {
             {({ isExpanded }) => (<>
                 <Box>
                     <AccordionButton>
-                        <Box color={isExpanded ? 'brand.400' : 'inherit'} flex='1' textAlign='left' fontSize={20} fontWeight={700}>
+                        <Box color={isExpanded ? 'brand.400' : 'inherit'} flex='1' textAlign='left' fontSize={20} fontWeight={500}>
                             {query}
                         </Box>
                         <AccordionIcon />

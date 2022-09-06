@@ -10,7 +10,7 @@ const FinancialFixbil = () => {
             <Container maxW='container.2xl'>
                 <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} background={{ lg: `url(${fixbilFinance.src})` }} backgroundRepeat={{ lg: 'no-repeat' }} backgroundSize={{ lg: 'contain' }} backgroundPosition={{ lg: 'bottom right' }}>
                     <GridItem pb={20}>
-                        <SectionTitle fontLg='42px' color='white'>Søk om betalingsutsettelse
+                        <SectionTitle fontLg='42px' baseFont={32} color='white'>Søk om betalingsutsettelse
                             gjennom Fixbil finansiering
                             allerede i dag!</SectionTitle>
                         <Text fontSize={22} color='white' maxW='430px' mt={5} mb={14}>Del opp faktura i 3, 6, 9 eller 12 måneder.
