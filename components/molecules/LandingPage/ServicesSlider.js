@@ -38,7 +38,7 @@ const ServicesSlider = ({ data, isLoading, path, roundedBg }) => {
 
             {
                 isLoading || data?.data.map(service => <SwiperSlide key={service?.id}>
-                    <SingleWorkshopSlider
+                    <SingleSlideAllService
                         percent='10%'
                         imageIcon={service?.imageIcon}
                         sliderTitle={service?.name}

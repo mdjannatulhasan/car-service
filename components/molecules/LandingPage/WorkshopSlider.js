@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigation } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SingleSlideAllService from './SingleSlideAllService';
+import SingleWorkshopSlider from './SingleWorkshopSlider';
 
 const WorkshopSlider = ({ workshopData, isLoading, path, roundedBg }) => {
     return (
@@ -37,13 +38,13 @@ const WorkshopSlider = ({ workshopData, isLoading, path, roundedBg }) => {
 
             {
                 isLoading || workshopData?.data.map(service => <SwiperSlide key={service?.id}>
-                    <SingleSlideAllService
+                    <SingleWorkshopSlider
                         percent='10%'
                         imageIcon={service?.imageIcon}
                         sliderTitle={service?.name}
                         buttonTitle='Les Mer'
                         text='Leave the work to a professional dealer and expect a higher selling price than if you sell privately'
-                        url={`/tjenester/${service?.slug}`}
+                        url={`/verksteder/${service?.slug}`}
                         tel={service?.mobile}
                         path={path}
                         roundedBg={roundedBg}
