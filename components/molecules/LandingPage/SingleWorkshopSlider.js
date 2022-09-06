@@ -1,16 +1,17 @@
-import { Box, Flex, Image, Link, Text } from '@chakra-ui/react';
+import { Box, HStack, Image, Link, Text } from '@chakra-ui/react';
 import React from 'react';
-import ServiceSlideTitle from '../../atoms/ServiceSlideTitle';
-import imgPlaceholder from './../../../images/placeholder-playing-tennis.png';
+import AllServiceSliderTitle from '../../atoms/AllServiceSliderTitle';
 
-const SingleWorkshopSlider = ({ svg, sliderItemTitle, sliderItemText, path, slug }) => {
+const SingleWorkshopSlider = ({ imageIcon, sliderTitle, url, text, path, roundedBg, tel }) => {
     return (
-        <Box as={Flex} alignItems='flex-end'>
-            <Box width='100%' as={Flex} flexDirection='column' justifyContent='flex-end' bgColor='white' bgSize='cover' px={8} py={14} _hover={{ bg: `url(${imgPlaceholder.src})`, bgSize: 'cover', cursor: 'pointer' }} boxShadow='0 2.4rem 4.8rem rgb(0 0 0 / 8%)' borderRadius={6}>
-                <Link href={`/tjenester/${slug}`} _hover={{}}><Image src={path ? path + svg : svg} alt='' boxSize='90px' mb={1}></Image>
-                    <ServiceSlideTitle color='inherit'>{sliderItemTitle}</ServiceSlideTitle></Link>
-                {/* <Text color='white' pt={2} fontWeight={500}>{sliderItemText}</Text> */}
-            </Box>
+        <Box p={6} boxShadow='0px 4px 12px -3px rgba(0, 0, 0, 0.14), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)' borderRadius={8} textAlign='center' height='100%' display='flex' flexDirection='column' justifyContent='center' alignItems='center'>
+            {/* <ToastBox color={color}>{percent}</ToastBox> */}
+            <Link bg={roundedBg || 'brand.100'} display='inline-flex' borderRadius={100} width='80px' height='80px' fontSize={18} href={tel ? `tel:${tel}` : url}><Image src={path ? `${path + imageIcon}` : `${imageIcon}`} alt='el-bil' p={5} mx='auto'></Image></Link>
+            <Link fontSize={18} href={url} _hover={{ textDecoration: 'none' }} mt={4} display='block'><AllServiceSliderTitle>{sliderTitle}</AllServiceSliderTitle></Link>
+            <HStack mt={3}>
+                {/* <Link fontSize={18} href={url} color='linkText.500'>{buttonTitle}</Link>  */}
+                <Text fontWeight={300}>{text}</Text>
+            </HStack>
         </Box>
     );
 };

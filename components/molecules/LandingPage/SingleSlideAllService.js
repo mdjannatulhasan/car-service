@@ -2,7 +2,6 @@ import { Box, Button, HStack, Image, Link, Text } from '@chakra-ui/react';
 import { PlusIcon } from '@heroicons/react/solid';
 import React from 'react';
 import AllServiceSliderTitle from '../../atoms/AllServiceSliderTitle';
-import ToastBox from '../../atoms/ToastBox';
 
 const SingleSlideAllService = ({ imageIcon, sliderTitle, url, text, path, roundedBg, tel }) => {
     return (

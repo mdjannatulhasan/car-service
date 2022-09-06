@@ -4,13 +4,13 @@ import axios from 'axios';
 
 const GetWorkshops = () => {
     const {
-        isLoading,
-        data,
+        isLoading: workshopLoading,
+        data: workshopData,
         error
-    } = useQuery(["serviceList"], () => {
+    } = useQuery(["workshopList"], () => {
         return axios.get("/api/workshops");
     })
-    return { data, isLoading };
+    return { workshopData, workshopLoading };
 };
 
 export default GetWorkshops;

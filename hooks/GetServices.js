@@ -5,12 +5,12 @@ import axios from 'axios';
 const GetServices = () => {
     const {
         isLoading,
-        data,
+        data: servicesData,
         error
     } = useQuery(["serviceList"], () => {
         return axios.get("/api/services");
     })
-    return { data, isLoading };
+    return { servicesData, isLoading };
 };
 
 export default GetServices;

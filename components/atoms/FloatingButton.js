@@ -22,7 +22,6 @@ const FloatingButton = () => {
 
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
-    console.log(scrollY)
     return (
         <Container position='fixed' maxW='container.2xl' left='50%' transform='translateX(-50%)' width='100%' zIndex={80}>
             <Menu>

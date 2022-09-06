@@ -11,14 +11,14 @@ import TextPrimary from '../../components/atoms/TextPrimary';
 import ServicesSlider from '../../components/molecules/LandingPage/ServicesSlider';
 
 const FeaturedServices = ({ path }) => {
-    const { data, isLoading } = GetServices();
+    const { servicesData, isLoading } = GetServices();
     return (
         <Box as='section' pt={16} pb={12} px={{ base: 5, lg: 0 }}>
             <Container maxW='container.2xl' pb={8} textAlign='center'>
                 <SectionTitle>Utvalgte <TextPrimary>tjenester</TextPrimary></SectionTitle>
                 <TextBlock>Les mer eller bestill en av våre tjnester</TextBlock>
                 <Box>
-                    <ServicesSlider data={data} isLoading={isLoading} path={path} />
+                    <ServicesSlider data={servicesData} isLoading={isLoading} path={path} />
                 </Box>
                 <Box mt={10}>
                     <PrimaryButton>Alle Tjenester</PrimaryButton>

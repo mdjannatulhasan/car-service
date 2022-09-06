@@ -18,6 +18,7 @@ import BrandService from '../sections/Landing/BrandService'
 import SubscriptionLetter from '../sections/Landing/SubscriptionLetter'
 import FAQSection from '../sections/Landing/FAQSection'
 import FloatingButton from '../components/atoms/FloatingButton'
+import FeaturedServices from '../sections/Landing/FeaturedServices'
 
 export default function Home() {
     return (
@@ -86,7 +87,7 @@ export default function Home() {
                     </Box>
                 </Container>
             </Box>
-            <AllServicesSlider />
+            <FeaturedServices />
             <FinancialFixbil />
             <OrderService />
             <AboutUs />

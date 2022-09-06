@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigation } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SingleSlideAllService from './SingleSlideAllService';
+import SingleWorkshopSlider from './SingleWorkshopSlider';
 
 const ServicesSlider = ({ data, isLoading, path, roundedBg }) => {
     return (
@@ -37,7 +38,7 @@ const ServicesSlider = ({ data, isLoading, path, roundedBg }) => {
 
             {
                 isLoading || data?.data.map(service => <SwiperSlide key={service?.id}>
-                    <SingleSlideAllService
+                    <SingleWorkshopSlider
                         percent='10%'
                         imageIcon={service?.imageIcon}
                         sliderTitle={service?.name}
