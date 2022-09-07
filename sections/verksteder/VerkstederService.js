@@ -10,7 +10,7 @@ const VerkstederService = () => {
         <Box as='section' bg='#f7f7f7' py={16}>
             <Container maxW='container.2xl'>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
-                    <GridItem colSpan={{ lg: 2 }}>
+                    <GridItem colSpan={{ lg: 2 }} mb={{ base: 4, lg: 0 }}>
                         <ImagwWithOrangeShape imageSec={brandService} />
                     </GridItem>
                     <GridItem colSpan={{ lg: 3 }}>
