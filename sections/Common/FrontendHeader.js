@@ -23,7 +23,7 @@ const FrontendHeader = () => {
                 <Container maxW='container.2xl' position='relative' zIndex={100} bg='white'>
                     <Flex justify='space-between' py={2} align='center'>
                         <Button bg='transparent' _hover='transparent' onClick={menuOpen} px={0} minW='100px' justifyContent='left'>{!open && <MenuAlt1Icon width={26} />} {open && <XIcon width={20} />} Menu</Button>
-                        <Image alt='' src={fixbilLogo?.src}></Image>
+                        <Link href='/'><Image alt='' src={fixbilLogo?.src}></Image></Link>
                         {/* <Box display={{ base: 'none', lg: 'block' }} visibility={open && 'hidden'}><PrimaryButton>Bestill Time</PrimaryButton></Box> */}
                         <Box display={{ base: 'none', lg: 'block' }}><PrimaryButton>Bestill Time</PrimaryButton></Box>
                     </Flex>
