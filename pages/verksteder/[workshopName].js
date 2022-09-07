@@ -89,7 +89,7 @@ export default function Home() {
             <VerkstederService />
             <AboutUs />
             <Testimonial />
-            <AllServicesSlider />
+            <AllServicesSlider path='../' />
             <FrontendFooter />
         </>
     )
