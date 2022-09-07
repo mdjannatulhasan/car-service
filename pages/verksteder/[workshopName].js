@@ -83,10 +83,10 @@ export default function Home() {
                     </VStack>
                 </Container>
             </Box>
+            <VerkstederService />
             <FeaturedServices />
             <EUKontroll />
             <FinancialFixbil />
-            <VerkstederService />
             <AboutUs />
             <Testimonial />
             <AllServicesSlider path='../' />
