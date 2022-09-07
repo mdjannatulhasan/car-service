@@ -34,7 +34,7 @@ export default function Home() {
                             Velkommen til ditt lokale bilverksted i Arna
                         </HeroTitle>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }} maxW='850px'>
-                            <Flex bg='white' px={4} py={3} alignItems='center' color='#000000'>
+                            <Flex bg='white' px={4} py={3} alignItems='center' color='#000000' borderRadius={4}>
                                 <Form
                                     columns={5}
                                     columnsSm={2}
