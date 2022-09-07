@@ -23,7 +23,7 @@ const FrontendFooter = () => {
                         <Text color='#b0bace' mt={7}>Fixbil tilbyr verkstedstjenester til konkurransedyktige priser. Våre bilverksteder i Bergen og omegn utfører reparasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.</Text>
                     </GridItem>
                     <GridItem order={{ base: 2, lg: 1 }}>
-                        <VStack spacing={7} align={{ base: 'center', lg: 'flex-start' }}>
+                        <VStack spacing={7} align={{ lg: 'flex-start' }}>
                             <FooterColumnTitle>Tjenester</FooterColumnTitle>
                             <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={2}>
                                 {servicesData?.data.map(service => <GridItem key={service?.id}><FooterLink>{service?.name}</FooterLink></GridItem>)}
@@ -31,7 +31,7 @@ const FrontendFooter = () => {
                         </VStack>
                     </GridItem>
                     <GridItem order={{ base: 3, lg: 2 }}>
-                        <VStack spacing={7} align={{ base: 'center', lg: 'flex-start' }}>
+                        <VStack spacing={7} align={{ lg: 'flex-start' }}>
                             <FooterColumnTitle>Verksteder</FooterColumnTitle>
                             <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={2}>
                                 {workshopData?.data.map(service => <GridItem key={service?.id}><FooterLink>{service?.name}</FooterLink></GridItem>)}
@@ -40,7 +40,7 @@ const FrontendFooter = () => {
                     </GridItem>
                 </Grid>
             </Container>
-            <Container maxW='container.2xl' textAlign='center' pb={4} pt={9}>
+            <Container maxW='container.2xl' textAlign={{ lg: 'center' }} pb={4} pt={9}>
                 <Text fontSize={14} color='#b0bace'>2022 © Fixbil - Alle rettigheter forbeholdt.</Text>
             </Container>
         </Box>
