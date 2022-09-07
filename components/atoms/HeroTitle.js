@@ -3,7 +3,7 @@ import React from 'react';
 
 const HeroTitle = ({ children }) => {
     return (
-        <Heading fontSize={{ base: 40, lg: 48 }} lineHeight='1.1em'>
+        <Heading fontSize={{ base: 40, lg: 48 }} lineHeight='1.3em'>
             {children}
         </Heading>
     );
