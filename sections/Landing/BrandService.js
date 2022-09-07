@@ -22,7 +22,7 @@ const BrandService = () => {
                         <SectionText300>
                             Frittstående verksteder som Fixbil gir deg valget mellom bilprodusentens originaldeler og identiske deler som har minst samme kvalitet til lavere pris. Dersom du fremdeles har gjeldende nybilgaranti, så ivaretas denne når Fixbil foretar service eller reparasjoner på din bil.
                         </SectionText300>
-                        <Grid templateColumns={{ base: 'repeat(2,1fr)' }} mt={8} gap={6} maxW='500px' mb={10}>
+                        <Grid templateColumns={{ base: 'repeat(1,1fr)', sm: 'repeat(2,1fr)' }} mt={8} gap={6} maxW='500px' mb={10}>
                             <GridItem><CheckIconBullet text='Alle bilmerker' /></GridItem>
                             <GridItem><CheckIconBullet text='Utsett faktura' /></GridItem>
                             <GridItem><CheckIconBullet text='El-bil sertifisert' /></GridItem>

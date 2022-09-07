@@ -16,7 +16,7 @@ const FrontendFooter = () => {
             <Container maxW='container.xl'>
                 <Grid templateColumns={{ lg: 'repeat(3, 1fr)' }} gap={10}>
                     <GridItem colSpan={{ md: '' }} order={{ base: 1 }}>
-                        <HStack spacing={5}>
+                        <HStack flexDir={{ base: 'column', lg: 'row' }} gap={3} align={{ base: 'flex-start', lg: 'center' }} justify={{ base: 'center', lg: 'flex-start' }}>
                             <Image alt='' src={fixDark?.src} maxW='150px'></Image>
                             <Image alt='' src={automester?.src} maxW='150px'></Image>
                         </HStack>

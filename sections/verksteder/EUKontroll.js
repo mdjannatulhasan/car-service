@@ -1,11 +1,12 @@
 import { Box, Container, Grid, GridItem, Image, Text } from '@chakra-ui/react';
+import { m } from 'framer-motion';
 import React from 'react';
 import CheckIconBullet from '../../components/atoms/CheckIconBullet';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
 import SectionText300 from '../../components/atoms/SectionText300';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import ImagwWithOrangeShape from '../../components/molecules/LandingPage/ImagwWithOrangeShape';
-import brandService from '../../images/fixbil_baby_ny.jpg'
+import mail from '../../images/mail.jpeg'
 
 const EUKontroll = () => {
     return (
@@ -20,14 +21,14 @@ const EUKontroll = () => {
                             Ved EU-kontroll gir våre sertifiserte mekanikere en nøyaktig vurdering av bilens tilstand. Du kan alltid stole på at vi får jobben gjort til oppsatt tidspunkt og vi kan også gi et uforpliktende tilbud på utbedring av eventuelle feil eller mangler. <br />
                             Ta kontakt med en av våre hyggelige medarbeidere og bestill time i dag!
                         </SectionText300>
-                        <Grid templateColumns={{ base: 'repeat(2,1fr)' }} mt={8} gap={6} maxW='500px' mb={10}>
+                        <Grid templateColumns={{ base: 'repeat(1,1fr)', sm: 'repeat(2,1fr)' }} mt={8} gap={6} maxW='500px' mb={10}>
                             <GridItem><CheckIconBullet text='Alle bilmerker' /></GridItem>
                             <GridItem><CheckIconBullet text='El-bil sertifisert' /></GridItem>
                         </Grid>
                         <PrimaryButton>Bestill Time</PrimaryButton>
                     </GridItem>
                     <GridItem colSpan={{ lg: 2 }}>
-                        <ImagwWithOrangeShape imageSec={brandService} />
+                        <ImagwWithOrangeShape imageSec={mail} />
                     </GridItem>
                 </Grid>
             </Container>
