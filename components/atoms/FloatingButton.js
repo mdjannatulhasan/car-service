@@ -18,7 +18,7 @@ const FloatingButton = () => {
         };
     }, []);
     return (
-        <Container position='fixed' maxW='container.2xl' left='50%' transform='translateX(-50%)' width='100%' zIndex={80} top={{ lg: '100px' }} bottom={{ base: '20px', lg: 'unset' }} textAlign='right'>
+        <Container position='fixed' maxW='container.2xl' left='50%' transform='translateX(-50%)' width='100%' zIndex={80} top={{ base: '70px', lg: '100px' }} bottom={{ base: '', lg: 'unset' }} textAlign='right'>
             <Menu>
                 <MenuButton bg='#000000' className='menuBtn' borderRadius={100}>
                     <Flex boxShadow='0 0.0625rem 0.375rem rgb(0 0 0 / 16%)' p={2} align='center' borderRadius={100} border='3px solid #000000' _hover={{ borderColor: 'brand.btn' }}>
