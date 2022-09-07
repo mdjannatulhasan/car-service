@@ -17,9 +17,9 @@ const AboutUs = () => {
                     <Text color='#A6A3A3' fontSize={{ lg: 20 }}>Fixbil</Text>
                     <SectionTitle baseFont={28}>En trygghet for deg og din bil</SectionTitle>
                     <Flex justify='space-between' flexWrap='wrap' gap={8} mt={8}>
-                        <CounterTitle number='10' normalText='Års' boldText='Drift'></CounterTitle>
-                        <CounterTitle number='32' normalText='Lokale' boldText='Verksteder'></CounterTitle>
-                        <CounterTitle number='4k' normalText='Faglærte' boldText='medarbeidere'></CounterTitle>
+                        <CounterTitle number='30+' normalText='Års' boldText='Drift'></CounterTitle>
+                        <CounterTitle number='11' normalText='Lokale' boldText='Verksteder'></CounterTitle>
+                        <CounterTitle number='75+' normalText='Faglærte' boldText='medarbeidere'></CounterTitle>
                     </Flex>
                 </Box>
             </Container>
