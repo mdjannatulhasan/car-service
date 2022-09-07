@@ -43,7 +43,7 @@ export default function Home() {
                             <Box minW='200px' mb={{ base: 5, lg: 0 }}>
                                 <PrimaryButton>Bestill Time</PrimaryButton>
                             </Box>
-                            <Flex bg='white' px={4} py={3} alignItems='center' color='#000000'>
+                            <Flex bg='white' px={4} py={3} alignItems='center' color='#000000' borderRadius={4}>
                                 <Form
                                     columns={5}
                                     columnsSm={2}
