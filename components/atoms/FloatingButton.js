@@ -1,6 +1,7 @@
-import { Box, Container, Flex, Link, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/react';
+import { Box, Container, Flex, Image, Link, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/react';
 import { MenuAlt1Icon } from '@heroicons/react/solid';
 import React, { useCallback, useEffect, useState } from 'react';
+import favicon from './../../images/favicon.svg'
 
 const FloatingButton = () => {
     const [scrollY, setScrollY] = useState(0);
@@ -20,8 +21,8 @@ const FloatingButton = () => {
         <Container position='fixed' maxW='container.2xl' left='50%' transform='translateX(-50%)' width='100%' zIndex={80} top={{ lg: '100px' }} bottom={{ base: '20px', lg: 'unset' }} textAlign='right'>
             <Menu>
                 <MenuButton bg='white' className='menuBtn' borderRadius={100} border='3px solid white' _hover={{ borderColor: 'brand.500' }}>
-                    <Flex boxShadow='0 0.0625rem 0.375rem rgb(0 0 0 / 16%)' p={1} align='center' borderRadius={100} border='3px solid white' _hover={{ borderColor: 'brand.btn' }}>
-                        <MenuAlt1Icon width={30} />
+                    <Flex boxShadow='0 0.0625rem 0.375rem rgb(0 0 0 / 16%)' p={2} align='center' borderRadius={100} border='3px solid white' _hover={{ borderColor: 'brand.btn' }}>
+                        <Image alt='favicon' src={favicon?.src} height='30px' />
                         <Box className={`floatingBtnTxt ${scrollY > 10 && 'hideTxt'}`}>
                             <Text px={3}>Menu</Text>
                         </Box>
