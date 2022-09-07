@@ -12,41 +12,42 @@ const Testimonial = () => {
                 <Grid templateColumns={{ sm: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} gap={5} mt={8}>
                     <TestimonialColumn
                         mb={5}
-                        name='Erik Madsen'
-                        profileImage={image1}
-                        review='“leave the work to a professional dealer and expect a higher selling price than if you sell privately and good service price than if you sell privately and good service”'
-                        name2='Erik Madsen'
-                        profileImage2={image1}
-                        review2='“leave the work to a professional dealer and expect a higher selling price than if you sell privately and good service price than if you sell privately and good service”'
+                        name='Håkon Mjøs'
+                        profileImage='https://lh3.googleusercontent.com/a/AItbvmmMzVRuSflPuZxz-EF19SsyjdwsVoKsOH22O6wA=s40-c-c0x00000000-cc-rp-mo-br100'
+                        review='“Veldig fornøyd! Flinke folk og alt som avtalt 🙌”'
+                        name2='Joakim Birkeland'
+                        profileImage2='https://lh3.googleusercontent.com/a-/AFdZucrpXFDi2E9ydVZOScS5Vo_svZ1PsisK8DkMT3sOVg=s40-c-c0x00000000-cc-rp-mo-br100'
+                        review2='“Veldig god service, dyktige mekanikere, og meget hyggelig kundemottak.”'
                     />
                     <TestimonialColumn
-                        mt={7}
+                        mt={0}
                         mb={5}
-                        name='Erik Madsen'
+                        name='Trude Vatne'
                         profileImage={image1}
-                        review='“leave the work to a professional dealer and expect a higher selling price than if you sell privately and good service price than if you sell privately and good service”'
-                        name2='Erik Madsen'
+                        review='“Veldig hyggelige, hjelpsomme, effektive og dyktige ansatte. Anbefales👍”'
+                        name2='Geir Arne Giseth'
                         profileImage2={image1}
-                        review2='“leave the work to a professional dealer and expect a higher selling price than if you sell privately and good service price than if you sell privately and good service”'
+                        review2='“Fornøyd med jobben, utført ihht avtalt tid og pris. Forsøkte ikke å selge inn annet unødvendig arbeid selv om de påpekte ting som kunne vurderes på sikt.”'
                     />
                     <TestimonialColumn
                         mb={5}
-                        name='Erik Madsen'
+                        name='Tine-I. D. Andersen'
                         profileImage={image1}
-                        review='“leave the work to a professional dealer and expect a higher selling price than if you sell privately and good service price than if you sell privately and good service”'
-                        name2='Erik Madsen'
+                        review='“De ansatte har et hjerte av gull og har gitt service langt ut over det en kan forvente, gang på gang! Tusen takk! 💛”'
+
+                        name2='Bengt Hammer'
                         profileImage2={image1}
-                        review2='“leave the work to a professional dealer and expect a higher selling price than if you sell privately and good service price than if you sell privately and good service”'
+                        review2='“God service og positivt personell.”'
                     />
                     <TestimonialColumn
-                        mt={7}
+                        mt={0}
                         mb={5}
-                        name='Erik Madsen'
+                        name='Ole Bjørn Rekdal'
                         profileImage={image1}
-                        review='“leave the work to a professional dealer and expect a higher selling price than if you sell privately and good service price than if you sell privately and good service”'
-                        name2='Erik Madsen'
+                        review='“Fantastisk service gjennom flere år! Anbefales på det sterkeste.”'
+                        name2='Asle Toftum'
                         profileImage2={image1}
-                        review2='“leave the work to a professional dealer and expect a higher selling price than if you sell privately and good service price than if you sell privately and good service”'
+                        review2='“Hyggelige folk med stor kunnskap.”'
                     />
                 </Grid>
             </Container>
