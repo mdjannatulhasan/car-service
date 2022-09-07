@@ -14,9 +14,8 @@ const AboutUs = () => {
         <Box as='section' bg='#000' color='#ffffffc4'>
             <Container maxW='container.2xl' py={16} >
                 <Box textAlign='center'>
-                    <Text color='#A6A3A3' fontSize={{ lg: 20 }}>Hvem er Fixbil</Text>
+                    <Text color='#A6A3A3' fontSize={{ lg: 20 }}>Fixbil</Text>
                     <SectionTitle baseFont={28}>En trygghet for deg og din bil</SectionTitle>
-                    <SectionSubTitle color='#ffffffc4' fontSize='30px' mt={3} fontWeight='400'>Vestlandets største verkstedskjede</SectionSubTitle>
                     <Flex justify='space-between' flexWrap='wrap' gap={8} mt={8}>
                         <CounterTitle number='10' normalText='Års' boldText='Drift'></CounterTitle>
                         <CounterTitle number='32' normalText='Lokale' boldText='Verksteder'></CounterTitle>
