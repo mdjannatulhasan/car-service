@@ -2,6 +2,7 @@ import { Box, Button, Container, Flex, Grid, GridItem, HStack, IconButton, Image
 import { ArrowRightIcon, MenuAlt1Icon, XIcon } from '@heroicons/react/solid'
 import React, { useState } from 'react';
 import FloatingButton from '../../components/atoms/FloatingButton';
+import FloatingCallButton from '../../components/atoms/FloatingCallButton';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
 import GetServices from '../../hooks/GetServices';
 import fixbilLogo from './../../images/logo.png'
@@ -17,6 +18,7 @@ const FrontendHeader = () => {
     return (
         <>
             <FloatingButton />
+            <FloatingCallButton />
             <Box position='fixed' top={0} left={0} right={0} bg='white' zIndex={90}>
                 <Container maxW='container.2xl' position='relative' zIndex={100} bg='white'>
                     <Flex justify='space-between' py={2} align='center'>
