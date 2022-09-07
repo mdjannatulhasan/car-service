@@ -43,11 +43,12 @@ const ServicesSlider = ({ data, isLoading, path, roundedBg }) => {
                         imageIcon={service?.imageIcon}
                         sliderTitle={service?.name}
                         buttonTitle='Les Mer'
-                        text='Leave the work to a professional dealer and expect a higher selling price than if you sell privately'
-                        url={`/tjenester/${service?.slug}`}
+                        text={service?.shortDescription}
+                        url={`${service?.slug}`}
                         tel={service?.mobile}
                         path={path}
-                        roundedBg={roundedBg}
+                        linkName={service?.linkName}
+
                     />
                 </SwiperSlide>)
             }

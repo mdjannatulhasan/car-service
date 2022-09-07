@@ -122,3 +122,13 @@ form{
 .swiper-slide{
     height: auto !important;
 }
+.allServiceSlider .swiper-slide{
+    position: relative;
+    top: 0;
+    transition: top 250ms ease-in;
+    cursor: pointer;
+}
+.allServiceSlider .swiper-slide:hover{
+    position: relative;
+    top: -15px;
+}

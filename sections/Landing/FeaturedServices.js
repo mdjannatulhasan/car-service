@@ -20,9 +20,6 @@ const FeaturedServices = ({ path }) => {
                 <Box>
                     <ServicesSlider data={servicesData} isLoading={isLoading} path={path} />
                 </Box>
-                <Box mt={10}>
-                    <PrimaryButton>Alle Tjenester</PrimaryButton>
-                </Box>
             </Container>
         </Box>
     );

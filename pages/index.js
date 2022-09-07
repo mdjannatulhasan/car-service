@@ -88,11 +88,10 @@ export default function Home() {
                 </Container>
             </Box>
             <FeaturedServices />
+            <BrandService />
             <FinancialFixbil />
-            <OrderService />
             <AboutUs />
             <Testimonial />
-            <BrandService />
             <AllServicesSlider />
             <SubscriptionLetter />
             <FAQSection></FAQSection>
