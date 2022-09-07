@@ -12,9 +12,16 @@ const FrontendFooter = () => {
     const { servicesData } = GetServices();
     const { workshopData } = GetWorkshops();
     return (
-        <Box as='footer' bg='linear-gradient(163.52deg, #515056 11.42%, #38373C 67.85%);' pt={16}>
+        <Box as='footer' bg='#000000' pt={16}>
             <Container maxW='container.xl'>
                 <Grid templateColumns={{ lg: 'repeat(3, 1fr)' }} gap={10}>
+                    <GridItem colSpan={{ md: '' }} order={{ base: 1 }}>
+                        <HStack spacing={5}>
+                            <Image alt='' src={fixDark?.src} maxW='150px'></Image>
+                            <Image alt='' src={automester?.src} maxW='150px'></Image>
+                        </HStack>
+                        <Text color='#b0bace' mt={7}>Fixbil tilbyr verkstedstjenester til konkurransedyktige priser. Våre bilverksteder i Bergen og omegn utfører reparasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.</Text>
+                    </GridItem>
                     <GridItem order={{ base: 2, lg: 1 }}>
                         <VStack spacing={7} align={{ base: 'center', lg: 'flex-start' }}>
                             <FooterColumnTitle>Tjenester</FooterColumnTitle>
@@ -31,24 +38,10 @@ const FrontendFooter = () => {
                             </Grid>
                         </VStack>
                     </GridItem>
-                    <GridItem colSpan={{ md: '' }} order={{ base: 1, lg: 3 }}>
-                        <VStack spacing={7} align={{ base: 'center', lg: 'flex-start' }}>
-                            <FooterColumnTitle>Join for Newsletter</FooterColumnTitle>
-                            <FooterColumnTitle color='orange.400'>News, Sales</FooterColumnTitle>
-                            <Flex bg='#ffffff' align='center' borderRadius={6} width="100%">
-                                <Input type='email' placeholder='Your Email' borderColor='transparent' />
-                                <PrimaryButton>JOIN</PrimaryButton>
-                            </Flex>
-                        </VStack>
-                        <HStack mt={8} spacing={5}>
-                            <Image alt='' src={fixDark?.src} maxW='150px'></Image>
-                            <Image alt='' src={automester?.src} maxW='150px'></Image>
-                        </HStack>
-                    </GridItem>
                 </Grid>
             </Container>
             <Container maxW='container.2xl' textAlign='center' pb={4} pt={9}>
-                <FooterLink fontSize={14}>2022 © Fixbil - Alle rettigheter forbeholdt.</FooterLink>
+                <Text fontSize={14} color='#b0bace'>2022 © Fixbil - Alle rettigheter forbeholdt.</Text>
             </Container>
         </Box>
     );
