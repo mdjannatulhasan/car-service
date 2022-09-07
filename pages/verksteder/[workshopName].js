@@ -1,9 +1,6 @@
 import { Box, Container, Flex, VStack } from '@chakra-ui/react'
 import Head from 'next/head'
 import HeroTitle from './../../components/atoms/HeroTitle'
-import PrimaryButton from './../../components/atoms/PrimaryButton'
-import TextBlock from './../../components/atoms/TextBlock'
-import TextPrimary from './../../components/atoms/TextPrimary'
 import { Form } from './../../sections/Common/Form'
 import FrontendHeader from './../../sections/Common/FrontendHeader'
 import herobg from './.././../images/hero.png'
@@ -11,15 +8,13 @@ import * as yup from 'yup'
 import AllServicesSlider from './../../sections/Landing/AllServicesSlider'
 import FinancialFixbil from './../../sections/Landing/FinancialFixbil'
 import FrontendFooter from './../../sections/Common/FrontendFooter'
-import AboutUs from './../../sections/Landing/AboutUs'
 import Testimonial from './../../sections/Landing/Testimonial'
-import BrandService from './../../sections/Landing/BrandService'
-import SubscriptionLetter from './../../sections/Landing/SubscriptionLetter'
-import FAQSection from './../../sections/Landing/FAQSection'
 import FeaturedServices from './../../sections/Landing/FeaturedServices'
 import { useRouter } from 'next/router'
 import EUKontroll from '../../sections/verksteder/EUKontroll'
 import VerkstederService from '../../sections/verksteder/VerkstederService'
+import AboutUsV from '../../sections/verksteder/AboutUsV'
+import TextPrimary from '../../components/atoms/TextPrimary'
 
 export default function Home() {
     const router = useRouter();
@@ -87,7 +82,7 @@ export default function Home() {
             <FeaturedServices />
             <EUKontroll />
             <FinancialFixbil />
-            <AboutUs />
+            <AboutUsV />
             <Testimonial />
             <AllServicesSlider path='../' />
             <FrontendFooter />
