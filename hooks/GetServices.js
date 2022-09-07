@@ -8,7 +8,7 @@ const GetServices = () => {
         data: servicesData,
         error
     } = useQuery(["serviceList"], () => {
-        return axios.get("/api/featuredServices");
+        return axios.get("/api/services");
     })
     return { servicesData, isLoading };
 };
