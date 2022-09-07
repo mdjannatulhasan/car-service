@@ -3,10 +3,10 @@ import React from 'react';
 import SectionSubTitle from '../../components/atoms/SectionSubTitle';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import CounterTitle from '../../components/molecules/LandingPage/CounterTitle';
-import rect1 from './../../images/Rectangle 2718.png'
-import rect2 from './../../images/Rectangle 2719.png'
-import rect3 from './../../images/Rectangle 2720.png'
-import rect4 from './../../images/Rectangle 2721.png'
+import rect1 from './../../images/IMG-7114.jpg'
+import rect2 from './../../images/IMG-7118.jpg'
+import rect3 from './../../images/IMG-7122.jpg'
+import rect4 from './../../images/IMG-7126.jpg'
 
 // #515056
 const AboutUs = () => {
