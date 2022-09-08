@@ -12,7 +12,7 @@ const BrandService = () => {
         <Box as='section' pt={16} pb={8}>
             <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8} px={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
-                    <GridItem colSpan={{ lg: 2 }} height='100%'>
+                    <GridItem colSpan={{ lg: 2 }} height='100%'  pb={8}>
                         <ImagwWithOrangeShape imageSec={brandService} />
                     </GridItem>
                     <GridItem colSpan={{ lg: 3 }}>
