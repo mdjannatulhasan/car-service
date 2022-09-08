@@ -11,8 +11,8 @@ import mail from '../../images/mail.jpeg'
 
 const NewAboutUs = () => {
     return (
-        <Box as='section' bg='#f7f7f7' py={16}>
-            <Container maxW='container.2xl'>
+        <Box as='section' py={8}>
+            <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
                     <GridItem colSpan={{ lg: 3 }}>
                         <Text color='#A6A3A3' fontSize={{ lg: 20 }}>Fixbil</Text>

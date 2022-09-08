@@ -9,8 +9,8 @@ import brandService from '../../images/fixbil_baby_ny.jpg'
 
 const BrandService = () => {
     return (
-        <Box as='section' bg='#f7f7f7' py={16}>
-            <Container maxW='container.2xl'>
+        <Box as='section' pt={16} pb={8}>
+            <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
                     <GridItem colSpan={{ lg: 2 }}>
                         <ImagwWithOrangeShape imageSec={brandService} />

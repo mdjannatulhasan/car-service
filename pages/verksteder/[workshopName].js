@@ -108,7 +108,7 @@ export default function Home() {
                         </Flex>
                     </GridItem>
                     <GridItem borderRight='1px solid #ffffff50' p={5}>
-                        <Flex align='center' gap={3}>
+                        <Flex align='center' gap={3} justify=''>
                             <Box><PhoneIcon width={30} /></Box>
                             <Box>
                                 <Text fontSize={18}>Ring Oss: <br /><Link href={`tel:${thisWorkshop[0]?.mobile}`}>{thisWorkshop[0]?.mobile}</Link></Text>
