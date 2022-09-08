@@ -20,6 +20,7 @@ import GetWorkshops from '../../hooks/GetWorkshops'
 import Kontakt from '../../sections/verksteder/Kontakt'
 import { ClockIcon, LocationMarkerIcon } from '@heroicons/react/solid'
 import { EmailIcon, PhoneIcon } from '@chakra-ui/icons'
+import NewAboutUs from '../../sections/Landing/NewAboutUs'
 
 export default function Home() {
     const router = useRouter();
@@ -90,37 +91,37 @@ export default function Home() {
                 </Container>
             </Box>
             <Box as='section' pt={16}>
-                <Container maxW='container.2xl' background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} px={0} borderRadius={8}>
-                    <Grid templateColumns={{ base: 'repeat(1,1fr)', lg: 'repeat(4,1fr)' }} color='#ffffff' fontSize={18} alignItems='center'>
-                        <GridItem borderRight='1px solid #ffffff50' p={5}>
-                            <Flex align='center' gap={3}>
+                <Container maxW={{ base: '90%', md: 'container.2xl' }} background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} px={{ lg: 0 }} mx='auto' borderRadius={8}>
+                    <Grid templateColumns={{ base: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} color='#ffffff' fontSize={18} alignItems='center' >
+                        <GridItem borderRight='1px solid #ffffff50' borderBottom={{ base: '1px solid #ffffff50', lg: '1px solid transparent' }} p={5} height='100%'>
+                            <Flex align='center' gap={3} height='100%'>
                                 <Box><LocationMarkerIcon width={30} /></Box>
                                 <Box>
                                     <Text fontSize={18}>{thisWorkshop[0]?.location}</Text>
                                 </Box>
                             </Flex>
                         </GridItem>
-                        <GridItem borderRight='1px solid #ffffff50' p={5}>
-                            <Flex align='center' gap={3}>
+                        <GridItem borderRight='1px solid #ffffff50' borderBottom={{ base: '1px solid #ffffff50', lg: '1px solid transparent' }} p={5} height='100%'>
+                            <Flex align='center' gap={3} height='100%'>
                                 <Box><EmailIcon width={30} /></Box>
                                 <Box>
-                                    <Text fontSize={18}>Mail oss: <br /><Link href={`mailto:${thisWorkshop[0]?.mail}`}>{thisWorkshop[0]?.mail}</Link></Text>
+                                    <Text fontSize={18}><Link href={`mailto:${thisWorkshop[0]?.mail}`}>{thisWorkshop[0]?.mail}</Link></Text>
                                 </Box>
                             </Flex>
                         </GridItem>
-                        <GridItem borderRight='1px solid #ffffff50' p={5}>
-                            <Flex align='center' gap={3} justify=''>
+                        <GridItem borderRight='1px solid #ffffff50' p={5} height='100%'>
+                            <Flex align='center' gap={3} justify='' height='100%'>
                                 <Box><PhoneIcon width={30} /></Box>
                                 <Box>
-                                    <Text fontSize={18}>Ring Oss: <br /><Link href={`tel:${thisWorkshop[0]?.mobile}`}>{thisWorkshop[0]?.mobile}</Link></Text>
+                                    <Text fontSize={18}><Link href={`tel:${thisWorkshop[0]?.mobile}`}>{thisWorkshop[0]?.mobile}</Link></Text>
                                 </Box>
                             </Flex>
                         </GridItem>
-                        <GridItem borderRight='1px solid #ffffff50' p={5}>
-                            <Flex align='center' gap={3}>
+                        <GridItem borderRight='1px solid #ffffff50' p={5} height='100%'>
+                            <Flex align='center' gap={3} height='100%'>
                                 <Box><ClockIcon width={30} /></Box>
                                 <Box>
-                                    <Text fontSize={18}>Opening Hours: <br />{thisWorkshop[0]?.openingHours}</Text>
+                                    <Text fontSize={18}>{thisWorkshop[0]?.openingHours}</Text>
                                 </Box>
                             </Flex>
                         </GridItem>
@@ -132,7 +133,7 @@ export default function Home() {
             <FeaturedServices />
             <EUKontroll />
             <FinancialFixbil />
-            <AboutUsV />
+            <NewAboutUs />
             <Testimonial />
             <AllServicesSlider path='../' />
             <Kontakt workshop={thisWorkshop[0]} />
