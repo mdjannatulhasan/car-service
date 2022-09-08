@@ -96,7 +96,6 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
                                 <FormControl isInvalid={formik.touched[key] && formik.errors[key]}>
                                     {field.label && <FormLabel color='sectionText.500'>{field?.label}</FormLabel>}
                                     <Textarea
-                                        value={value}
                                         // onChange={handleInputChange}
                                         placeholder={field.placeholder}
                                         size='sm'

@@ -15,22 +15,31 @@ import EUKontroll from '../../sections/verksteder/EUKontroll'
 import VerkstederService from '../../sections/verksteder/VerkstederService'
 import AboutUsV from '../../sections/verksteder/AboutUsV'
 import TextPrimary from '../../components/atoms/TextPrimary'
+import GetServices from '../../hooks/GetServices'
+import GetWorkshops from '../../hooks/GetWorkshops'
+import Kontakt from '../../sections/verksteder/Kontakt'
 
 export default function Home() {
     const router = useRouter();
     const { workshopName } = router.query;
+
+    const { workshopData, workshopLoading } = GetWorkshops();
+    let thisWorkshop = workshopData?.data.filter(workshop => workshop.slug === workshopName);
+    if (workshopLoading) {
+        return 'loading....'
+    }
     return (
         <>
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
-                <title>Fixbil - {workshopName}</title>
+                <title>Fixbil - {thisWorkshop[0]?.name}</title>
             </Head>
             <FrontendHeader />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <TextPrimary>Fixbil Arna</TextPrimary><br />
+                            <TextPrimary>{thisWorkshop[0]?.name}</TextPrimary><br />
                             Velkommen til ditt lokale bilverksted i Arna
                         </HeroTitle>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }} maxW='850px'>
@@ -85,6 +94,7 @@ export default function Home() {
             <AboutUsV />
             <Testimonial />
             <AllServicesSlider path='../' />
+            <Kontakt workshop={thisWorkshop[0]} />
             <FrontendFooter />
         </>
     )

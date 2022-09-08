@@ -6,21 +6,27 @@ import * as yup from 'yup'
 const ContactForm = () => {
     return (
         <Box>
-            <Text color='sectionText.700' mb={5} fontWeight={700} fontSize={18}>Send Us message</Text>
             <Form
                 columns={2}
                 fields={{
                     fullName: {
                         colSpan: 2,
-                        label: "Full Name",
+                        label: "Navn",
+                        placeholder: "Ditt Navn",
                         type: "text",
                         validate: yup.string().required(),
                     },
                     email: {
-                        colSpan: 2,
-                        label: "Email",
+                        label: "Mail",
+                        placeholder: "Mail",
                         type: "email",
                         validate: yup.string().email().required(),
+                    },
+                    telefon: {
+                        label: "Telefon",
+                        placeholder: "Telefon",
+                        type: "tel",
+                        validate: yup.string().required(),
                     },
                     address: {
                         colSpan: 2,

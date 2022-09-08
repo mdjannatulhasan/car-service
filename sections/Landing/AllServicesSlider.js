@@ -8,7 +8,6 @@ import GetWorkshops from '../../hooks/GetWorkshops';
 
 const AllServicesSlider = ({ path }) => {
     const { workshopData, isLoading } = GetWorkshops();
-    console.log(workshopData)
     return (
         <Box as='section' pt={16} pb={12} px={{ base: 5, lg: 0 }}>
             <Container maxW='container.2xl' pb={8} textAlign='center'>

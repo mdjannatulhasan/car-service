@@ -11,7 +11,6 @@ const FrontendHeader = () => {
     const [open, setOpen] = useState(false);
     const menuOpen = () => {
         setOpen(!open);
-        console.log(open)
     }
     const { servicesData } = GetServices();
 

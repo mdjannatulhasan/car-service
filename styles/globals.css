@@ -135,3 +135,10 @@ form{
     position: relative;
     top: -15px;
 }
+input::placeholder,textarea::placeholder{
+    color: rgba(0, 0, 0,0.3);
+    font-size: 16px;
+}
+textarea::placeholder{
+    font-family: 'Lexend', sans-serif;
+}
