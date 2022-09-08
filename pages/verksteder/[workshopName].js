@@ -1,4 +1,4 @@
-import { Box, Container, Flex, VStack } from '@chakra-ui/react'
+import { Box, Container, Flex, Grid, GridItem, Link, Text, VStack } from '@chakra-ui/react'
 import Head from 'next/head'
 import HeroTitle from './../../components/atoms/HeroTitle'
 import { Form } from './../../sections/Common/Form'
@@ -18,6 +18,8 @@ import TextPrimary from '../../components/atoms/TextPrimary'
 import GetServices from '../../hooks/GetServices'
 import GetWorkshops from '../../hooks/GetWorkshops'
 import Kontakt from '../../sections/verksteder/Kontakt'
+import { ClockIcon, LocationMarkerIcon } from '@heroicons/react/solid'
+import { EmailIcon, PhoneIcon } from '@chakra-ui/icons'
 
 export default function Home() {
     const router = useRouter();
@@ -86,6 +88,42 @@ export default function Home() {
                         </Flex>
                     </VStack>
                 </Container>
+            </Box>
+            <Box as='section' background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`}>
+                <Grid templateColumns={{ base: 'repeat(1,1fr)', lg: 'repeat(4,1fr)' }} color='#ffffff' fontSize={18}>
+                    <GridItem borderRight='1px solid #ffffff50' p={5}>
+                        <Flex align='center' gap={3}>
+                            <Box><LocationMarkerIcon width={30} /></Box>
+                            <Box>
+                                <Text fontSize={18}>{thisWorkshop[0]?.location}</Text>
+                            </Box>
+                        </Flex>
+                    </GridItem>
+                    <GridItem borderRight='1px solid #ffffff50' p={5}>
+                        <Flex align='center' gap={3}>
+                            <Box><EmailIcon width={30} /></Box>
+                            <Box>
+                                <Text fontSize={18}>Mail oss: <br /><Link href={`mailto:${thisWorkshop[0]?.mail}`}>{thisWorkshop[0]?.mail}</Link></Text>
+                            </Box>
+                        </Flex>
+                    </GridItem>
+                    <GridItem borderRight='1px solid #ffffff50' p={5}>
+                        <Flex align='center' gap={3}>
+                            <Box><PhoneIcon width={30} /></Box>
+                            <Box>
+                                <Text fontSize={18}>Ring Oss: <br /><Link href={`tel:${thisWorkshop[0]?.mobile}`}>{thisWorkshop[0]?.mobile}</Link></Text>
+                            </Box>
+                        </Flex>
+                    </GridItem>
+                    <GridItem borderRight='1px solid #ffffff50' p={5}>
+                        <Flex align='center' gap={3}>
+                            <Box><ClockIcon width={30} /></Box>
+                            <Box>
+                                <Text fontSize={18}>Opening Hours: <br />{thisWorkshop[0]?.openingHours}</Text>
+                            </Box>
+                        </Flex>
+                    </GridItem>
+                </Grid>
             </Box>
             <VerkstederService />
             <FeaturedServices />
