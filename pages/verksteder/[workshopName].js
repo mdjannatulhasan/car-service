@@ -92,8 +92,8 @@ export default function Home() {
             </Box>
             <Box as='section' pt={16}>
                 <Container maxW={{ base: '90%', md: 'container.2xl' }} background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} px={{ lg: 0 }} mx='auto' borderRadius={8}>
-                    <Grid templateColumns={{ base: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} color='#ffffff' fontSize={18} alignItems='center' >
-                        <GridItem borderRight='1px solid #ffffff50' borderBottom={{ base: '1px solid #ffffff50', lg: '1px solid transparent' }} p={5} height='100%'>
+                    <Grid templateColumns={{ sm: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} color='#ffffff' fontSize={18} alignItems='center' >
+                        <GridItem borderRight='1px solid #ffffff50' borderBottom={{ sm: '1px solid #ffffff50', lg: '1px solid transparent' }} p={5} height='100%'>
                             <Flex align='center' gap={3} height='100%'>
                                 <Box><LocationMarkerIcon width={30} /></Box>
                                 <Box>
@@ -101,7 +101,7 @@ export default function Home() {
                                 </Box>
                             </Flex>
                         </GridItem>
-                        <GridItem borderRight='1px solid #ffffff50' borderBottom={{ base: '1px solid #ffffff50', lg: '1px solid transparent' }} p={5} height='100%'>
+                        <GridItem borderRight='1px solid #ffffff50' borderBottom={{ sm: '1px solid #ffffff50', lg: '1px solid transparent' }} p={5} height='100%'>
                             <Flex align='center' gap={3} height='100%'>
                                 <Box><EmailIcon width={30} /></Box>
                                 <Box>
