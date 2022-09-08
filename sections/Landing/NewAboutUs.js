@@ -12,11 +12,10 @@ import mail from '../../images/mail.jpeg'
 const NewAboutUs = () => {
     return (
         <Box as='section' py={8}>
-            <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8}>
+            <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8} px={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
                     <GridItem colSpan={{ lg: 3 }}>
-                        <Text color='#A6A3A3' fontSize={{ lg: 20 }}>Fixbil</Text>
-                        <SectionTitle baseFont={28}>En trygghet for deg og din bil</SectionTitle>
+                        <SectionTitle baseFont={28}>En trygghet for deg <br /> og din bil</SectionTitle>
                         <SectionText300>
                             Ved EU-kontroll gir våre sertifiserte mekanikere en nøyaktig vurdering av bilens tilstand. Du kan alltid stole på at vi får jobben gjort til oppsatt tidspunkt og vi kan også gi et uforpliktende tilbud på utbedring av eventuelle feil eller mangler. <br />
                             Ta kontakt med en av våre hyggelige medarbeidere og bestill time i dag!
@@ -28,7 +27,7 @@ const NewAboutUs = () => {
                         </Flex>
                         <PrimaryButton>Bestill Time</PrimaryButton>
                     </GridItem>
-                    <GridItem colSpan={{ lg: 2 }}>
+                    <GridItem colSpan={{ lg: 2 }} height='100%'>
                         <ImagwWithOrangeShape imageSec={mail} />
                     </GridItem>
                 </Grid>

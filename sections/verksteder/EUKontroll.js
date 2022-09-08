@@ -11,7 +11,7 @@ import mail from '../../images/mail.jpeg'
 const EUKontroll = () => {
     return (
         <Box as='section' pt={0} pb={16}>
-            <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8}>
+            <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8} px={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
                     <GridItem colSpan={{ lg: 3 }}>
                         <SectionTitle color='#4B4B4B'>
@@ -27,7 +27,7 @@ const EUKontroll = () => {
                         </Grid>
                         <PrimaryButton>Bestill Time</PrimaryButton>
                     </GridItem>
-                    <GridItem colSpan={{ lg: 2 }}>
+                    <GridItem colSpan={{ lg: 2 }} height='100%'>
                         <ImagwWithOrangeShape imageSec={mail} />
                     </GridItem>
                 </Grid>

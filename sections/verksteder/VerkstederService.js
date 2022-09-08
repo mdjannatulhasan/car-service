@@ -1,5 +1,6 @@
 import { Box, Container, Grid, GridItem } from '@chakra-ui/react';
 import React from 'react';
+import PrimaryButton from '../../components/atoms/PrimaryButton';
 import SectionText300 from '../../components/atoms/SectionText300';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import ImagwWithOrangeShape from '../../components/molecules/LandingPage/ImagwWithOrangeShape';
@@ -8,9 +9,9 @@ import brandService from '../../images/fixbil_baby_ny.jpg'
 const VerkstederService = () => {
     return (
         <Box as='section' pt={16} pb={0}>
-            <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8}>
+            <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8} px={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
-                    <GridItem colSpan={{ lg: 2 }} mb={{ base: 4, lg: 0 }}>
+                    <GridItem colSpan={{ lg: 2 }} mb={{ base: 4, lg: 0 }} height='100%'>
                         <ImagwWithOrangeShape imageSec={brandService} />
                     </GridItem>
                     <GridItem colSpan={{ lg: 3 }}>
@@ -29,6 +30,10 @@ const VerkstederService = () => {
                             <SectionText300>
                                 Alt arbeidet hos Fixbil Arna blir utført av spesialiserte mekanikere og vi garanterer både arbeid og bildeler til konkurransedyktige priser. Du kan være sikker på at det blir brukt utstyr av topp kvalitet ved alle reparasjoner.
                             </SectionText300>
+
+                        </Box>
+                        <Box mt={8}>
+                            <PrimaryButton>Bestill Time</PrimaryButton>
                         </Box>
                     </GridItem>
                 </Grid>
