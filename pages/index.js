@@ -40,7 +40,7 @@ export default function Home() {
                                 Våre bilverksteder i Bergen og omegn utfører reperasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.
                             </TextBlock>
                         </Box>
-                        <Flex minW='200px' mb={{ base: 5, lg: 8 }} justify='center' gap={6}>
+                        <Flex minW='200px' mb={{ base: 5, lg: 10 }} justify='center' gap={6}>
                             <PrimaryButton>Bestill Time</PrimaryButton>
                             <PrimaryButton>Ring oss</PrimaryButton>
                         </Flex>
