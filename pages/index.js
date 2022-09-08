@@ -27,8 +27,7 @@ export default function Home() {
                 <title>Fixbil</title>
             </Head>
             <FrontendHeader />
-            <FinancialFixbil mt={16} />
-            <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover'>
+            <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <Box color='white'>
                         <HeroTitle>
@@ -89,6 +88,7 @@ export default function Home() {
                 </Container>
             </Box>
             <FeaturedServices />
+            <FinancialFixbil />
             <BrandService />
             <AboutUs />
             <Testimonial />

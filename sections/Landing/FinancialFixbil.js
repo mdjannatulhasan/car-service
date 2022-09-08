@@ -2,62 +2,23 @@ import { Box, Container, Grid, GridItem, Image, Text } from '@chakra-ui/react';
 import React from 'react';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
 import SectionTitle from '../../components/atoms/SectionTitle';
-import { Form } from '../Common/Form';
-import * as yup from 'yup'
+import fixbilFinance from './../../images/FixbilFinance.png'
 
-const FinancialFixbil = ({ mt }) => {
+const FinancialFixbil = () => {
     return (
-        <Box as='section' py={16} mt={mt}>
+        <Box as='section' pt={16} background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`}>
             <Container maxW='container.2xl'>
-                <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={6}>
+                <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} background={{ lg: `url(${fixbilFinance.src})` }} backgroundRepeat={{ lg: 'no-repeat' }} backgroundSize={{ lg: 'contain' }} backgroundPosition={{ lg: 'bottom right' }}>
                     <GridItem pb={20}>
-                        <SectionTitle fontLg='42px' baseFont={32}>Søk om betalingsutsettelse
+                        <SectionTitle fontLg='42px' baseFont={32} color='white'>Søk om betalingsutsettelse
                             gjennom Fixbil finansiering
                             allerede i dag!</SectionTitle>
-                        <Text fontSize={22} maxW='430px' mt={5} mb={14}>Del opp faktura i 3, 6, 9 eller 12 måneder.
+                        <Text fontSize={22} color='white' maxW='430px' mt={5} mb={14} fontWeight={300}>Del opp faktura i 3, 6, 9 eller 12 måneder.
                             Så svare med en gang!</Text>
-                        <PrimaryButton bg='brand.btn'>Søk om finansiering</PrimaryButton>
+                        <PrimaryButton bg='btn.secondary'>Søk om finansiering</PrimaryButton>
                     </GridItem>
                     <GridItem>
-                        <Box background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} px={10} py={16} ml={8}>
-                            <Form
-                                color='white'
-                                inputBg='rgba(255,255,255,04)'
-                                columns={2}
-                                fields={{
-                                    fullName: {
-                                        colSpan: 2,
-                                        label: "Navn",
-                                        placeholder: "Ditt Navn",
-                                        type: "text",
-                                        validate: yup.string().required(),
-                                    },
-                                    email: {
-                                        label: "Mail",
-                                        placeholder: "Mail",
-                                        type: "email",
-                                        validate: yup.string().email().required(),
-                                    },
-                                    telefon: {
-                                        label: "Telefon",
-                                        placeholder: "Telefon",
-                                        type: "tel",
-                                        validate: yup.string().required(),
-                                    },
-                                    address: {
-                                        colSpan: 2,
-                                        label: "Address",
-                                        type: "textarea",
-                                        placeholder: 'Enter Your Message',
-                                    },
-                                }}
-                                button={{
-                                    text: "Send",
-                                    loadingText: "Sending...",
-                                    bg: 'btn.secondary'
-                                }}
-                            />
-                        </Box>
+                        <Image display={{ lg: 'none' }} src={fixbilFinance.src} alt=''></Image>
                     </GridItem>
                 </Grid>
             </Container>
