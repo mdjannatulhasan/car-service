@@ -6,8 +6,8 @@ import fixbilFinance from './../../images/FixbilFinance.png'
 
 const FinancialFixbil = () => {
     return (
-        <Box as='section' pt={16} background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`}>
-            <Container maxW='container.2xl'>
+        <Box as='section' pt={16}>
+            <Container maxW='container.2xl' background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} py={12} px={8} borderRadius={8}>
                 <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} background={{ lg: `url(${fixbilFinance.src})` }} backgroundRepeat={{ lg: 'no-repeat' }} backgroundSize={{ lg: 'contain' }} backgroundPosition={{ lg: 'bottom right' }}>
                     <GridItem pb={20}>
                         <SectionTitle fontLg='42px' baseFont={32} color='white'>Søk om betalingsutsettelse
