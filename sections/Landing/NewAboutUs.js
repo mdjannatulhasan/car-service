@@ -21,7 +21,7 @@ const NewAboutUs = () => {
                             Ved EU-kontroll gir våre sertifiserte mekanikere en nøyaktig vurdering av bilens tilstand. Du kan alltid stole på at vi får jobben gjort til oppsatt tidspunkt og vi kan også gi et uforpliktende tilbud på utbedring av eventuelle feil eller mangler. <br />
                             Ta kontakt med en av våre hyggelige medarbeidere og bestill time i dag!
                         </SectionText300>
-                        <Flex justify='space-between' flexWrap='' gap={5} my={8}>
+                        <Flex justify='space-between' flexWrap={{ base: 'wrap', lg: 'nowrap' }} gap={5} my={8}>
                             <CounterTitle number='30+' normalText='Års' boldText='Drift'></CounterTitle>
                             <CounterTitle number='11' normalText='Lokale' boldText='Verksteder'></CounterTitle>
                             <CounterTitle number='75+' normalText='Faglærte' boldText='medarbeidere'></CounterTitle>
