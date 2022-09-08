@@ -4,9 +4,9 @@ import PrimaryButton from '../../components/atoms/PrimaryButton';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import fixbilFinance from './../../images/FixbilFinance.png'
 
-const FinancialFixbil = () => {
+const FinancialFixbil = ({ mt }) => {
     return (
-        <Box as='section' pt={16} background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`}>
+        <Box as='section' pt={16} background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} mt={mt}>
             <Container maxW='container.2xl'>
                 <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} background={{ lg: `url(${fixbilFinance.src})` }} backgroundRepeat={{ lg: 'no-repeat' }} backgroundSize={{ lg: 'contain' }} backgroundPosition={{ lg: 'bottom right' }}>
                     <GridItem pb={20}>
