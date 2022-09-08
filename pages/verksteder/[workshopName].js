@@ -89,41 +89,44 @@ export default function Home() {
                     </VStack>
                 </Container>
             </Box>
-            <Box as='section' background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`}>
-                <Grid templateColumns={{ base: 'repeat(1,1fr)', lg: 'repeat(4,1fr)' }} color='#ffffff' fontSize={18}>
-                    <GridItem borderRight='1px solid #ffffff50' p={5}>
-                        <Flex align='center' gap={3}>
-                            <Box><LocationMarkerIcon width={30} /></Box>
-                            <Box>
-                                <Text fontSize={18}>{thisWorkshop[0]?.location}</Text>
-                            </Box>
-                        </Flex>
-                    </GridItem>
-                    <GridItem borderRight='1px solid #ffffff50' p={5}>
-                        <Flex align='center' gap={3}>
-                            <Box><EmailIcon width={30} /></Box>
-                            <Box>
-                                <Text fontSize={18}>Mail oss: <br /><Link href={`mailto:${thisWorkshop[0]?.mail}`}>{thisWorkshop[0]?.mail}</Link></Text>
-                            </Box>
-                        </Flex>
-                    </GridItem>
-                    <GridItem borderRight='1px solid #ffffff50' p={5}>
-                        <Flex align='center' gap={3} justify=''>
-                            <Box><PhoneIcon width={30} /></Box>
-                            <Box>
-                                <Text fontSize={18}>Ring Oss: <br /><Link href={`tel:${thisWorkshop[0]?.mobile}`}>{thisWorkshop[0]?.mobile}</Link></Text>
-                            </Box>
-                        </Flex>
-                    </GridItem>
-                    <GridItem borderRight='1px solid #ffffff50' p={5}>
-                        <Flex align='center' gap={3}>
-                            <Box><ClockIcon width={30} /></Box>
-                            <Box>
-                                <Text fontSize={18}>Opening Hours: <br />{thisWorkshop[0]?.openingHours}</Text>
-                            </Box>
-                        </Flex>
-                    </GridItem>
-                </Grid>
+            <Box as='section' pt={16}>
+                <Container maxW='container.2xl' background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} px={0} borderRadius={8}>
+                    <Grid templateColumns={{ base: 'repeat(1,1fr)', lg: 'repeat(4,1fr)' }} color='#ffffff' fontSize={18} alignItems='center'>
+                        <GridItem borderRight='1px solid #ffffff50' p={5}>
+                            <Flex align='center' gap={3}>
+                                <Box><LocationMarkerIcon width={30} /></Box>
+                                <Box>
+                                    <Text fontSize={18}>{thisWorkshop[0]?.location}</Text>
+                                </Box>
+                            </Flex>
+                        </GridItem>
+                        <GridItem borderRight='1px solid #ffffff50' p={5}>
+                            <Flex align='center' gap={3}>
+                                <Box><EmailIcon width={30} /></Box>
+                                <Box>
+                                    <Text fontSize={18}>Mail oss: <br /><Link href={`mailto:${thisWorkshop[0]?.mail}`}>{thisWorkshop[0]?.mail}</Link></Text>
+                                </Box>
+                            </Flex>
+                        </GridItem>
+                        <GridItem borderRight='1px solid #ffffff50' p={5}>
+                            <Flex align='center' gap={3} justify=''>
+                                <Box><PhoneIcon width={30} /></Box>
+                                <Box>
+                                    <Text fontSize={18}>Ring Oss: <br /><Link href={`tel:${thisWorkshop[0]?.mobile}`}>{thisWorkshop[0]?.mobile}</Link></Text>
+                                </Box>
+                            </Flex>
+                        </GridItem>
+                        <GridItem borderRight='1px solid #ffffff50' p={5}>
+                            <Flex align='center' gap={3}>
+                                <Box><ClockIcon width={30} /></Box>
+                                <Box>
+                                    <Text fontSize={18}>Opening Hours: <br />{thisWorkshop[0]?.openingHours}</Text>
+                                </Box>
+                            </Flex>
+                        </GridItem>
+                    </Grid>
+                </Container>
+
             </Box>
             <VerkstederService />
             <FeaturedServices />
