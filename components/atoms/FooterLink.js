@@ -3,7 +3,7 @@ import React from 'react';
 
 const FooterLink = ({ children, url }) => {
     return (
-        <Link color='#b0bace' href={url} _hover={{ color: 'white' }}>
+        <Link color='#dbdbdb' href={url} _hover={{ color: 'brand.400' }}>
             {children}
         </Link>
     );

@@ -20,7 +20,7 @@ const FrontendFooter = () => {
                             <Image alt='' src={fixDark?.src} maxW='150px'></Image>
                             <Image alt='' src={automester?.src} maxW='150px'></Image>
                         </HStack>
-                        <Text color='#b0bace' mt={7}>Fixbil tilbyr verkstedstjenester til konkurransedyktige priser. Våre bilverksteder i Bergen og omegn utfører reparasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.</Text>
+                        <Text color='#dbdbdb' mt={7}>Fixbil tilbyr verkstedstjenester til konkurransedyktige priser. Våre bilverksteder i Bergen og omegn utfører reparasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.</Text>
                     </GridItem>
                     <GridItem order={{ base: 2, lg: 1 }}>
                         <VStack spacing={7} align={{ lg: 'flex-start' }}>
@@ -41,7 +41,7 @@ const FrontendFooter = () => {
                 </Grid>
             </Container>
             <Container maxW='container.2xl' textAlign={{ lg: 'center' }} pb={4} pt={9}>
-                <Text fontSize={14} color='#b0bace'>2022 © Fixbil - Alle rettigheter forbeholdt.</Text>
+                <Text fontSize={14} color='#dbdbdb'>2022 © Fixbil - Alle rettigheter forbeholdt.</Text>
             </Container>
         </Box>
     );
