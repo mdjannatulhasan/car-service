@@ -20,7 +20,8 @@ function MyApp({ Component, pageProps }) {
             200: '#ffcaa8',
             100: '#ffe6d4',
             50: '#fff4ed',
-            'btn': '#FF773D'
+            'btn2': '#FF773D',
+            'btn': '#2B3FFF'
         },
         linkText: {
             500: '#1c3fb7',
