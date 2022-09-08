@@ -30,20 +30,22 @@ export default function Home() {
             <FrontendHeader />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
-                    <Box color='white'>
+                    <Box color='white' textAlign='center'>
                         <HeroTitle>
                             <TextPrimary>Foretrukket verksted</TextPrimary><br />
                             i Bergen, Sotra, Askøy & Alver
                         </HeroTitle>
-                        <Box maxW='450px' fontWeight={500}>
+                        <Box maxW='450px' fontWeight={500} mx='auto'>
                             <TextBlock color='white'>
                                 Våre bilverksteder i Bergen og omegn utfører reperasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.
                             </TextBlock>
                         </Box>
+                        <Flex minW='200px' mb={{ base: 5, lg: 8 }} justify='center' gap={6}>
+                            <PrimaryButton>Bestill Time</PrimaryButton>
+                            <PrimaryButton>Ring oss</PrimaryButton>
+                        </Flex>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }}>
-                            <Box minW='200px' mb={{ base: 5, lg: 0 }}>
-                                <PrimaryButton>Bestill Time</PrimaryButton>
-                            </Box>
+
                             <Flex bg='white' px={4} py={3} alignItems='center' color='#000000' borderRadius={4}>
                                 <Form
                                     columns={5}
