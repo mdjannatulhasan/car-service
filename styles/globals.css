@@ -142,3 +142,31 @@ input::placeholder,textarea::placeholder{
 textarea::placeholder{
     font-family: 'Lexend', sans-serif;
 }
+.paginationBlog:hover{
+    color: #FFFFFF;
+}
+.paginationBlog{
+    padding: 10px;
+    height: 40px;
+    width: 45px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: #4b4b4b;
+    cursor: pointer;
+}
+.paginationBlog:hover::after{
+    background-color: #FF773D;
+    color: #ffffff;
+}
+.paginationBlog::after{
+    position: absolute;
+    content: '';
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    background-color: #D9D9D9;
+    padding: 10px;
+    height: 40px;
+    width: 45px;
+    transform: rotate(90deg);
+}
