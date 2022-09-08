@@ -33,7 +33,7 @@ import axios from "axios"
 /**
  * Exported Component
  */
-export const Form = ({ api, method, fields, success, button, columns = 1, columnsSm = 1, columnsMd = 1, columnsBase = 1 }) => {
+export const Form = ({ api, method, fields, success, button, columns = 1, columnsSm = 1, columnsMd = 1, columnsBase = 1, color, inputBg }) => {
     const toast = useToast()
     const initialValues = {},
         validationRules = {}
@@ -94,12 +94,13 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
                         return (
                             <GridItem key={key} colSpan={field.colSpan || 1}>
                                 <FormControl isInvalid={formik.touched[key] && formik.errors[key]}>
-                                    {field.label && <FormLabel color='sectionText.500'>{field?.label}</FormLabel>}
+                                    {field.label && <FormLabel color={color || 'sectionText.500'}>{field?.label}</FormLabel>}
                                     <Textarea
                                         // onChange={handleInputChange}
                                         placeholder={field.placeholder}
                                         size='sm'
                                         borderRadius={6}
+                                        bg={inputBg}
                                     />
                                 </FormControl>
                             </GridItem>
@@ -108,8 +109,8 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
                         return (
                             <GridItem key={key} colSpan={field.colSpan || 1}>
                                 <FormControl isInvalid={formik.touched[key] && formik.errors[key]}>
-                                    {field.label && <FormLabel color='sectionText.500'>{field?.label}</FormLabel>}
-                                    <Input type={field.type} {...formik.getFieldProps(key)} placeholder={field?.placeholder} />
+                                    {field.label && <FormLabel color={color || 'sectionText.500'}>{field?.label}</FormLabel>}
+                                    <Input type={field.type} {...formik.getFieldProps(key)} placeholder={field?.placeholder} bg={inputBg} />
                                     <FormErrorMessage>{formik.errors[key]}</FormErrorMessage>
 
                                 </FormControl>
@@ -119,7 +120,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
                 })}
                 {button?.colSpanBase && <GridItem colSpan={{ base: button.colSpanBase || 1, md: button.colSpanMd || 1, sm: button.colSpanSm || 1, lg: button.colSpanLg || 1, }}>
                     {/* submit button */}
-                    <Button type="submit" w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }} height='40px'>
+                    <Button type="submit" w="full" bg={button?.bg || 'brand.btn'} color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }} height='40px'>
                         <HStack>
                             {isLoading && <Spinner size="sm" />}
                             {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}
@@ -132,7 +133,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
             {/* submit button */}
             {!button?.colSpanBase && <GridItem>
                 {/* submit button */}
-                <Button type="submit" mt={4} w="full" bg='brand.btn' color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }}>
+                <Button type="submit" mt={4} w="full" bg={button?.bg || 'brand.btn'} color='white' borderRadius={6} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'brand.500' }}>
                     <HStack>
                         {isLoading && <Spinner size="sm" />}
                         {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}

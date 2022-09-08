@@ -27,7 +27,7 @@ export default function Home() {
                 <title>Fixbil</title>
             </Head>
             <FrontendHeader />
-            <FinancialFixbil mt={12} />
+            <FinancialFixbil mt={16} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover'>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <Box color='white'>
