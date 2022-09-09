@@ -8,7 +8,7 @@ import SingleWorkshopSlider from './SingleWorkshopSlider';
 const WorkshopSlider = ({ workshopData, isLoading, path, roundedBg }) => {
     return (
         <Swiper
-            className='allServiceSlider'
+            className='allServiceSlider workshop'
             modules={[Navigation]}
             spaceBetween={30}
             slidesPerView={4}
