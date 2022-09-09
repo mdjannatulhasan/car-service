@@ -23,7 +23,7 @@ const WorkshopSlider = ({ workshopData, isLoading, path, roundedBg }) => {
                     spaceBetween: 20,
                 },
                 420: {
-                    slidesPerView: 2,
+                    slidesPerView: 1,
                     spaceBetween: 20,
                 },
                 780: {
