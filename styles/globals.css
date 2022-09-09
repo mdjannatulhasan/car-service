@@ -124,14 +124,24 @@ body{
     .allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
         height: 30px;
         width: 30px;
+        top: 70.4%;
+        transform: translateY(-50%) !important;
     }
 }
 
+@media only screen and (max-width: 520px) and (min-width:420px){
+    .allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
+        height: 30px;
+        width: 30px;
+        top: 71% !important;
+        transform: translateY(-50%) !important;
+    }
+}
 @media only screen and (max-width: 420px){
     .allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
         height: 30px;
         width: 30px;
-        top: 65%;
+        top: 65% !important;
         transform: translateY(-50%) !important;
     }
 }
