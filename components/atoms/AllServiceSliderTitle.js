@@ -1,9 +1,9 @@
 import { Heading } from '@chakra-ui/react';
 import React from 'react';
 
-const AllServiceSliderTitle = ({ children }) => {
+const AllServiceSliderTitle = ({ children, fontWeight }) => {
     return (
-        <Heading fontSize={18} fontWeight={500}>{children}</Heading>
+        <Heading fontSize={16} fontWeight={fontWeight || 500}>{children}</Heading>
     );
 };
 
