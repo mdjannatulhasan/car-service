@@ -12,7 +12,7 @@ const SingleWorkshopSliderNew = ({ imageIcon, sliderTitle, url, text, path, roun
                 </Link>
             </GridItem>
             <GridItem colSpan={2} p={2}>
-                <Link fontSize={18} href={url} textAlign='left' pl={{ lg: 2 }} _hover={{ textDecoration: 'none' }} display='block' >
+                <Link fontSize={18} href={url} textAlign='left' pl={{ lg: 2 }} pr={{ lg: 2 }} _hover={{ textDecoration: 'none' }} display='block' >
                     <AllServiceSliderTitle fontWeight={500}>{sliderTitle}</AllServiceSliderTitle>
                 </Link>
             </GridItem>
