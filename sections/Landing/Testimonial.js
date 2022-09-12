@@ -20,7 +20,7 @@ const Testimonial = () => {
                         review2='“Veldig god service, dyktige mekanikere, og meget hyggelig kundemottak.”'
                     />
                     <TestimonialColumn
-                        mt={0}
+                        mt={7}
                         mb={5}
                         name='Trude Vatne'
                         profileImage={image1}
@@ -40,7 +40,7 @@ const Testimonial = () => {
                         review2='“God service og positivt personell.”'
                     />
                     <TestimonialColumn
-                        mt={0}
+                        mt={7}
                         mb={5}
                         name='Ole Bjørn Rekdal'
                         profileImage={image1}

@@ -9,8 +9,18 @@ import TextPrimary from '../../components/atoms/TextPrimary'
 import GetWorkshops from '../../hooks/GetWorkshops'
 
 import { Wrapper, Status } from "@googlemaps/react-wrapper";
+import { useEffect, useRef, useState } from 'react'
 
 export default function Home() {
+    const ref = useRef(null);
+    const [map, setMap] = useState();
+
+    useEffect(() => {
+        if (ref.current && !map) {
+            setMap(new window.google.maps.Map(ref.current, {}));
+        }
+    }, [ref, map]);
+
     const router = useRouter();
     const { workshopName } = router.query;
     const render = (status = Status) => {
@@ -22,6 +32,7 @@ export default function Home() {
     if (workshopLoading) {
         return 'loading....'
     }
+
     return (
         <>
             <Head>
