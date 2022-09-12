@@ -9,18 +9,9 @@ import TextPrimary from '../../components/atoms/TextPrimary'
 import GetWorkshops from '../../hooks/GetWorkshops'
 
 import { Wrapper, Status } from "@googlemaps/react-wrapper";
-import { useEffect, useRef, useState } from 'react'
+import Map from '../../components/GoogleMap/Map'
 
 export default function Home() {
-    const ref = useRef(null);
-    const [map, setMap] = useState();
-
-    useEffect(() => {
-        if (ref.current && !map) {
-            setMap(new window.google.maps.Map(ref.current, {}));
-        }
-    }, [ref, map]);
-
     const router = useRouter();
     const { workshopName } = router.query;
     const render = (status = Status) => {
@@ -44,14 +35,12 @@ export default function Home() {
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <TextPrimary>Alle Verksteder</TextPrimary>
+                            <>Alle Verksteder</>
                         </HeroTitle>
                     </VStack>
                 </Container>
             </Box>
-            <Wrapper apiKey={"AIzaSyD02t_VDReDcQESF7uPlqgE77nXfLWS7iU"} render={render}>
-
-            </Wrapper>
+            <Map coordinates={{ lat: 1, lng: 1 }}></Map>
             <FrontendFooter />
         </>
     )

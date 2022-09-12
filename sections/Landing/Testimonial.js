@@ -18,7 +18,7 @@ const Testimonial = () => {
     return (
         <Box as='section' py={16}>
             <Container maxW='container.2xl'>
-                <SectionTitle textAlign='center'>Fornøyde <TextPrimary>kunder</TextPrimary></SectionTitle>
+                <SectionTitle textAlign='center'>Fornøyde <>kunder</></SectionTitle>
                 <Hide below='md'>
                     <Grid templateColumns={{ sm: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} gap={5} mt={8}>
                         <TestimonialColumn

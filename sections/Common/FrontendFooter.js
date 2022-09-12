@@ -7,6 +7,8 @@ import GetServices from '../../hooks/GetServices';
 import GetWorkshops from '../../hooks/GetWorkshops';
 import fixDark from './../../images/logo-dark.png'
 import automester from './../../images/logo-auto.png'
+import * as yup from 'yup'
+import { Form } from './Form';
 
 const FrontendFooter = () => {
     const { servicesData } = GetServices();
@@ -20,7 +22,30 @@ const FrontendFooter = () => {
                             <Image alt='' src={fixDark?.src} maxW='150px'></Image>
                             <Image alt='' src={automester?.src} maxW='150px'></Image>
                         </HStack>
-                        <Text color='#dbdbdb' mt={7}>Fixbil tilbyr verkstedstjenester til konkurransedyktige priser. Våre bilverksteder i Bergen og omegn utfører reparasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.</Text>
+                        <Text color='#dbdbdb' my={7}>Fixbil tilbyr verkstedstjenester til konkurransedyktige priser. Våre bilverksteder i Bergen og omegn utfører reparasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.</Text>
+                        <Form
+                            api="/api/auth/login"
+                            method="POST"
+                            columns={1}
+                            color='#ffffff'
+                            plColor='#ffffff60'
+                            fields={{
+                                email: {
+                                    colSpan: 1,
+                                    placeholder: "Email",
+                                    type: "email",
+                                    validate: yup.string().email().required(),
+                                },
+                            }}
+                            success={{
+                                message: "Login successful!",
+                                redirect: "/dashboard",
+                            }}
+                            button={{
+                                text: "SUBSCRIBE",
+                                loadingText: "Sending...",
+                            }}
+                        />
                     </GridItem>
                     <GridItem order={{ base: 2, lg: 1 }}>
                         <VStack spacing={7} align={{ lg: 'flex-start' }}>

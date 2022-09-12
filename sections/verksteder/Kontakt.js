@@ -21,7 +21,7 @@ const Kontakt = ({ workshop }) => {
                         </VStack>
                     </GridItem>
                     <GridItem px={8} py={9} colSpan={2}>
-                        <Text fontSize='30px' fontWeight='600' mb={6}>Contact <TextPrimary>Us</TextPrimary></Text>
+                        <Text fontSize='30px' fontWeight='600' mb={6}>Contact <>Us</></Text>
                         <ContactForm></ContactForm>
                     </GridItem>
                 </Grid>

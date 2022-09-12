@@ -33,7 +33,7 @@ import axios from "axios"
 /**
  * Exported Component
  */
-export const Form = ({ api, method, fields, success, button, columns = 1, columnsSm = 1, columnsMd = 1, columnsBase = 1, color, inputBg }) => {
+export const Form = ({ api, method, fields, success, button, columns = 1, columnsSm = 1, columnsMd = 1, columnsBase = 1, color, inputBg, plColor }) => {
     const toast = useToast()
     const initialValues = {},
         validationRules = {}
@@ -101,6 +101,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
                                         size='sm'
                                         borderRadius={6}
                                         bg={inputBg}
+                                        color={color}
                                     />
                                 </FormControl>
                             </GridItem>
@@ -110,7 +111,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
                             <GridItem key={key} colSpan={field.colSpan || 1}>
                                 <FormControl isInvalid={formik.touched[key] && formik.errors[key]}>
                                     {field.label && <FormLabel color={color || 'sectionText.500'}>{field?.label}</FormLabel>}
-                                    <Input type={field.type} {...formik.getFieldProps(key)} placeholder={field?.placeholder} bg={inputBg} />
+                                    <Input type={field.type} {...formik.getFieldProps(key)} placeholder={field?.placeholder} bg={inputBg} color={color} _placeholder={{ color: plColor || 'inherit' }} />
                                     <FormErrorMessage>{formik.errors[key]}</FormErrorMessage>
 
                                 </FormControl>

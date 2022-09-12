@@ -29,7 +29,7 @@ const index = () => {
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <TextPrimary>Kontakt</TextPrimary>
+                            <>Kontakt</>
                         </HeroTitle>
                     </VStack>
                 </Container>
@@ -38,7 +38,7 @@ const index = () => {
                 <Container maxW='container.2xl' py={{ base: 16, lg: 16 }} color='#262125'>
                     <Grid templateColumns={{ sm: 'repeat(1,1fr)', lg: 'repeat(5,1fr)' }} gap={9} alignItems='center'>
                         <GridItem colSpan={{ lg: 3 }} order={{ base: 2, lg: 1 }}>
-                            <Text fontSize='30px' fontWeight='600' mb={6}>Contact <TextPrimary>Us</TextPrimary></Text>
+                            <Text fontSize='30px' fontWeight='600' mb={6}>Contact <>Us</></Text>
                             <ContactForm></ContactForm>
                         </GridItem>
                         <GridItem colSpan={{ lg: 2 }} maxW='400px' order={{ base: 1, lg: 2 }}>

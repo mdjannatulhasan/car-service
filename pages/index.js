@@ -10,14 +10,11 @@ import herobg from './../images/hero.png'
 import * as yup from 'yup'
 import AllServicesSlider from '../sections/Landing/AllServicesSlider'
 import FinancialFixbil from '../sections/Landing/FinancialFixbil'
-import OrderService from '../sections/Landing/OrderService'
 import FrontendFooter from '../sections/Common/FrontendFooter'
-import AboutUs from '../sections/Landing/AboutUs'
 import Testimonial from '../sections/Landing/Testimonial'
 import BrandService from '../sections/Landing/BrandService'
 import SubscriptionLetter from '../sections/Landing/SubscriptionLetter'
 import FAQSection from '../sections/Landing/FAQSection'
-import FloatingButton from '../components/atoms/FloatingButton'
 import FeaturedServices from '../sections/Landing/FeaturedServices'
 import NewAboutUs from '../sections/Landing/NewAboutUs'
 
@@ -32,7 +29,7 @@ export default function Home() {
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <Box color='white' textAlign='center'>
                         <HeroTitle>
-                            <TextPrimary>Foretrukket verksted</TextPrimary><br />
+                            <>Foretrukket verksted</><br />
                             i Bergen, Sotra, Askøy & Alver
                         </HeroTitle>
                         <Box maxW='450px' fontWeight={500} mx='auto'>
@@ -96,7 +93,6 @@ export default function Home() {
             <NewAboutUs />
             <Testimonial />
             <AllServicesSlider />
-            <SubscriptionLetter />
             <FAQSection></FAQSection>
 
             <FrontendFooter />

@@ -1,36 +1,52 @@
-import { Box, Container, Grid, GridItem, Skeleton } from '@chakra-ui/react';
+import { Box, Container, Grid, GridItem, Skeleton, VStack } from '@chakra-ui/react';
 import Head from 'next/head';
 import React from 'react';
+import HeroTitle from '../../components/atoms/HeroTitle';
 import SectionTitle from '../../components/atoms/SectionTitle';
+import TextPrimary from '../../components/atoms/TextPrimary';
 import SingleSlideAllService from '../../components/molecules/LandingPage/SingleSlideAllService';
+import SingleServiceListing from '../../components/molecules/ServicePage/SingleServiceListing';
 import GetServices from '../../hooks/GetServices';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';
+import herobg from './.././../images/hero.png'
 
 const index = () => {
-    const { data, isLoading } = GetServices();
+    const { servicesData, isLoading } = GetServices();
     return (
         <>
             <Head>
                 <title>Fixbil - Tjenester</title>
             </Head>
             <FrontendHeader />
+            <Head>
+                <link rel="shortcut icon" href='./../favicon.svg' />
+                <title>Fixbil - Verksteder</title>
+            </Head>
+            <FrontendHeader />
+            <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
+                <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
+                    <VStack color='white' textAlign='center' spacing={12}>
+                        <HeroTitle>
+                            <>Alle våre tjenester</>
+                        </HeroTitle>
+                    </VStack>
+                </Container>
+            </Box>
             <Box as='section' py={16}>
                 <Container maxW='container.xl'>
-                    <SectionTitle>Alle våre tjenester</SectionTitle>
-                    <Grid templateColumns={{ lg: 'repeat(4,1fr)' }} gap={10} mt={9}>
+                    <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={10} mt={9}>
 
-                        {data?.data.map(service =>
+                        {servicesData?.data.map(service =>
                             <GridItem key={service?.id}>
                                 <Skeleton isLoaded={isLoading === false ? true : false}>
-                                    <SingleSlideAllService
-                                        percent='10%'
+                                    <SingleServiceListing
+                                        imgBg={herobg}
                                         imageIcon={service?.imageIcon}
-                                        sliderTitle={service?.name}
-                                        buttonTitle='Les Mer'
-                                        price='$15.99'
+                                        title={service?.name}
                                         url={`/tjenester/${service?.slug}`}
                                         path='../'
+                                        desc='Leave the work to a professional dealer and expect a higher selling price than if you sell privately.Leave the work to a professional dealer and expect a higher selling price than if you sell privately.Leave the work to a professional dealer and expect a higher selling price than if you sell privately.'
                                     /></Skeleton>
                             </GridItem>
                         )}

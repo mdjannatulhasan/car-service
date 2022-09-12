@@ -42,7 +42,7 @@ export default function Home() {
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <TextPrimary>{thisWorkshop[0]?.name}</TextPrimary><br />
+                            <>{thisWorkshop[0]?.name}</><br />
                             Velkommen til ditt lokale bilverksted i Arna
                         </HeroTitle>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }} maxW='850px'>

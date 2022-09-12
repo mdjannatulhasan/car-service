@@ -28,7 +28,7 @@ const index = () => {
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <TextPrimary>Blogg</TextPrimary><br />
+                            <>Blogg</><br />
                             Velkommen til ditt lokale bilverksted i Arna
                         </HeroTitle>
                     </VStack>
