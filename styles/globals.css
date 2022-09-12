@@ -70,6 +70,11 @@ body{
     display: none !important;
 }
 
+.allServiceSlider.workshop .swiper-button-prev, .allServiceSlider.workshop .swiper-button-next {
+
+    top: 72%;
+    transform: translateY(-50%) !important;
+}
 .allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
     background-color: #ffa571;
     color: white;
@@ -77,10 +82,8 @@ body{
     width: 40px;
     z-index: 100;
     border-radius: 4px;
-    top: 72%;
-    transform: translateY(-50%) !important;
 }
-.allServiceSlider.workshop .swiper-button-prev, .allServiceSlider.workshop .swiper-button-next{
+.allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next{
     background-color: rgba(255, 255, 255, 0.536);
     color: #000000 !important;
 }
@@ -121,7 +124,7 @@ body{
     .reviewSlider {
         background-color: #ffffff !important;
     }
-    .allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
+    .allServiceSlider.workshop .swiper-button-prev, .allServiceSlider.workshop .swiper-button-next {
         height: 30px;
         width: 30px;
         top: 73.5%;
@@ -130,7 +133,7 @@ body{
 }
 
 @media only screen and (max-width: 520px) and (min-width:420px){
-    .allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
+    .allServiceSlider.workshop .swiper-button-prev, .allServiceSlider.workshop .swiper-button-next {
         height: 30px;
         width: 30px;
         top: 74% !important;
@@ -138,7 +141,7 @@ body{
     }
 }
 @media only screen and (max-width: 420px){
-    .allServiceSlider .swiper-button-prev, .allServiceSlider .swiper-button-next {
+    .allServiceSlider.workshop .swiper-button-prev, .allServiceSlider.workshop .swiper-button-next {
         height: 30px;
         width: 30px;
         top: 72% !important;

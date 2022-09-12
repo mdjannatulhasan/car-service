@@ -1,55 +1,100 @@
-import { Box, Container, Grid, GridItem, Text } from '@chakra-ui/react';
+import { Box, Container, Grid, GridItem, Hide, Show, Text } from '@chakra-ui/react';
 import React from 'react';
+import { Autoplay, Navigation, Pagination } from 'swiper';
+import { Swiper, SwiperSlide } from 'swiper/react';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import TextPrimary from '../../components/atoms/TextPrimary';
 import TestimonialColumn from '../../components/molecules/LandingPage/TestimonialColumn';
+import GetTestimonial from '../../hooks/GetTestimonials';
 import image1 from './../../images/ProfileImg.png'
+import TestimonialCard from './../../components/molecules/LandingPage/TestimonialCard'
+
 const Testimonial = () => {
+    const { testimonialData, testimonialLoading } = GetTestimonial();
+    if (testimonialLoading) {
+        return 'Loading......'
+    }
+    let testimonials = testimonialData?.data;
     return (
         <Box as='section' py={16}>
             <Container maxW='container.2xl'>
                 <SectionTitle textAlign='center'>Fornøyde <TextPrimary>kunder</TextPrimary></SectionTitle>
-                <Grid templateColumns={{ sm: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} gap={5} mt={8}>
-                    <TestimonialColumn
-                        mb={5}
-                        name='Håkon Mjøs'
-                        profileImage='https://lh3.googleusercontent.com/a/AItbvmmMzVRuSflPuZxz-EF19SsyjdwsVoKsOH22O6wA=s40-c-c0x00000000-cc-rp-mo-br100'
-                        review='“Veldig fornøyd! Flinke folk og alt som avtalt 🙌”'
-                        name2='Joakim Birkeland'
-                        profileImage2='https://lh3.googleusercontent.com/a-/AFdZucrpXFDi2E9ydVZOScS5Vo_svZ1PsisK8DkMT3sOVg=s40-c-c0x00000000-cc-rp-mo-br100'
-                        review2='“Veldig god service, dyktige mekanikere, og meget hyggelig kundemottak.”'
-                    />
-                    <TestimonialColumn
-                        mt={7}
-                        mb={5}
-                        name='Trude Vatne'
-                        profileImage={image1}
-                        review='“Veldig hyggelige, hjelpsomme, effektive og dyktige ansatte. Anbefales👍”'
-                        name2='Geir Arne Giseth'
-                        profileImage2={image1}
-                        review2='“Fornøyd med jobben, utført ihht avtalt tid og pris. Forsøkte ikke å selge inn annet unødvendig arbeid selv om de påpekte ting som kunne vurderes på sikt.”'
-                    />
-                    <TestimonialColumn
-                        mb={5}
-                        name='Tine-I. D. Andersen'
-                        profileImage={image1}
-                        review='“De ansatte har et hjerte av gull og har gitt service langt ut over det en kan forvente, gang på gang! Tusen takk! 💛”'
+                <Hide below='md'>
+                    <Grid templateColumns={{ sm: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} gap={5} mt={8}>
+                        <TestimonialColumn
+                            mb={5}
+                            name={testimonials[0]?.name}
+                            review={testimonials[0]?.review}
+                            name2={testimonials[1]?.name}
+                            review2={testimonials[1]?.review}
+                        />
+                        <TestimonialColumn
+                            mt={7}
+                            mb={5}
+                            name={testimonials[2]?.name}
+                            review={testimonials[2]?.review}
+                            name2={testimonials[3]?.name}
+                            review2={testimonials[3]?.review}
+                        />
+                        <TestimonialColumn
+                            mb={5}
+                            name={testimonials[4]?.name}
+                            review={testimonials[4]?.review}
+                            name2={testimonials[5]?.name}
+                            review2={testimonials[5]?.review}
+                        />
+                        <TestimonialColumn
+                            mt={7}
+                            mb={5}
+                            name={testimonials[6]?.name}
+                            review={testimonials[6]?.review}
+                            name2={testimonials[7]?.name}
+                            review2={testimonials[7]?.review}
+                        />
+                    </Grid>
+                </Hide>
+                <Show below='md'>
+                    <Swiper
+                        className='allServiceSlider'
+                        modules={[Navigation, Autoplay]}
+                        spaceBetween={30}
+                        slidesPerView={4}
+                        speed={800}
+                        navigation={true}
+                        autoplay
+                        pagination={{
+                            clickable: true,
+                        }}
+                        breakpoints={{
+                            0: {
+                                slidesPerView: 1,
+                                spaceBetween: 20,
+                            },
+                            420: {
+                                slidesPerView: 1,
+                                spaceBetween: 20,
+                            },
+                            780: {
+                                slidesPerView: 3,
+                                spaceBetween: 30,
+                            },
+                            980: {
+                                slidesPerView: 4,
+                                spaceBetween: 40,
+                            },
+                        }}
+                    >
 
-                        name2='Bengt Hammer'
-                        profileImage2={image1}
-                        review2='“God service og positivt personell.”'
-                    />
-                    <TestimonialColumn
-                        mt={7}
-                        mb={5}
-                        name='Ole Bjørn Rekdal'
-                        profileImage={image1}
-                        review='“Fantastisk service gjennom flere år! Anbefales på det sterkeste.”'
-                        name2='Asle Toftum'
-                        profileImage2={image1}
-                        review2='“Hyggelige folk med stor kunnskap.”'
-                    />
-                </Grid>
+                        {testimonials.map(testimony => <SwiperSlide key={testimony?.id}>
+                            <TestimonialCard
+                                name={testimony?.name}
+                                review={testimony?.review}
+                            />
+                        </SwiperSlide>)
+                        }
+
+                    </Swiper>
+                </Show>
             </Container>
         </Box>
     );
