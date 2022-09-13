@@ -14,38 +14,31 @@ const markerStyle = {
 const MyMap = ({ address }) => {
 
     const [coordinates, setCoordinates] = useState({ lat: 0, lng: 0 })
-    useEffect(() => {
-        const getCoordinates = async (address) => {
-            var geocoder = new google.maps.Geocoder();
-            geocoder.geocode({ 'address': address }, function (results, status) {
-                if (status == google.maps.GeocoderStatus.OK) {
-                    setCoordinates({ lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() });
-                } else {
-                    console.log("Request failed.")
-                }
-            });
-        }
-        getCoordinates(address);
-    }, [address])
-    console.log(coordinates)
-
+    const getCoordinates = async (address) => {
+        var geocoder = new google.maps.Geocoder();
+        geocoder.geocode({ 'address': address }, function (results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                setCoordinates({ lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() });
+            }
+        });
+    }
 
     return (
         <Box height='300px' w='full'>
 
             <GoogleMapReact
-                bootstrapURLKeys={{ key: 'AIzaSyD02t_VDReDcQESF7uPlqgE77nXfLWS7iU' }}
-                defaultCenter={coordinates}
+                bootstrapURLKeys={{ key: 'AIzaSyD02t_VDReDcQESF7uPlqgE77nXfLWS7iU', libraries: ['places', 'geometry', 'drawing', 'visualization'] }}
                 center={coordinates}
                 defaultZoom={14}
                 margin={[50, 50, 50, 50]}
                 options={""}
                 onChange={() => { }}
                 onChildClick={() => { }}
+                yesIWantToUseGoogleMapApiInternals={true}
+                onGoogleApiLoaded={() => getCoordinates(address)}
             >
-                <LocationMarkerIcon style={markerStyle} lat={coordinates?.lat} lng={coordinates?.lng} width='40px' color='#F36424' />
+                <LocationMarkerIcon style={markerStyle} lat={coordinates?.lat} lng={coordinates?.lng} width='40px' color='#F36424' text='my marker' />
             </GoogleMapReact>
-            <Script src="http://maps.googleapis.com/maps/api/js?sensor=false" ></Script>
         </Box>
     )
 }

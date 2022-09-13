@@ -12,6 +12,7 @@ import { Wrapper, Status } from "@googlemaps/react-wrapper";
 import Map from '../../components/GoogleMap/MyMap'
 import MyMap from '../../components/GoogleMap/MyMap'
 import Script from 'next/script'
+import SingleWorkshopListing from '../../sections/verksteder/SingleWorkshopListing'
 
 export default function Home() {
     const router = useRouter();
@@ -42,10 +43,11 @@ export default function Home() {
                     </VStack>
                 </Container>
             </Box>
-            <Grid templateColumns={{ lg: 'repeat(2,1fr)' }}>
-                {/* {workshopData?.data.map(workshop => )} */}
-                <MyMap address='Fixbil Arna, Arnatvedtvegen 143, 5262 Arnatvedt'></MyMap>
-            </Grid>
+            <Container maxW='container.2xl'>
+                <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={10}>
+                    {workshopData?.data.map(workshop => <SingleWorkshopListing key={workshop?.id} workshop={workshop} />)}
+                </Grid>
+            </Container>
             <FrontendFooter />
         </>
     )
