@@ -16,7 +16,7 @@ const SingleWorkshopListing = ({ workshop }) => {
                     <Flex align='flex-start' gap={3} mt={3}><Box mt={1} color='brand.btn'><ClockIcon width={22} /></Box>{workshop?.openingHours}</Flex>
                     <Grid templateColumns='repeat(2,1fr)' gap={3} fontSize='13px' mt={5}>
                         <GridItem>
-                            <Link border='1px solid' borderColor='brand.btn' color='brand.btn' rounded={100} py={1} px={2} display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: 'brand.btn', color: '#ffffff' }} href={`tel:${workshop?.mobile}`}>Ring Oss</Link>
+                            <Link border='1px solid' borderColor='#58F267' color='#000000' rounded={100} py={1} px={2} display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: '#58F267', color: '#000000' }} href={`tel:${workshop?.mobile}`}>Ring Oss</Link>
                         </GridItem>
                         <GridItem>
                             <Link bg='brand.btn' border='1px solid' borderColor='brand.btn' rounded={100} py={1} px={2} color='white' display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: 'transparent', color: 'brand.btn' }}>Bestill Time</Link>

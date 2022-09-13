@@ -19,10 +19,10 @@ const MyMap = ({ address }) => {
         geocoder.geocode({ 'address': address }, function (results, status) {
             if (status == google.maps.GeocoderStatus.OK) {
                 setCoordinates({ lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() });
+                console.log(coordinates)
             }
         });
     }
-
     return (
         <Box height='100%' w='full'>
 
