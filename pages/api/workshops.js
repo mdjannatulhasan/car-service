@@ -1,7 +1,6 @@
 export default function handler(req, res) {
     res.status(200).json([
         { id: 1, imageIcon: 'images/call.svg', name: 'Arna', slug: 'fixbil-arna', description: '', shortDescription: '', featured: '', location: 'Fixbil Arna, Arnatvedtvegen 143, 5262 Arnatvedt', mail: 'arna@fixbil.no', mobile: '55190020', openingHours: 'Mandag til Fredag 08:00 - 16:00' },
-        { id: 2, imageIcon: 'images/call.svg', name: 'Åsane', slug: 'fixbil-asane', description: '', shortDescription: '', featured: '', location: 'Fixbil Åsane, Liamyrane 6, 5132 Nyborg', mail: 'asane@fixbil.no', mobile: '53019191', openingHours: 'Mandag til Fredag 08:00 - 16:00' },
         { id: 3, imageIcon: 'images/call.svg', name: 'Auto Speed', slug: 'fixbil-auto-speed', description: '', shortDescription: '', featured: '', location: 'Auto Speed AS, Odins veg 110, 5221 Nesttun', mail: 'autospeed@fixbil.no', mobile: '55133015', openingHours: 'Mandag til Fredag 07:30 - 16:00' },
         { id: 7, imageIcon: 'images/call.svg', name: 'Knarvik', slug: 'fixbil-knarvik', description: '', shortDescription: '', featured: '', location: 'Fixbil Knarvik Isdalstø, Bruvegen 3, 5914 Isdalstø', mail: 'knarvik@fixbil.no', mobile: '56356990', openingHours: 'Mandag til Fredag 08:00 - 16:00' },
         { id: 8, imageIcon: 'images/call.svg', name: 'Landås', slug: 'fixbil-landas', description: '', shortDescription: '', featured: '', location: 'Fixbil Landås, Kolstien 2, 5094 Bergen', mail: 'landaas@fixbil.no', mobile: '55280818', openingHours: 'Man - tor: 07:30 - 16:00, Fredager 07:30 - 15:30' },
@@ -14,5 +13,6 @@ export default function handler(req, res) {
         { id: 4, imageIcon: 'images/call.svg', name: 'Damsgaard karosseri', slug: 'fixbil-damsgaard-karosseri', description: '', shortDescription: '', featured: '', location: 'Simonsviken Næringspark, Sjøkrigsskoleveien 15, 5161 Laksevåg', mail: 'damsgaardkarosseri@fixbil.no', mobile: '55200091', openingHours: 'Mandag til Fredag 07:30 - 16:00' },
         { id: 6, imageIcon: 'images/call.svg', name: 'Fana Dekksenter', slug: 'fana-dekksenter', description: '', shortDescription: '', featured: '', location: 'Fana Dekksenter, Fanavegen 15, 5221 Nesttun', mail: 'fanadekk@fixbil.no', mobile: '55708131', openingHours: 'Mandag til Fredag 08:00 - 16:00' },
         { id: 14, imageIcon: 'images/call.svg', name: 'Understellsbehandling', slug: 'fana-dekksenter', description: '', shortDescription: '', featured: '', location: 'Fana Dekksenter, Fanavegen 15, 5221 Nesttun', mail: 'fanadekk@fixbil.no', mobile: '55708131', openingHours: 'Mandag til Fredag 08:00 - 16:00' },
+        { id: 2, imageIcon: 'images/call.svg', name: 'Åsane', slug: 'fixbil-asane', description: '', shortDescription: '', featured: '', location: 'Fixbil Åsane, Liamyrane 6, 5132 Nyborg', mail: 'asane@fixbil.no', mobile: '53019191', openingHours: 'Mandag til Fredag 08:00 - 16:00' },
     ])
 }
