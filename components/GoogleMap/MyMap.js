@@ -24,13 +24,13 @@ const MyMap = ({ address }) => {
     }
 
     return (
-        <Box height='300px' w='full'>
+        <Box height='200px' w='full'>
 
             <GoogleMapReact
-                bootstrapURLKeys={{ key: 'AIzaSyD02t_VDReDcQESF7uPlqgE77nXfLWS7iU', libraries: ['places', 'geometry', 'drawing', 'visualization'] }}
+                bootstrapURLKeys={{ key: 'AIzaSyD02t_VDReDcQESF7uPlqgE77nXfLWS7iU' }}
                 center={coordinates}
                 defaultZoom={14}
-                margin={[50, 50, 50, 50]}
+                margin={[0, 0, 0, 0]}
                 options={""}
                 onChange={() => { }}
                 onChildClick={() => { }}

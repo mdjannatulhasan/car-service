@@ -13,6 +13,10 @@ import Map from '../../components/GoogleMap/MyMap'
 import MyMap from '../../components/GoogleMap/MyMap'
 import Script from 'next/script'
 import SingleWorkshopListing from '../../sections/verksteder/SingleWorkshopListing'
+import SectionTitle from '../../components/atoms/SectionTitle'
+import PrimaryButton from '../../components/atoms/PrimaryButton'
+import NewAboutUs from '../../sections/Landing/NewAboutUs'
+import InfoSec from '../../sections/verksteder/InfoSec'
 
 export default function Home() {
     const router = useRouter();
@@ -43,11 +47,22 @@ export default function Home() {
                     </VStack>
                 </Container>
             </Box>
-            <Container maxW='container.2xl'>
+            <Container maxW='container.2xl' py={16}>
                 <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={10}>
                     {workshopData?.data.map(workshop => <SingleWorkshopListing key={workshop?.id} workshop={workshop} />)}
                 </Grid>
             </Container>
+            <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={0} mb={8}>
+                <Container maxW='container.2xl' py={{ base: 16, lg: 104 }} textAlign='center' color='white'>
+                    <SectionTitle>
+                        Boost up with us
+                    </SectionTitle>
+                    <Box mt={8}>
+                        <PrimaryButton>Bestil Time</PrimaryButton>
+                    </Box>
+                </Container>
+            </Box>
+            <NewAboutUs pb={16}></NewAboutUs>
             <FrontendFooter />
         </>
     )
