@@ -9,9 +9,9 @@ import CounterTitle from '../../components/molecules/LandingPage/CounterTitle';
 import ImagwWithOrangeShape from '../../components/molecules/LandingPage/ImagwWithOrangeShape';
 import mail from '../../images/mail.jpeg'
 
-const NewAboutUs = () => {
+const NewAboutUs = ({ pb }) => {
     return (
-        <Box as='section' py={8}>
+        <Box as='section' pt={8} pb={pb || 8}>
             <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8} px={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
                     <GridItem colSpan={{ lg: 3 }}>

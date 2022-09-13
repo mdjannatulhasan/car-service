@@ -9,7 +9,9 @@ import TextPrimary from '../../components/atoms/TextPrimary'
 import GetWorkshops from '../../hooks/GetWorkshops'
 
 import { Wrapper, Status } from "@googlemaps/react-wrapper";
-import Map from '../../components/GoogleMap/Map'
+import Map from '../../components/GoogleMap/MyMap'
+import MyMap from '../../components/GoogleMap/MyMap'
+import Script from 'next/script'
 
 export default function Home() {
     const router = useRouter();
@@ -40,7 +42,10 @@ export default function Home() {
                     </VStack>
                 </Container>
             </Box>
-            <Map coordinates={{ lat: 1, lng: 1 }}></Map>
+            <Grid templateColumns={{ lg: 'repeat(2,1fr)' }}>
+                {/* {workshopData?.data.map(workshop => )} */}
+                <MyMap address='Fixbil Arna, Arnatvedtvegen 143, 5262 Arnatvedt'></MyMap>
+            </Grid>
             <FrontendFooter />
         </>
     )

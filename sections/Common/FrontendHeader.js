@@ -38,9 +38,9 @@ const FrontendHeader = () => {
                                 </Grid>
                             </GridItem>
                             <GridItem>
-                                <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={7} pb={1} fontWeight={600}><Flex justify='space-between' align='center'><Box as='span'>Verksteder</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
+                                <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={7} pb={1} fontWeight={600} href='/verksteder'><Flex justify='space-between' align='center'><Box as='span'>Verksteder</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
                                 </Link>
-                                <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={7} pb={1} fontWeight={600}><Flex justify='space-between' align='center'><Box as='span'>Om oss</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
+                                <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={7} pb={1} fontWeight={600} href='/'><Flex justify='space-between' align='center'><Box as='span'>Om oss</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
                                 </Link>
                                 <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={7} pb={1} fontWeight={600} href='/kontakt'><Flex justify='space-between' align='center'><Box as='span'>Kontakt</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
                                 </Link>
