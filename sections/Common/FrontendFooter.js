@@ -51,7 +51,7 @@ const FrontendFooter = () => {
                         <VStack spacing={7} align={{ lg: 'flex-start' }}>
                             <FooterColumnTitle>Tjenester</FooterColumnTitle>
                             <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={2}>
-                                {servicesData?.data.map(service => <GridItem key={service?.id}><FooterLink>{service?.name}</FooterLink></GridItem>)}
+                                {servicesData?.data.map(service => <GridItem key={service?.id}><FooterLink url={`/tjenester/${service?.slug}`}>{service?.name}</FooterLink></GridItem>)}
                             </Grid>
                         </VStack>
                     </GridItem>
@@ -59,7 +59,7 @@ const FrontendFooter = () => {
                         <VStack spacing={7} align={{ lg: 'flex-start' }}>
                             <FooterColumnTitle>Verksteder</FooterColumnTitle>
                             <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={2}>
-                                {workshopData?.data.map(service => <GridItem key={service?.id}><FooterLink>{service?.name}</FooterLink></GridItem>)}
+                                {workshopData?.data.map(service => <GridItem key={service?.id}><FooterLink url={`/verksteder/${service?.slug}`}>{service?.name}</FooterLink></GridItem>)}
                             </Grid>
                         </VStack>
                     </GridItem>

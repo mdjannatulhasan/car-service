@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import SingleSlideAllService from './SingleSlideAllService';
 import SingleWorkshopSlider from './SingleWorkshopSlider';
 
-const ServicesSlider = ({ data, isLoading, path, roundedBg }) => {
+const ServicesSlider = ({ data, isLoading, path, imgWithBg }) => {
     return (
         <Swiper
             className='allServiceSlider'
@@ -48,7 +48,7 @@ const ServicesSlider = ({ data, isLoading, path, roundedBg }) => {
                         tel={service?.mobile}
                         path={path}
                         linkName={service?.linkName}
-
+                        imgWithBg={imgWithBg}
                     />
                 </SwiperSlide>)
             }

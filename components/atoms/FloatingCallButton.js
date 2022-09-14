@@ -18,7 +18,7 @@ const FloatingCallButton = () => {
         };
     }, []);
     return (
-        <Container position='fixed' maxW='container.2xl' left='50%' transform='translateX(-50%)' width='100%' zIndex={80} top={{ lg: '' }} bottom={{ base: '20px' }} textAlign='right'>
+        <Box position='absolute' right='0' transform='translateX(-30%)' zIndex={80} top={'91vh'} bottom={{ base: '20px' }}>
             <Menu>
                 <MenuButton bg='#58F267' className='menuBtn' borderRadius={100}>
                     <Flex boxShadow='0 0.0625rem 0.375rem rgb(0 0 0 / 16%)' p={2} align='center' borderRadius={100} border='3px solid #58F267' _hover={{ borderColor: 'brand.btn' }}>
@@ -46,7 +46,7 @@ const FloatingCallButton = () => {
                     </MenuItem>
                 </MenuList>
             </Menu>
-        </Container>
+        </Box>
     );
 };
 

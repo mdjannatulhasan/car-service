@@ -16,10 +16,10 @@ const FrontendHeader = () => {
 
     return (
         <>
-            <FloatingButton />
-            <FloatingCallButton />
             <Box position='fixed' top={0} left={0} right={0} bg='white' zIndex={90}>
                 <Container maxW='container.2xl' position='relative' zIndex={100} bg='white'>
+                    <FloatingButton />
+                    <FloatingCallButton />
                     <Flex justify='space-between' py={2} align='center'>
                         <Button bg='transparent' _hover='transparent' onClick={menuOpen} px={0} minW='100px' justifyContent='left'>{!open && <MenuAlt1Icon width={26} />} {open && <XIcon width={20} />} Menu</Button>
                         <Link href='/'><Image alt='' src={fixbilLogo?.src}></Image></Link>
@@ -31,7 +31,7 @@ const FrontendHeader = () => {
                     <Container maxW='container.2xl' py={{ base: 10, lg: 16 }}>
                         <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={{ lg: 16 }}>
                             <GridItem>
-                                <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={5} pb={1} fontWeight={600}><Flex justify='space-between' align='center'><Box as='span'>Tjenester</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
+                                <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={5} pb={1} fontWeight={600} href='/tjenester'><Flex justify='space-between' align='center'><Box as='span'>Tjenester</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
                                 </Link>
                                 <Grid templateColumns='repeat(2,1fr)' gap={2} display={{ base: 'none', lg: 'grid' }}>
                                     {servicesData?.data.map(service => <Link key={service?.id} href={`/tjenester/${service?.slug}`} fontSize={18} _hover={{ textDecoration: 'none', color: 'brand.500' }}>{service?.name}</Link>)}
