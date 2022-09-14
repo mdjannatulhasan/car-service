@@ -10,18 +10,40 @@ const markerStyle = {
     left: "50%",
     transform: "translate(-50%, -100%)"
 };
-
-const MyMap = ({ address }) => {
+const delay = ms => new Promise(
+    resolve => setTimeout(resolve, ms)
+);
+const MyMap = ({ address, id }) => {
 
     const [coordinates, setCoordinates] = useState({ lat: 0, lng: 0 })
     const getCoordinates = async (address) => {
-        var geocoder = new google.maps.Geocoder();
-        geocoder.geocode({ 'address': address }, function (results, status) {
-            if (status == google.maps.GeocoderStatus.OK) {
-                setCoordinates({ lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() });
-                console.log(coordinates)
-            }
-        });
+        if (id >= 11) {
+            console.log('before');
+
+            await delay(3000);
+
+            console.log('after');
+            var geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ 'address': address }, function (results, status) {
+                if (status == google.maps.GeocoderStatus.OK) {
+                    setCoordinates({ lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() });
+                    // console.log(results[0].geometry.location.lat(), results[0].geometry.location.lng())
+                } else {
+                    console.log('Geocode was not successful for the following reason: ' + status);
+                }
+            });
+        } else {
+            var geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ 'address': address }, function (results, status) {
+                if (status == google.maps.GeocoderStatus.OK) {
+                    setCoordinates({ lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() });
+                    // console.log(results[0].geometry.location.lat(), results[0].geometry.location.lng())
+                } else {
+                    console.log('Geocode was not successful for the following reason: ' + status);
+                }
+            });
+        }
+
     }
     return (
         <Box height='100%' w='full'>

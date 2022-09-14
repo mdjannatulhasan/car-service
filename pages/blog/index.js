@@ -12,10 +12,10 @@ import herobg from './.././../images/hero.png'
 
 const index = () => {
     const thisWorkshop = {
-        location: 'Tucson, Arizona 80210 501 Archwood Lane',
-        mail: 'fana@fixbil.no',
-        mobile: '2345434563',
-        openingHours: 'Monday to Saturday (8 am - 12 pm)',
+        location: 'Fanavegen 15, 5221 Nesttun',
+        mail: 'fanadekk@fixbil.no',
+        mobile: '06066',
+        openingHours: 'Mandag til Fredag 08:00 - 16:00',
     }
     return (
         <>

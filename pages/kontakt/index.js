@@ -5,18 +5,20 @@ import Head from 'next/head';
 import React from 'react';
 import HeroTitle from '../../components/atoms/HeroTitle';
 import TextPrimary from '../../components/atoms/TextPrimary';
+import MyMap from '../../components/GoogleMap/MyMap';
 import ContactForm from '../../components/molecules/verksteder/ContactForm';
 import Blog from '../../sections/Blog/Blog';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';
+import InfoSec from '../../sections/verksteder/InfoSec';
 import herobg from './.././../images/hero.png'
 
 const index = () => {
     const thisWorkshop = {
-        location: 'Tucson, Arizona 80210 501 Archwood Lane',
-        mail: 'fana@fixbil.no',
-        mobile: '2345434563',
-        openingHours: 'Monday to Saturday (8 am - 12 pm)',
+        location: 'Fanavegen 15, 5221 Nesttun',
+        mail: 'fanadekk@fixbil.no',
+        mobile: '06066',
+        openingHours: 'Mandag til Fredag 08:00 - 16:00',
     }
     return (
         <>
@@ -75,45 +77,14 @@ const index = () => {
                     </Grid>
                 </Container>
             </Box>
-            <Box as='section' pb={16}>
-                <Container maxW={{ base: '90%', md: 'container.2xl' }} background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} px={{ lg: 0 }} mx='auto' borderRadius={8}>
-                    <Grid templateColumns={{ sm: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} color='#ffffff' fontSize={18} alignItems='center' >
-                        <GridItem borderRight='1px solid #ffffff50' borderBottom={{ sm: '1px solid #ffffff50', lg: '1px solid transparent' }} p={5} height='100%'>
-                            <Flex align='center' gap={3} height='100%'>
-                                <Box><LocationMarkerIcon width={30} /></Box>
-                                <Box>
-                                    <Text fontSize={18}>{thisWorkshop?.location}</Text>
-                                </Box>
-                            </Flex>
-                        </GridItem>
-                        <GridItem borderRight='1px solid #ffffff50' borderBottom={{ sm: '1px solid #ffffff50', lg: '1px solid transparent' }} p={5} height='100%'>
-                            <Flex align='center' gap={3} height='100%'>
-                                <Box><EmailIcon width={30} /></Box>
-                                <Box>
-                                    <Text fontSize={18}><Link href={`mailto:${thisWorkshop[0]?.mail}`}>{thisWorkshop?.mail}</Link></Text>
-                                </Box>
-                            </Flex>
-                        </GridItem>
-                        <GridItem borderRight='1px solid #ffffff50' p={5} height='100%'>
-                            <Flex align='center' gap={3} justify='' height='100%'>
-                                <Box><PhoneIcon width={30} /></Box>
-                                <Box>
-                                    <Text fontSize={18}><Link href={`tel:${thisWorkshop[0]?.mobile}`}>{thisWorkshop?.mobile}</Link></Text>
-                                </Box>
-                            </Flex>
-                        </GridItem>
-                        <GridItem borderRight='1px solid #ffffff50' p={5} height='100%'>
-                            <Flex align='center' gap={3} height='100%'>
-                                <Box><ClockIcon width={30} /></Box>
-                                <Box>
-                                    <Text fontSize={18}>{thisWorkshop?.openingHours}</Text>
-                                </Box>
-                            </Flex>
-                        </GridItem>
-                    </Grid>
-                </Container>
 
-            </Box>
+            <Box as='section' pb={16}>
+                <Container maxW={{ base: 'container.2xl' }}>
+                    <Box height='300px' borderRadius={8} overflow='hidden' >
+                        <MyMap address={thisWorkshop?.location}></MyMap>
+                    </Box>
+                </Container></Box>
+            <InfoSec workshop={thisWorkshop} pt='0px' pb={16} />
             <FrontendFooter />
         </>
     );
