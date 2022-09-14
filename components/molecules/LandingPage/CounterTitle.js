@@ -4,7 +4,7 @@ import React from 'react';
 const CounterTitle = ({ number, normalText, boldText }) => {
     return (
         <Flex align='center' gap={3}>
-            <Box color='#FF773D' fontSize={{ base: '46px' }} fontWeight={700}>{number}</Box>
+            <Box color='brand.checkIcon' fontSize={{ base: '46px' }} fontWeight={700}>{number}</Box>
             <Box fontSize={{ base: 18, lg: 20 }} textAlign='left' borderLeft='2px solid' borderColor='#ffffffc4' paddingLeft={3}>
                 <Text fontWeight={300}>{normalText}</Text>
                 <Text fontWeight={600}>{boldText}</Text>

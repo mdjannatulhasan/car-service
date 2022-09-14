@@ -1,8 +1,7 @@
 import { EmailIcon, PhoneIcon } from '@chakra-ui/icons';
 import { Box, Container, Flex, Grid, GridItem, Link, Text, VStack } from '@chakra-ui/react';
-import { ClockIcon, LocationMarkerIcon } from '@heroicons/react/solid';
 import Head from 'next/head';
-import React from 'react';
+import React, { useState } from 'react';
 import HeroTitle from '../../components/atoms/HeroTitle';
 import GetServices from '../../hooks/GetServices';
 import Blog from '../../sections/Blog/Blog';
@@ -13,6 +12,7 @@ import InfoSec from '../../sections/verksteder/InfoSec';
 import herobg from './.././../images/hero.png'
 
 const index = () => {
+    const [step, setStep] = useState();
     const thisWorkshop = {
         location: 'Tucson, Arizona 80210 501 Archwood Lane',
         mail: 'fana@fixbil.no',
