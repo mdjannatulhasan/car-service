@@ -134,7 +134,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
             {/* submit button */}
             {!button?.colSpanBase && <GridItem>
                 {/* submit button */}
-                <Button type="submit" mt={4} w="full" bg={button?.bg || 'brand.btn'} color='white' borderRadius={100} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'transparent', color: 'brand.btn' }} border='1px solid' borderColor='brand.btn'>
+                <Button type="submit" mt={8} w="full" bg={button?.bg || 'brand.btn'} color='white' borderRadius={100} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'transparent', color: 'brand.btn' }} border='1px solid' borderColor='brand.btn'>
                     <HStack>
                         {isLoading && <Spinner size="sm" />}
                         {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}

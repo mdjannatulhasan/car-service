@@ -25,7 +25,7 @@ const NewAboutUs = ({ pb }) => {
                             <CounterTitle number='11' normalText='Lokale' boldText='Verksteder'></CounterTitle>
                             <CounterTitle number='75+' normalText='Faglærte' boldText='medarbeidere'></CounterTitle>
                         </Flex>
-                        <PrimaryButton>Bestill Time</PrimaryButton>
+                        <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
                     </GridItem>
                     <GridItem colSpan={{ lg: 2 }} height='100%' maxW={{ base: '400px', lg: 'auto' }} pb={6}>
                         <ImagwWithOrangeShape imageSec={mail} />

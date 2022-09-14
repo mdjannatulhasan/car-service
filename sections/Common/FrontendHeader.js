@@ -24,7 +24,7 @@ const FrontendHeader = () => {
                         <Button bg='transparent' _hover='transparent' onClick={menuOpen} px={0} minW='100px' justifyContent='left'>{!open && <MenuAlt1Icon width={26} />} {open && <XIcon width={20} />} Menu</Button>
                         <Link href='/'><Image alt='' src={fixbilLogo?.src}></Image></Link>
                         {/* <Box display={{ base: 'none', lg: 'block' }} visibility={open && 'hidden'}><PrimaryButton>Bestill Time</PrimaryButton></Box> */}
-                        <Box display={{ base: 'none', lg: 'block' }}><PrimaryButton>Bestill Time</PrimaryButton></Box>
+                        <Box display={{ base: 'none', lg: 'block' }}><PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton></Box>
                     </Flex>
                 </Container>
                 <Flex position='absolute' bg='white' left={0} right={0} zIndex='90' top={!open ? '-500px' : '100%'} overflow='hidden' transition='all 250ms ease-in' boxShadow='0 5px 0.375rem rgb(0 0 0 / 10%)' align='center'>

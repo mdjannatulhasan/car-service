@@ -25,7 +25,7 @@ const EUKontroll = () => {
                             <GridItem><CheckIconBullet text='Alle bilmerker' /></GridItem>
                             <GridItem><CheckIconBullet text='El-bil sertifisert' /></GridItem>
                         </Grid>
-                        <PrimaryButton>Bestill Time</PrimaryButton>
+                        <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
                     </GridItem>
                     <GridItem colSpan={{ lg: 2 }} height='100%' pb={6}>
                         <ImagwWithOrangeShape imageSec={mail} />

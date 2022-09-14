@@ -30,7 +30,7 @@ const BrandService = () => {
                             <GridItem><CheckIconBullet text='Tesla approved' /></GridItem>
                             <GridItem><CheckIconBullet text='Fixbil Konto' /></GridItem>
                         </Grid>
-                        <PrimaryButton>Bestill Time</PrimaryButton>
+                        <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
                     </GridItem>
                 </Grid>
             </Container>

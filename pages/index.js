@@ -38,7 +38,7 @@ export default function Home() {
                             </TextBlock>
                         </Box>
                         <Flex minW='200px' mb={{ base: 5, lg: 10 }} justify='center' flexWrap='wrap' gap={6}>
-                            <PrimaryButton>Bestill Time</PrimaryButton>
+                            <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
                             <PrimaryButton>Ring oss</PrimaryButton>
                         </Flex>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }}>

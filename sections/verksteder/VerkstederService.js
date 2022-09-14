@@ -33,7 +33,7 @@ const VerkstederService = () => {
 
                         </Box>
                         <Box mt={8}>
-                            <PrimaryButton>Bestill Time</PrimaryButton>
+                            <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
                         </Box>
                     </GridItem>
                 </Grid>
