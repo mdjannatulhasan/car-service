@@ -102,6 +102,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
                                         borderRadius={6}
                                         bg={inputBg}
                                         color={color}
+                                        _placeholder={{ color: plColor || 'inherit' }}
                                     />
                                 </FormControl>
                             </GridItem>

@@ -214,3 +214,6 @@ input[type=checkbox]:checked~span{
     /* background-color: #ffe7dd; */
     border-radius: 8px;
 }
+input::placeholder{
+    color: #9c9c9c !important;
+}

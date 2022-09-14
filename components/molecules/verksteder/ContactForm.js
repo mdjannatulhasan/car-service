@@ -7,6 +7,7 @@ const ContactForm = () => {
     return (
         <Box>
             <Form
+                plColor='#E53E3E'
                 color='#4b4b4b'
                 columns={2}
                 fields={{
