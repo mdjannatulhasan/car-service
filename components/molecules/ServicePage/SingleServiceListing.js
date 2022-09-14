@@ -6,7 +6,7 @@ import PrimaryButton from '../../atoms/PrimaryButton';
 const SingleServiceListing = ({ imageIcon, title, imgBg, url, desc, path }) => {
     return (
         <Box boxShadow='0px 2px 12px -3px rgba(0, 0, 0, 0.14), 0px 2px 6px -2px rgba(0, 0, 0, 0.05);' p='14px' borderRadius='8px'>
-            <Grid templateColumns='repeat(2,1fr)' gap='20px'>
+            <Grid templateColumns={{lg:'repeat(2,1fr)'}} gap='20px'>
                 <GridItem position='relative'>
                     <Image src={imgBg?.src} alt='' borderRadius='8px' height='100%' objectFit='cover'></Image>
                     <Box bg='brand.400' p={5} borderRadius={100} width='80px' height='80px' position='absolute' top='50%' left='50%' transform='translate(-50%,-50%)'>
