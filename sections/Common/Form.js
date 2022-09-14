@@ -121,7 +121,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
                 })}
                 {button?.colSpanBase && <GridItem colSpan={{ base: button.colSpanBase || 1, md: button.colSpanMd || 1, sm: button.colSpanSm || 1, lg: button.colSpanLg || 1, }}>
                     {/* submit button */}
-                    <Button type="submit" w="full" bg={button?.bg || 'brand.btn'} color='white' borderRadius={100} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'transparent', color: 'brand.btn' }} border='1px solid' borderColor='brand.btn' height='40px'>
+                    <Button type="submit" w="full" bg={button?.bg || 'brand.btn'} color='white' borderRadius={4} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'transparent', color: 'brand.btn' }} border='1px solid' borderColor='brand.btn' height='40px'>
                         <HStack>
                             {isLoading && <Spinner size="sm" />}
                             {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}
@@ -134,7 +134,7 @@ export const Form = ({ api, method, fields, success, button, columns = 1, column
             {/* submit button */}
             {!button?.colSpanBase && <GridItem>
                 {/* submit button */}
-                <Button type="submit" mt={8} w="full" bg={button?.bg || 'brand.btn'} color='white' borderRadius={100} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'transparent', color: 'brand.btn' }} border='1px solid' borderColor='brand.btn'>
+                <Button type="submit" mt={8} w="full" bg={button?.bg || 'brand.btn'} color='white' borderRadius={4} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'transparent', color: 'brand.btn' }} border='1px solid' borderColor='brand.btn'>
                     <HStack>
                         {isLoading && <Spinner size="sm" />}
                         {isLoading ? <span>{button.loadingText}</span> : <span>{button.text}</span>}

@@ -11,8 +11,8 @@ import FrontendHeader from '../../sections/Common/FrontendHeader';
 import InfoSec from '../../sections/verksteder/InfoSec';
 import herobg from './.././../images/hero.png'
 
-const index = () => {
-    const [step, setStep] = useState();
+const Index = () => {
+    const [step, setStep] = useState(1);
     const thisWorkshop = {
         location: 'Tucson, Arizona 80210 501 Archwood Lane',
         mail: 'fana@fixbil.no',
@@ -20,6 +20,14 @@ const index = () => {
         openingHours: 'Monday to Saturday (8 am - 12 pm)',
     }
     const { servicesData } = GetServices();
+    const increaseStep = () => {
+        let newStep = step + 1;
+        setStep(newStep);
+    }
+    const decreaseStep = () => {
+        let newStep = step - 1;
+        setStep(newStep);
+    }
     return (
         <>
             <Head>
@@ -47,35 +55,35 @@ const index = () => {
                             </Box>
                             <Box borderTop='1px dashed #3976C8' width='100%'></Box>
                             <Box>
-                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background='#FFFFFF' height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
+                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background={step >= 2 ? '#FF773D' : '#FFFFFF'} height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
                                     <Box background='#D9D9D9' height='14px' width='14px' borderRadius='100px'></Box>
                                 </Flex>
                             </Box>
                             <Box borderTop='1px dashed #3976C8' width='100%'></Box>
                             <Box>
-                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background='#FFFFFF' height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
+                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background={step >= 3 ? '#FF773D' : '#FFFFFF'} height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
                                     <Box background='#D9D9D9' height='14px' width='14px' borderRadius='100px'></Box>
                                 </Flex>
                             </Box>
                         </Flex>
                     </Box>
-                    <Flex justify='space-between' align='center' mt={8}>
+                    <Flex justify='space-between' align='center' mt={8} maxW='1050px' mx={'auto'} display={{ base: 'none', lg: 'flex' }}>
                         <Box>
                             <Flex align='center' gap={3}>
-                                <Text fontSize='90px' fontWeight={500} color='#FF9654'>1</Text>
-                                <Text fontSize='30px' fontWeight={500} color='#4B4B4B'>Select service </Text>
+                                <Text fontSize='80px' fontWeight={500} color='#FF9654'>1</Text>
+                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Select service </Text>
                             </Flex>
                         </Box>
                         <Box>
                             <Flex align='center' gap={3}>
-                                <Text fontSize='90px' fontWeight={500} color='rgba(75, 75, 75, 0.6)'>2</Text>
-                                <Text fontSize='30px' fontWeight={500} color='#4B4B4B'>License Number</Text>
+                                <Text fontSize='80px' fontWeight={500} color={step >= 2 ? '#FF9654' : 'rgba(75, 75, 75, 0.6)'}>2</Text>
+                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>License Number</Text>
                             </Flex>
                         </Box>
                         <Box>
                             <Flex align='center' gap={3}>
-                                <Text fontSize='90px' fontWeight={500} color='rgba(75, 75, 75, 0.6)'>3</Text>
-                                <Text fontSize='30px' fontWeight={500} color='#4B4B4B'>Contact Details </Text>
+                                <Text fontSize='80px' fontWeight={500} color={step >= 3 ? '#FF9654' : 'rgba(75, 75, 75, 0.6)'}>3</Text>
+                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Contact Details </Text>
                             </Flex>
                         </Box>
                     </Flex>
@@ -83,7 +91,7 @@ const index = () => {
             </Box>
             <Box pt={10}>
                 <Container maxW='container.2xl'>
-                    <FormMultistep servicesData={servicesData}></FormMultistep>
+                    <FormMultistep servicesData={servicesData} increaseStep={increaseStep} decreaseStep={decreaseStep} step={step}></FormMultistep>
                 </Container>
             </Box>
             <InfoSec workshop={thisWorkshop} pb={16} />
@@ -92,4 +100,4 @@ const index = () => {
     );
 };
 
-export default index;
+export default Index;
