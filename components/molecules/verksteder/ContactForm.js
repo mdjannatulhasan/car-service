@@ -12,26 +12,22 @@ const ContactForm = () => {
                 fields={{
                     fullName: {
                         colSpan: 2,
-                        label: "Navn",
                         placeholder: "Ditt Navn",
                         type: "text",
                         validate: yup.string().required(),
                     },
                     email: {
-                        label: "Mail",
                         placeholder: "Mail",
                         type: "email",
                         validate: yup.string().email().required(),
                     },
                     telefon: {
-                        label: "Telefon",
                         placeholder: "Telefon",
                         type: "tel",
                         validate: yup.string().required(),
                     },
                     address: {
                         colSpan: 2,
-                        label: "Address",
                         type: "textarea",
                         placeholder: 'Enter Your Message',
                     },
