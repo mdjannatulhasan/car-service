@@ -27,7 +27,7 @@ const NewAboutUs = ({ pb }) => {
                         </Flex>
                         <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
                     </GridItem>
-                    <GridItem colSpan={{ lg: 2 }} height='100%' maxW={{ base: '400px', lg: 'auto' }} pb={6}>
+                    <GridItem colSpan={{ lg: 2 }} height='100%' maxW={{ base: '', lg: 'auto' }} pb={6}>
                         <ImagwWithOrangeShape imageSec={mail} />
                     </GridItem>
                 </Grid>
