@@ -1,11 +1,11 @@
-import { Text } from '@chakra-ui/react';
+import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import React from 'react';
 
 const SectionText300 = ({ children }) => {
     return (
-        <Text color='#4B4B4B' fontWeight={300} mt={5}>
+        <Box color='#4B4B4B' fontWeight={300} mt={5}>
             {children}
-        </Text>
+        </Box>
     );
 };
 

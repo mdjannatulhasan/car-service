@@ -91,11 +91,10 @@ export default function Home() {
                         </GridItem>
                         <GridItem colSpan={{ lg: 3 }}>
                             <SectionTitle color='#4B4B4B'>
-                                EU-Kontroll
+                                {thisService[0]?.name}
                             </SectionTitle>
                             <SectionText300>
-                                Ved EU-kontroll gir våre sertifiserte mekanikere en nøyaktig vurdering av bilens tilstand. Du kan alltid stole på at vi får jobben gjort til oppsatt tidspunkt og vi kan også gi et uforpliktende tilbud på utbedring av eventuelle feil eller mangler. <br />
-                                Ta kontakt med en av våre hyggelige medarbeidere og bestill time i dag!
+                                <Flex className='customTextBox' direction='column' gap={4} dangerouslySetInnerHTML={{ __html: thisService[0]?.description }}></Flex>
                             </SectionText300>
                             <Box mt={5}>
                                 <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
