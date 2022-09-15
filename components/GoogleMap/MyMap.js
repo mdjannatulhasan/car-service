@@ -46,7 +46,7 @@ const MyMap = ({ address, id }) => {
 
     }
     return (
-        <Box height='100%' w='full'>
+        <Box height='100%' w='full' minH='200px'>
 
             <GoogleMapReact
                 bootstrapURLKeys={{ key: 'AIzaSyD02t_VDReDcQESF7uPlqgE77nXfLWS7iU' }}

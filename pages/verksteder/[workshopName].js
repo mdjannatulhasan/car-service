@@ -13,13 +13,8 @@ import FeaturedServices from './../../sections/Landing/FeaturedServices'
 import { useRouter } from 'next/router'
 import EUKontroll from '../../sections/verksteder/EUKontroll'
 import VerkstederService from '../../sections/verksteder/VerkstederService'
-import AboutUsV from '../../sections/verksteder/AboutUsV'
-import TextPrimary from '../../components/atoms/TextPrimary'
-import GetServices from '../../hooks/GetServices'
 import GetWorkshops from '../../hooks/GetWorkshops'
 import Kontakt from '../../sections/verksteder/Kontakt'
-import { ClockIcon, LocationMarkerIcon } from '@heroicons/react/solid'
-import { EmailIcon, PhoneIcon } from '@chakra-ui/icons'
 import NewAboutUs from '../../sections/Landing/NewAboutUs'
 import InfoSec from '../../sections/verksteder/InfoSec'
 
@@ -58,9 +53,9 @@ export default function Home() {
                                             type: "text",
                                             validate: yup.string().required('*obligatorisk'),
                                         },
-                                        skiltNummer: {
+                                        skiltnummer: {
                                             colSpan: 1,
-                                            placeholder: "Skilt Nummer",
+                                            placeholder: "Skiltnummer",
                                             type: "text",
                                             validate: yup.string().required('*obligatorisk'),
                                         },
@@ -82,7 +77,7 @@ export default function Home() {
                                         colSpanMd: 2,
                                         colSpanSm: 2,
                                         colSpanBase: 1,
-                                        text: "Send",
+                                        text: "Bestill",
                                         loadingText: "Sending...",
                                     }}
                                 />

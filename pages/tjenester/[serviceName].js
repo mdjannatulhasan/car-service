@@ -36,8 +36,6 @@ export default function Home() {
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
                             <Box as='span' color='brand.400'>{thisService[0]?.name}</Box><br />
-                            <Box display='inline-block' mt={4}>Velkommen til ditt lokale bilverksted i Arna</Box><br />
-
                         </HeroTitle>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }} maxW='850px'>
                             <Flex bg='white' px={4} py={3} alignItems='center' color='#000000' borderRadius={4}>

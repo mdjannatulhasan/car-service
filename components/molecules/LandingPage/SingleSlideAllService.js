@@ -6,7 +6,7 @@ import PrimaryButton from '../../atoms/PrimaryButton';
 
 const SingleSlideAllService = ({ imageIcon, sliderTitle, url, text, path, linkName, tel, imgWithBg }) => {
     return (
-        <Box p={6} boxShadow='0px 6px 13px -3px rgb(0 0 0 / 14%), 0px 4px 26px -3px rgb(0 0 0 / 5%)' borderRadius={8} textAlign='center' height='100%' display='flex' flexDirection='column' justifyContent='center' alignItems='center' bg='white'>
+        <Box p={6} boxShadow='0px 6px 13px -3px rgb(0 0 0 / 14%), 0px 4px 26px -3px rgb(0 0 0 / 5%)' borderRadius={8} textAlign='center' height='100%' display='flex' flexDirection='column' justifyContent='center' alignItems='center' bg='#F7F7F7'>
 
             {imgWithBg ? <Link bg={'brand.400'} display='inline-flex' borderRadius={100} width='80px' height='80px' fontSize={18} href={tel ? `tel:${tel}` : url}><Image src={path ? `${path + imageIcon}` : `${imageIcon}`} alt='el-bil' p={5} mx='auto'></Image></Link> :
                 <Link display='inline-flex' borderRadius={100} width='80px' height='80px' fontSize={18} href={tel ? `tel:${tel}` : url}><Image src={path ? `${path + imageIcon}` : `${imageIcon}`} alt='el-bil' mx='auto'></Image></Link>}
@@ -15,7 +15,7 @@ const SingleSlideAllService = ({ imageIcon, sliderTitle, url, text, path, linkNa
                 {/* <Link fontSize={18} href={url} color='linkText.500'>{buttonTitle}</Link>  */}
                 <Link fontWeight={300} href={url} _hover={{ textDecoration: 'none' }}>{text}</Link>
                 {linkName && <Box>
-                    <Link color='brand.400' _hover={{ textDecoration: 'none' }} href={url}><Flex gap={2} borderBottom='1px solid' borderBottomColor='brand.400'>{linkName} <ArrowRightIcon width='16px' /></Flex></Link>
+                    <Link color='brand.btn2' _hover={{ textDecoration: 'none' }} href={url}><Flex gap={2} borderBottom='1px solid' borderBottomColor='brand.btn2'>{linkName} <ArrowRightIcon width='16px' /></Flex></Link>
                 </Box>}
             </VStack>
         </Box>

@@ -43,7 +43,7 @@ const WorkshopSlider = ({ workshopData, isLoading, path, roundedBg }) => {
                         percent='10%'
                         imageIcon={service?.imageIcon}
                         sliderTitle={service?.name}
-                        buttonTitle='Les Mer'
+                        buttonTitle='Les mer'
                         text='Leave the work to a professional dealer and expect a higher selling price than if you sell privately'
                         url={`/verksteder/${service?.slug}`}
                         tel={service?.mobile}

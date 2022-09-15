@@ -54,9 +54,9 @@ export default function Home() {
                                             type: "text",
                                             validate: yup.string().required('*obligatorisk'),
                                         },
-                                        skiltNummer: {
+                                        skiltnummer: {
                                             colSpan: 1,
-                                            placeholder: "Skilt Nummer",
+                                            placeholder: "Skiltnummerr",
                                             type: "text",
                                             validate: yup.string().required('*obligatorisk'),
                                         },
@@ -78,7 +78,7 @@ export default function Home() {
                                         colSpanMd: 2,
                                         colSpanSm: 2,
                                         colSpanBase: 1,
-                                        text: "Send",
+                                        text: "Bestill",
                                         loadingText: "Sending...",
                                     }}
                                 />

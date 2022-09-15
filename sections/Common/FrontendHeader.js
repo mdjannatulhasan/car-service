@@ -19,7 +19,6 @@ const FrontendHeader = () => {
             <Box position='fixed' top={0} left={0} right={0} bg='white' zIndex={90}>
                 <Container maxW='container.2xl' position='relative' zIndex={100} bg='white'>
                     <FloatingButton />
-                    <FloatingCallButton />
                     <Flex justify='space-between' py={2} align='center'>
                         <Button bg='transparent' _hover='transparent' onClick={menuOpen} px={0} minW='100px' justifyContent='left'>{!open && <MenuAlt1Icon width={26} />} {open && <XIcon width={20} />} Menu</Button>
                         <Link href='/'><Image alt='' src={fixbilLogo?.src}></Image></Link>

@@ -42,7 +42,7 @@ const ServicesSlider = ({ data, isLoading, path, imgWithBg }) => {
                         percent='10%'
                         imageIcon={service?.imageIcon}
                         sliderTitle={service?.name}
-                        buttonTitle='Les Mer'
+                        buttonTitle='Les mer'
                         text={service?.shortDescription}
                         url={`${service?.slug}`}
                         tel={service?.mobile}
