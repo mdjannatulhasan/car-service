@@ -23,7 +23,7 @@ const FrontendFooter = () => {
                             <Image alt='' src={automester?.src} maxW='150px'></Image>
                         </HStack>
                         <Text color='#dbdbdb' my={7}>Fixbil tilbyr verkstedstjenester til konkurransedyktige priser. Våre bilverksteder i Bergen og omegn utfører reparasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.</Text>
-                        <Form
+                        {/* <Form
                             api="/api/auth/login"
                             method="POST"
                             columns={1}
@@ -45,7 +45,7 @@ const FrontendFooter = () => {
                                 text: "SUBSCRIBE",
                                 loadingText: "Sending...",
                             }}
-                        />
+                        /> */}
                     </GridItem>
                     <GridItem order={{ base: 2, lg: 1 }}>
                         <VStack spacing={7} align={{ lg: 'flex-start' }}>
