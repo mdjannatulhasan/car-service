@@ -17,6 +17,7 @@ import SubscriptionLetter from '../sections/Landing/SubscriptionLetter'
 import FAQSection from '../sections/Landing/FAQSection'
 import FeaturedServices from '../sections/Landing/FeaturedServices'
 import NewAboutUs from '../sections/Landing/NewAboutUs'
+import OutlineButton from '../components/atoms/OutlineButton'
 
 export default function Home() {
     return (
@@ -39,7 +40,7 @@ export default function Home() {
                         </Box>
                         <Flex minW='200px' mb={{ base: 5, lg: 10 }} justify='center' flexWrap='wrap' gap={6}>
                             <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
-                            <PrimaryButton>Ring oss</PrimaryButton>
+                            <OutlineButton url='tel:06066' brdrColor='#58F267'>Ring oss</OutlineButton>
                         </Flex>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }}>
 
