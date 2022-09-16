@@ -215,7 +215,7 @@ input[type=checkbox]:checked~span{
     border-radius: 8px;
 }
 input::placeholder{
-    color: #9c9c9c !important;
+    color: #888888 !important;
 }
 .customTextBox ul li::before{
     content: "✔";
