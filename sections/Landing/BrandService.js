@@ -12,7 +12,7 @@ const BrandService = () => {
         <Box as='section' pt={16} pb={8}>
             <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8} px={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
-                    <GridItem colSpan={{ lg: 2 }} height='100%'  pb={8}>
+                    <GridItem colSpan={{ lg: 2 }} height='100%' pb={8}>
                         <ImagwWithOrangeShape imageSec={brandService} />
                     </GridItem>
                     <GridItem colSpan={{ lg: 3 }}>
@@ -20,7 +20,7 @@ const BrandService = () => {
                             Service på alle bilmerker
                         </SectionTitle>
                         <SectionText300>
-                            Frittstående verksteder som Fixbil gir deg valget mellom bilprodusentens originaldeler og identiske deler som har minst samme kvalitet til lavere pris. Dersom du fremdeles har gjeldende nybilgaranti, så ivaretas denne når Fixbil foretar service eller reparasjoner på din bil.
+                            Fixbil gir deg valget mellom bilprodusentens originaldeler og identiske deler som har minst samme kvalitet til lavere pris. Dersom du fremdeles har gjeldende nybilgaranti, så ivaretas denne når Fixbil foretar service eller reparasjoner på din bil.
                         </SectionText300>
                         <Grid templateColumns={{ base: 'repeat(1,1fr)', sm: 'repeat(2,1fr)' }} mt={8} gap={6} maxW='500px' mb={10}>
                             <GridItem><CheckIconBullet text='Alle bilmerker' /></GridItem>

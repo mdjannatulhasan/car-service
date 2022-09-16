@@ -11,8 +11,8 @@ const FeaturedServices = ({ path }) => {
     return (
         <Box as='section' pt={16} pb={12} px={{ base: 5, lg: 0 }}>
             <Container maxW='container.2xl' pb={8} textAlign='center'>
-                <SectionTitle>Utvalgte <>tjenester</></SectionTitle>
-                <TextBlock>Les mer eller bestill en av våre tjnester</TextBlock>
+                <SectionTitle>Meste populære tjenester</SectionTitle>
+                <TextBlock>Velg mellom 11 lokale verksteder</TextBlock>
                 <Box>
                     <ServicesSlider data={featuredServicesData} isLoading={isLoading} path={path} />
                 </Box>
