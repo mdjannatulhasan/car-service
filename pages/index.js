@@ -57,7 +57,7 @@ export default function Home() {
                                         },
                                         skiltnummer: {
                                             colSpan: 1,
-                                            placeholder: "Skiltnummerr",
+                                            placeholder: "Skiltnummer",
                                             type: "text",
                                             validate: yup.string().required('*obligatorisk'),
                                         },
