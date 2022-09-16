@@ -14,7 +14,7 @@ const NewAboutUs = ({ pb }) => {
         <Box as='section' pt={8} pb={pb || 8}>
             <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8} px={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
-                    <GridItem colSpan={{ lg: 3 }}>
+                    <GridItem colSpan={{ lg: 3 }} order={{ base: 2, lg: 1 }}>
                         <SectionTitle baseFont={28}>En trygghet for deg <br /> og din bil</SectionTitle>
                         <SectionText300>
                             Ved EU-kontroll gir våre sertifiserte mekanikere en nøyaktig vurdering av bilens tilstand. Du kan alltid stole på at vi får jobben gjort til oppsatt tidspunkt og vi kan også gi et uforpliktende tilbud på utbedring av eventuelle feil eller mangler. <br />
@@ -27,7 +27,7 @@ const NewAboutUs = ({ pb }) => {
                         </Flex>
                         <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
                     </GridItem>
-                    <GridItem colSpan={{ lg: 2 }} height='100%' maxW={{ base: '', lg: 'auto' }} pb={6}>
+                    <GridItem colSpan={{ lg: 2 }} height='100%' maxW={{ base: '', lg: 'auto' }} pb={6} order={{ base: 1, lg: 2 }}>
                         <ImagwWithOrangeShape imageSec={mail} />
                     </GridItem>
                 </Grid>
