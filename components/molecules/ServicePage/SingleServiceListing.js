@@ -16,7 +16,7 @@ const SingleServiceListing = ({ imageIcon, title, imgBg, url, desc, path }) => {
                 </GridItem>
                 <GridItem>
                     <Text fontSize='22px' fontWeight={500}>{title}</Text>
-                    <Text fontSize='14px' fontWeight={300} mt={2} mb={4}>Leave the work to a professional dealer and expect a higher selling price than if you sell privately.Leave the work to a professional dealer and expect a higher selling price than if you sell privately.</Text>
+                    <Text fontSize='14px' fontWeight={300} mt={2} mb={4}>{desc}</Text>
                     <Grid templateColumns='repeat(2,1fr)' gap={2} fontSize='13px' alignItems='center'>
                         <GridItem>
                             <Link border='1px solid' borderColor='brand.btn' color='brand.btn' rounded={4} py={1} px={2} display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: 'brand.btn', color: '#ffffff' }} href={`${url}`}>Les mer</Link>

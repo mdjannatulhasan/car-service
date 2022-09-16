@@ -51,7 +51,7 @@ const index = () => {
                                         title={service?.name}
                                         url={`/tjenester/${service?.slug}`}
                                         path='../'
-                                        desc='Leave the work to a professional dealer and expect a higher selling price than if you sell privately.Leave the work to a professional dealer and expect a higher selling price than if you sell privately.Leave the work to a professional dealer and expect a higher selling price than if you sell privately.'
+                                        desc={service?.shortDescription}
                                     /></Skeleton>
                             </GridItem>
                         )}
