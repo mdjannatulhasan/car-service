@@ -39,7 +39,7 @@ export default function Home() {
                             </TextBlock>
                         </Box>
                         <Flex minW='200px' mb={{ base: 5, lg: 10 }} justify='center' flexWrap='wrap' gap={6}>
-                            <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
+                            <OutlineButton url='/bestill-time' brdrColor='brand.400'>Bestill Time</OutlineButton>
                             <OutlineButton url='tel:06066' brdrColor='#58F267'>Ring oss</OutlineButton>
                         </Flex>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }}>
