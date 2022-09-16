@@ -47,7 +47,7 @@ const index = () => {
                                 <Skeleton isLoaded={isLoading === false ? true : false}>
                                     <SingleServiceListing
                                         imgBg={herobg}
-                                        imageIcon={service?.imageIcon}
+                                        imageIcon={service?.imageIcon2}
                                         title={service?.name}
                                         url={`/tjenester/${service?.slug}`}
                                         path='../'
