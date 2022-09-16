@@ -94,9 +94,9 @@ export default function Home() {
                                 {thisService[0]?.name}
                             </SectionTitle>
                             <SectionText300>
-                                <Flex className='customTextBox' direction='column' gap={4} dangerouslySetInnerHTML={{ __html: thisService[0]?.description }}></Flex>
+                                <Flex ml='3px' className='customTextBox' direction='column' gap={4} dangerouslySetInnerHTML={{ __html: thisService[0]?.description }}></Flex>
                             </SectionText300>
-                            <Box mt={5}>
+                            <Box mt={5} ml='3px'>
                                 <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
                             </Box>
                         </GridItem>

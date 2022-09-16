@@ -19,7 +19,7 @@ const SingleServiceListing = ({ imageIcon, title, imgBg, url, desc, path }) => {
                     <Text fontSize='14px' fontWeight={300} mt={2} mb={4}>Leave the work to a professional dealer and expect a higher selling price than if you sell privately.Leave the work to a professional dealer and expect a higher selling price than if you sell privately.</Text>
                     <Grid templateColumns='repeat(2,1fr)' gap={2} fontSize='13px' alignItems='center'>
                         <GridItem>
-                            <Link border='1px solid' borderColor='brand.btn' color='brand.btn' rounded={4} py={1} px={2} display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: 'brand.btn', color: '#ffffff' }}>Les mer</Link>
+                            <Link border='1px solid' borderColor='brand.btn' color='brand.btn' rounded={4} py={1} px={2} display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: 'brand.btn', color: '#ffffff' }} href={`${url}`}>Les mer</Link>
                         </GridItem>
                         <GridItem textAlign='center'>
                             <Link color='brand.btn2' textAlign='center' _hover={{ textDecoration: 'none', }}><Flex gap={1} display='inline-flex' pb={'1px'} mb='3px' align='center' borderBottom='1px solid' borderBottomColor='brand.btn2'>Bestill Time <ArrowRightIcon width='14px' /></Flex></Link>
