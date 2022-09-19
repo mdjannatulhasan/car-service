@@ -4,6 +4,7 @@ import Head from 'next/head';
 import React, { useState } from 'react';
 import HeroTitle from '../../components/atoms/HeroTitle';
 import GetServices from '../../hooks/GetServices';
+import GetWorkshops from '../../hooks/GetWorkshops';
 import Blog from '../../sections/Blog/Blog';
 import { FormMultistep } from '../../sections/Common/FormMultistep';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
@@ -20,6 +21,7 @@ const Index = () => {
         openingHours: 'Mandag til Fredag 08:00 - 16:00',
     }
     const { servicesData } = GetServices();
+    const { workshopData } = GetWorkshops();
     const increaseStep = () => {
         let newStep = step + 1;
         setStep(newStep);
@@ -91,7 +93,7 @@ const Index = () => {
             </Box>
             <Box pt={10} pb={16}>
                 <Container maxW='container.2xl'>
-                    <FormMultistep servicesData={servicesData} increaseStep={increaseStep} decreaseStep={decreaseStep} step={step}></FormMultistep>
+                    <FormMultistep workshopData={workshopData} servicesData={servicesData} increaseStep={increaseStep} decreaseStep={decreaseStep} step={step}></FormMultistep>
                 </Container>
             </Box>
             <FrontendFooter />

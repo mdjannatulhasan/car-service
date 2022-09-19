@@ -1,7 +1,7 @@
 /**
  * Import UI Components
  */
-import { Box, Button, Checkbox, Flex, FormControl, FormErrorMessage, FormLabel, Grid, GridItem, HStack, Image, Input, Radio, RadioGroup, Spinner, Stack, Text, Textarea, useToast } from "@chakra-ui/react"
+import { Box, Button, Checkbox, Flex, FormControl, FormErrorMessage, FormLabel, Grid, GridItem, HStack, Image, Input, Radio, RadioGroup, Select, Spinner, Stack, Text, Textarea, useToast } from "@chakra-ui/react"
 
 /**
  * Import Hooks
@@ -20,7 +20,7 @@ import ContactForm from './../../components/molecules/verksteder/ContactForm'
 /**
  * Exported Component
  */
-export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step }) => {
+export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step, workshopData }) => {
     const toast = useToast()
     const initialValues = {},
         validationRules = {}
@@ -85,11 +85,10 @@ export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step }
                 </GridItem>
             </Grid>
             <Box display={step === 2 ? 'block' : 'none'} boxShadow='0px 10px 12px -3px rgba(0, 0, 0, 0.14), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)' p={10} borderRadius={8}>
-                <Text color='#4B4B4B' fontSize={24} fontWeight={500}>License number</Text>
-                <Text color='#4B4B4B' fontSize={18} fontWeight={300} my={6}>Leave the work to a professional dealer and expect a higher selling price than if you sell privately.Leave the work to a professional dealer.</Text>
-                <Text color='#4B4B4B' fontSize={20} fontWeight={500}>REGISTRATIONNUMBER (Pa din bill)</Text>
+                <Text color='#4B4B4B' fontSize={24} fontWeight={500}>Skiltnummer</Text>
+                <Text color='#4B4B4B' fontSize={18} fontWeight={300} my={6}>Skriv inn ditt skiltnummer, forsikre deg om at skriver riktig skiltnummer.</Text>
                 <FormControl>
-                    <Input type={'text'} placeholder={'Registrationnummer'} _placeholder={{ color: '#cccccc' }} mt={4} />
+                    <Input type={'text'} placeholder={'Hva er ditt skiltnummer?'} _placeholder={{ color: '#cccccc' }} mt={4} />
                 </FormControl>
             </Box>
             <Grid display={step === 3 ? 'grid' : 'none'} templateColumns={{ base: `repeat(${1}, 1fr)`, sm: `repeat(${1}, 1fr)`, md: `repeat(${2}, 1fr)`, lg: `repeat(${2}, 1fr)` }} gap={5}>
@@ -100,7 +99,9 @@ export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step }
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input type={'text'} placeholder={'Velg avdeling'} _placeholder={{ color: '#cccccc' }} />
+                        <Select placeholder='Velg avdeling'>
+                            {workshopData?.data.map(workshop => <option key={workshop?.id} value={workshop?.slug}>{workshop?.name}</option>)}
+                        </Select>
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
@@ -115,7 +116,7 @@ export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step }
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input type={'text'} placeholder={'Beskjet'} _placeholder={{ color: '#cccccc' }} />
+                        <Input type={'text'} placeholder={'Noen beskjed til oss?'} _placeholder={{ color: '#cccccc' }} />
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>

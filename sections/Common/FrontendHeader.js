@@ -5,7 +5,7 @@ import FloatingButton from '../../components/atoms/FloatingButton';
 import FloatingCallButton from '../../components/atoms/FloatingCallButton';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
 import GetServices from '../../hooks/GetServices';
-import fixbilLogo from './../../images/logo.png'
+import fixbilLogo from './../../images/Logo_Fixbil.png'
 
 const FrontendHeader = () => {
     const [open, setOpen] = useState(false);
@@ -21,7 +21,7 @@ const FrontendHeader = () => {
                     <FloatingButton />
                     <Flex justify='space-between' py={2} align='center'>
                         <Button bg='transparent' _hover='transparent' onClick={menuOpen} px={0} minW='100px' justifyContent={{ base: 'right', lg: 'left' }} order={{ base: 3, lg: 1 }}><Box as='span' display={{ base: 'none', lg: 'block' }}>{!open && <MenuAlt1Icon width={26} />}</Box> <Box as='span' display={{ base: 'block', lg: 'none' }}>{!open && <MenuAlt3Icon width={26} />}</Box> {open && <XIcon width={20} />}</Button>
-                        <Link href='/' order={{ base: 1, lg: 2 }}><Image alt='' src={fixbilLogo?.src}></Image></Link>
+                        <Link href='/' order={{ base: 1, lg: 2 }}><Image alt='' height='40px' src={fixbilLogo?.src}></Image></Link>
                         {/* <Box display={{ base: 'none', lg: 'block' }} visibility={open && 'hidden'}><PrimaryButton>Bestill Time</PrimaryButton></Box> */}
                         <Box order={{ base: 3, lg: 4 }} display={{ base: 'none', lg: 'block' }}><PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton></Box>
                     </Flex>
