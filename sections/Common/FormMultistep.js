@@ -84,44 +84,44 @@ export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step, 
                     </FormControl>
                 </GridItem>
             </Grid>
-            <Box display={step === 2 ? 'block' : 'none'} boxShadow='0px 10px 12px -3px rgba(0, 0, 0, 0.14), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)' p={10} borderRadius={8}>
+            <Box display={step === 2 ? 'block' : 'none'} boxShadow='0px 4px 12px rgba(0, 0, 0, 0.16)' p={10} borderRadius={8}>
                 <Text color='#4B4B4B' fontSize={24} fontWeight={500}>Skiltnummer</Text>
                 <Text color='#4B4B4B' fontSize={18} fontWeight={300} my={6}>Skriv inn ditt skiltnummer, forsikre deg om at skriver riktig skiltnummer.</Text>
                 <FormControl>
-                    <Input type={'text'} placeholder={'Hva er ditt skiltnummer?'} _placeholder={{ color: '#cccccc' }} mt={4} />
+                    <Input type={'text'} placeholder={'Hva er ditt skiltnummer?'} _placeholder={{ color: '#cccccc' }} mt={4} bg='#F1F1F3' />
                 </FormControl>
             </Box>
-            <Grid display={step === 3 ? 'grid' : 'none'} templateColumns={{ base: `repeat(${1}, 1fr)`, sm: `repeat(${1}, 1fr)`, md: `repeat(${2}, 1fr)`, lg: `repeat(${2}, 1fr)` }} gap={5}>
+            <Grid display={step === 3 ? 'grid' : 'none'} templateColumns={{ base: `repeat(${1}, 1fr)`, sm: `repeat(${1}, 1fr)`, md: `repeat(${2}, 1fr)`, lg: `repeat(${2}, 1fr)` }} gap={5} boxShadow='0px 4px 12px rgba(0, 0, 0, 0.16)' p={10} borderRadius={6}>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input type={'text'} placeholder={'Navn'} _placeholder={{ color: '#cccccc' }} />
+                        <Input type={'text'} placeholder={'Navn'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Select placeholder='Velg avdeling'>
+                        <Select placeholder='Velg avdeling' bg='#F1F1F3'>
                             {workshopData?.map(workshop => <option key={workshop?.id} value={workshop?.slug}>{workshop?.name}</option>)}
                         </Select>
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input type={'text'} placeholder={'Mail'} _placeholder={{ color: '#cccccc' }} />
+                        <Input type={'text'} placeholder={'Mail'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input type={'text'} placeholder={'Telefon'} _placeholder={{ color: '#cccccc' }} />
+                        <Input type={'text'} placeholder={'Telefon'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input type={'text'} placeholder={'Noen beskjed til oss?'} _placeholder={{ color: '#cccccc' }} />
+                        <Input type={'text'} placeholder={'Noen beskjed til oss?'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input type={'text'} placeholder={'Dato'} _placeholder={{ color: '#cccccc' }} />
+                        <Input type={'text'} placeholder={'Dato'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
                     </FormControl>
                 </GridItem>
             </Grid>
