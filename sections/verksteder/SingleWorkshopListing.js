@@ -5,13 +5,13 @@ import MyMap from '../../components/GoogleMap/MyMap';
 
 const SingleWorkshopListing = ({ workshop }) => {
     return (
-        <Box boxShadow='0px 2px 12px -3px rgba(0, 0, 0, 0.14), 0px 2px 6px -2px rgba(0, 0, 0, 0.05);' p='14px' borderRadius='8px' bg='#F7F7F7'>
-            <Grid templateColumns={{ base: 'repeat(1,1fr)', lg: 'repeat(3,1fr)' }} gap={{ lg: '20px' }}>
-                <GridItem borderRadius={8} overflow='hidden'>
+        <Box boxShadow='0px 2px 12px -3px rgba(0, 0, 0, 0.14), 0px 2px 6px -2px rgba(0, 0, 0, 0.05);' p='14px' borderRadius='8px' border='1px solid' borderColor='#F7F7F7' _hover={{ borderColor: 'brand.btn' }}>
+            <Grid templateColumns={{ base: 'repeat(1,1fr)', lg: 'repeat(3,1fr)' }} gap={{ lg: '20px' }} alignItems='center'>
+                <GridItem borderRadius={8} overflow='hidden' height='100%'>
                     <MyMap id={workshop?.id} address={workshop?.location}></MyMap>
                 </GridItem>
-                <GridItem fontSize={15} color='#000000' colSpan={2} px={{ base: 0, lg: 5 }} py={{ base: 0, lg: 3 }}>
-                    <Grid templateColumns={{ base: 'repeat(1,1fr)', lg: 'repeat(3,1fr)' }} fontSize='15px' mt={5} gap={{ base: 5, lg: 3 }}>
+                <GridItem fontSize={15} color='#000000' colSpan={2} px={{ base: 0, lg: 5 }} py={{ base: 0, lg: 5 }}>
+                    <Grid templateColumns={{ base: 'repeat(1,1fr)', lg: 'repeat(3,1fr)' }} fontSize='15px' gap={{ base: 5, lg: 3 }}>
                         <GridItem colSpan={{ lg: 2 }} >
                             <Link fontSize='26px' fontWeight={500} textColor='brand.btn' href={`/verksteder/${workshop?.slug}`} lineHeight='26px' mb={2} display='inline-block'>{workshop?.name}</Link>
                             <Text fontSize='26px' fontWeight={500} textTransform='uppercase' mb={3}>Arna</Text>
