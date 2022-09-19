@@ -4,7 +4,7 @@ import axios from 'axios';
 
 export const getFeaturedServices = () => {
     return axios
-        .get("http://localhost:3000/api/featuredServices")
+        .get("https://fixbil-v2.vercel.app/api/featuredServices")
         .then((res) => res.data);
 };
 
