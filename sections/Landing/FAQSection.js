@@ -14,7 +14,7 @@ const FAQSection = () => {
                         answer='Hos oss på Fixbil så kan du få reparert alle typer bilmerker, uansett alder og modell. Vår avdeling Fixbil Damsgård Karosseri er også Tesla Approved – verksted.'
                     />
                     <FAQSingleItem
-                        query='Kan dere ta service på min el-bl?'
+                        query='Kan dere ta service på min el-bil?'
                         answer='Ja, alle våre verksteder er godkjent for el-biler. Vi kan utføre arbeid på alle typer el-biler.'
                     />
                     <FAQSingleItem
