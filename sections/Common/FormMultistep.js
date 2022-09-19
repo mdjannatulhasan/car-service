@@ -78,7 +78,7 @@ export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step, 
                             placeholder={'Skriv her'}
                             size='sm'
                             borderRadius={6}
-                            bg={'inputBg'}
+                            bg='#F1F1F3'
                             color={'color'}
                         />
                     </FormControl>
