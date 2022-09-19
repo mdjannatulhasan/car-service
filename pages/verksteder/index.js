@@ -49,7 +49,7 @@ export default function Home() {
                 </Container>
             </Box>
             <Container maxW='container.2xl' py={16}>
-                <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={10}>
+                <Grid templateColumns={{ lg: 'repeat(1,1fr)' }} gap={10}>
                     {workshopData?.data.map(workshop => <SingleWorkshopListing key={workshop?.id} workshop={workshop} />)}
                 </Grid>
             </Container>

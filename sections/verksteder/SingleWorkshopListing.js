@@ -1,25 +1,30 @@
 import { Box, Flex, Grid, GridItem, Link, Text } from '@chakra-ui/react';
-import { ClockIcon, LocationMarkerIcon } from '@heroicons/react/solid';
+import { ClockIcon, LocationMarkerIcon, ArrowRightIcon } from '@heroicons/react/solid';
 import React from 'react';
 import MyMap from '../../components/GoogleMap/MyMap';
 
 const SingleWorkshopListing = ({ workshop }) => {
     return (
         <Box boxShadow='0px 2px 12px -3px rgba(0, 0, 0, 0.14), 0px 2px 6px -2px rgba(0, 0, 0, 0.05);' p='14px' borderRadius='8px' bg='#F7F7F7'>
-            <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap='20px'>
+            <Grid templateColumns={{ lg: 'repeat(3,1fr)' }} gap='20px'>
                 <GridItem borderRadius={8} overflow='hidden'>
                     <MyMap id={workshop?.id} address={workshop?.location}></MyMap>
                 </GridItem>
-                <GridItem fontSize={15} color='#000000'>
-                    <Link fontSize='22px' fontWeight={500} href={`/verksteder/${workshop?.slug}`}>{workshop?.name}</Link>
-                    <Flex align='flex-start' gap={3} mt={3}><Box mt={1}><LocationMarkerIcon width={22} /></Box>{workshop?.location}</Flex>
-                    <Flex align='flex-start' gap={3} mt={3} maxW='200px'><Box mt={1}><ClockIcon width={22} /></Box>{workshop?.openingHours}</Flex>
-                    <Grid templateColumns='repeat(2,1fr)' gap={3} fontSize='13px' mt={5}>
-                        <GridItem>
-                            <Link border='1px solid' borderColor='#58F267' rounded={4} py={1} px={2} display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: '#58F267', color: '#000000' }} href={`tel:${workshop?.mobile}`}>Ring Oss</Link>
+                <GridItem fontSize={15} color='#000000' colSpan={2} px={{ base: 0, lg: 5 }} py={{ base: 0, lg: 3 }}>
+                    <Grid templateColumns='repeat(3,1fr)' gap={3} fontSize='13px' mt={5}>
+                        <GridItem colSpan={2}>
+                            <Link fontSize='26px' fontWeight={500} textColor='brand.btn' href={`/verksteder/${workshop?.slug}`}>{workshop?.name}</Link>
+                            <Text fontSize='26px' fontWeight={500} textTransform='uppercase' mb={3}>Arna</Text>
+                            <hr />
+                            <Flex align='flex-start' gap={3} mt={5}><Box mt={1}><LocationMarkerIcon width={22} color='#2B3FFF' /></Box>{workshop?.location}</Flex>
+                            <Flex align='flex-start' gap={3} mt={3} maxW='200px'><Box mt={1}><ClockIcon width={22} color='#2B3FFF' /></Box>{workshop?.openingHours}</Flex>
+
                         </GridItem>
                         <GridItem>
-                            <Link href={`/verksteder/${workshop?.slug}`} bg='brand.btn' border='1px solid' borderColor='brand.btn' rounded={4} py={1} px={2} color='white' display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: 'transparent', color: 'brand.btn' }}>Til verksted</Link>
+                            <Flex direction='column' height='100%' justify='space-between' align='end'>
+                                <Link border='1px solid' borderColor='#58F267' rounded={4} py={1} px={2} display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: '#58F267', color: '#000000' }} href={`tel:${workshop?.mobile}`} minWidth='130px'>Ring Oss</Link>
+                                <Link href={`/verksteder/${workshop?.slug}`} borderBottom='1px solid' borderColor='brand.btn2' py={1} px={2} color='brand.btn2' display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: 'transparent', color: 'brand.btn', borderColor: 'brand.btn' }}><Flex gap={2}>Til verksted <ArrowRightIcon width='16px' /></Flex></Link>
+                            </Flex>
                         </GridItem>
                     </Grid>
                 </GridItem>
