@@ -14,6 +14,7 @@ import PrimaryButton from '../../components/atoms/PrimaryButton'
 import ImagwWithOrangeShape from '../../components/molecules/LandingPage/ImagwWithOrangeShape'
 import mail from '../../images/mail.jpeg'
 import AllServices from '../../sections/tjenester/AllServices'
+import HeroForm from '../../components/molecules/common/HeroForm'
 
 export default function Home() {
     const router = useRouter();
@@ -39,44 +40,7 @@ export default function Home() {
                         </HeroTitle>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }} maxW='850px'>
                             <Flex bg='white' px={4} py={3} alignItems='center' color='#000000' borderRadius={4}>
-                                <Form
-                                    columns={5}
-                                    columnsSm={2}
-                                    fields={{
-                                        date: {
-                                            colSpan: 1,
-                                            placeholder: "Valg dato",
-                                            type: "text",
-                                            validate: yup.string().required('*obligatorisk'),
-                                        },
-                                        skiltNummer: {
-                                            colSpan: 1,
-                                            placeholder: "Skilt Nummer",
-                                            type: "text",
-                                            validate: yup.string().required('*obligatorisk'),
-                                        },
-                                        telefon: {
-                                            colSpan: 1,
-                                            placeholder: "Telefon",
-                                            type: "tel",
-                                            validate: yup.string().required('*obligatorisk'),
-                                        },
-                                        mail: {
-                                            colSpan: 1,
-                                            placeholder: "Mail",
-                                            type: "email",
-                                            validate: yup.string().email('Vennligst legg til en gyldig e-post').required('*obligatorisk'),
-                                        },
-                                    }}
-                                    button={{
-                                        colSpanLg: 1,
-                                        colSpanMd: 2,
-                                        colSpanSm: 2,
-                                        colSpanBase: 1,
-                                        text: "Send",
-                                        loadingText: "Sending...",
-                                    }}
-                                />
+                                <HeroForm />
                             </Flex>
                         </Flex>
                     </VStack>

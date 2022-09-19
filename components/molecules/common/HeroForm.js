@@ -1,0 +1,47 @@
+import React from 'react';
+import { Form } from '../../../sections/Common/Form';
+import * as yup from 'yup'
+const HeroForm = () => {
+    return (
+        <Form
+            columns={5}
+            columnsSm={2}
+            fields={{
+                date: {
+                    colSpan: 1,
+                    placeholder: "Valg dato",
+                    type: "text",
+                    validate: yup.string().required('*obligatorisk'),
+                },
+                skiltnummer: {
+                    colSpan: 1,
+                    placeholder: "Skiltnummer",
+                    type: "text",
+                    validate: yup.string().required('*obligatorisk'),
+                },
+                telefon: {
+                    colSpan: 1,
+                    placeholder: "Telefon",
+                    type: "tel",
+                    validate: yup.string().required('*obligatorisk'),
+                },
+                mail: {
+                    colSpan: 1,
+                    placeholder: "Mail",
+                    type: "email",
+                    validate: yup.string().email('Vennligst legg til en gyldig e-post').required('*obligatorisk'),
+                },
+            }}
+            button={{
+                colSpanLg: 1,
+                colSpanMd: 2,
+                colSpanSm: 2,
+                colSpanBase: 1,
+                text: "Bestill",
+                loadingText: "Sending...",
+            }}
+        />
+    );
+};
+
+export default HeroForm;

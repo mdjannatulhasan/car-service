@@ -16,17 +16,17 @@ const VerkstederService = ({ title, description, secondTitle, secDescription }) 
                     </GridItem>
                     <GridItem colSpan={{ lg: 3 }}>
                         <Box>
-                            <SectionTitle color='#4B4B4B'>
+                            <Text fontSize={{ base: '26px', lg: '30px' }} fontWeight={600} color='#4B4B4B'>
                                 {title || 'Verksted og Service'}
-                            </SectionTitle>
+                            </Text>
                             <SectionText300>
                                 {description || 'Hos Fixbil Arna ønsker vi deg velkommen til et topp moderne bilverksted på Arna. Våre vennlige ansatte sørger for at du får en god opplevelse og vi legger vekt på kvalitetssikring gjennom alle ledd før bilen blir tilbakelevert. Hver enkelt kunde får personlig oppfølging, og vi går alltid nøye gjennom informasjon om pris og reparasjon før arbeidet utføres, slik at du ikke trenger å vær redd for uforutsette kostnader.'}
                             </SectionText300>
                         </Box>
                         {secondTitle && <Box mt={5}>
-                            <SectionTitle color='#4B4B4B'>
+                            <Text fontSize={{ base: '26px', lg: '30px' }} fontWeight={600} color='#4B4B4B'>
                                 {secondTitle || 'Verksted og Service'}
-                            </SectionTitle>
+                            </Text>
                             <SectionText300>
                                 {secDescription || 'Hos Fixbil Arna ønsker vi deg velkommen til et topp moderne bilverksted på Arna. Våre vennlige ansatte sørger for at du får en god opplevelse og vi legger vekt på kvalitetssikring gjennom alle ledd før bilen blir tilbakelevert. Hver enkelt kunde får personlig oppfølging, og vi går alltid nøye gjennom informasjon om pris og reparasjon før arbeidet utføres, slik at du ikke trenger å vær redd for uforutsette kostnader.'}
                             </SectionText300>

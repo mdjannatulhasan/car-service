@@ -6,9 +6,9 @@ import SectionTitle from '../../components/atoms/SectionTitle';
 import TextPrimary from '../../components/atoms/TextPrimary';
 import ContactForm from '../../components/molecules/verksteder/ContactForm';
 
-const Kontakt = ({ workshop }) => {
+const Kontakt = ({ workshop, pt }) => {
     return (
-        <Box as='section' pb={16}>
+        <Box as='section' pb={16} pt={pt || 0}>
             <Container maxW='container.2xl' >
                 <Grid templateColumns={{ lg: 'repeat(3,1fr)' }} bg='#F7F7F7' borderRadius={8} overflow='hidden'>
                     <GridItem bg='brand.400' color='white' px={8} py={9}>

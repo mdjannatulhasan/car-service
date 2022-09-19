@@ -17,6 +17,7 @@ import GetWorkshops from '../../hooks/GetWorkshops'
 import Kontakt from '../../sections/verksteder/Kontakt'
 import NewAboutUs from '../../sections/Landing/NewAboutUs'
 import InfoSec from '../../sections/verksteder/InfoSec'
+import HeroForm from '../../components/molecules/common/HeroForm'
 
 export default function Home() {
     const router = useRouter();
@@ -38,49 +39,11 @@ export default function Home() {
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <>{thisWorkshop[0]?.name}</><br />
                             Velkommen til ditt lokale bilverksted i Arna
                         </HeroTitle>
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }} maxW='850px'>
                             <Flex bg='white' px={4} py={3} alignItems='center' color='#000000' borderRadius={4}>
-                                <Form
-                                    columns={5}
-                                    columnsSm={2}
-                                    fields={{
-                                        date: {
-                                            colSpan: 1,
-                                            placeholder: "Valg dato",
-                                            type: "text",
-                                            validate: yup.string().required('*obligatorisk'),
-                                        },
-                                        skiltnummer: {
-                                            colSpan: 1,
-                                            placeholder: "Skiltnummer",
-                                            type: "text",
-                                            validate: yup.string().required('*obligatorisk'),
-                                        },
-                                        telefon: {
-                                            colSpan: 1,
-                                            placeholder: "Telefon",
-                                            type: "tel",
-                                            validate: yup.string().required('*obligatorisk'),
-                                        },
-                                        mail: {
-                                            colSpan: 1,
-                                            placeholder: "Mail",
-                                            type: "email",
-                                            validate: yup.string().email('Vennligst legg til en gyldig e-post').required('*obligatorisk'),
-                                        },
-                                    }}
-                                    button={{
-                                        colSpanLg: 1,
-                                        colSpanMd: 2,
-                                        colSpanSm: 2,
-                                        colSpanBase: 1,
-                                        text: "Bestill",
-                                        loadingText: "Sending...",
-                                    }}
-                                />
+                                <HeroForm />
                             </Flex>
                         </Flex>
                     </VStack>
@@ -93,8 +56,7 @@ export default function Home() {
             <FinancialFixbil />
             <NewAboutUs />
             <Testimonial />
-            <AllServicesSlider path='../' />
-            <Kontakt workshop={thisWorkshop[0]} />
+            <Kontakt workshop={thisWorkshop[0]} pt={16} />
             <FrontendFooter />
         </>
     )

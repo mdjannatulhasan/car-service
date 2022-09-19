@@ -7,7 +7,6 @@ import TextPrimary from '../components/atoms/TextPrimary'
 import { Form } from '../sections/Common/Form'
 import FrontendHeader from '../sections/Common/FrontendHeader'
 import herobg from './../images/hero.png'
-import * as yup from 'yup'
 import AllServicesSlider from '../sections/Landing/AllServicesSlider'
 import FinancialFixbil from '../sections/Landing/FinancialFixbil'
 import FrontendFooter from '../sections/Common/FrontendFooter'
@@ -18,6 +17,7 @@ import FAQSection from '../sections/Landing/FAQSection'
 import FeaturedServices from '../sections/Landing/FeaturedServices'
 import NewAboutUs from '../sections/Landing/NewAboutUs'
 import OutlineButton from '../components/atoms/OutlineButton'
+import HeroForm from '../components/molecules/common/HeroForm'
 
 export default function Home() {
     return (
@@ -45,45 +45,7 @@ export default function Home() {
                         <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }}>
 
                             <Flex bg='white' px={4} py={3} alignItems='center' color='#000000' borderRadius={4}>
-                                <Form
-                                    columns={5}
-                                    columnsSm={2}
-                                    columnsBase={2}
-                                    fields={{
-                                        date: {
-                                            colSpan: 1,
-                                            placeholder: "Valg dato",
-                                            type: "text",
-                                            validate: yup.string().required('*obligatorisk'),
-                                        },
-                                        skiltnummer: {
-                                            colSpan: 1,
-                                            placeholder: "Skiltnummer",
-                                            type: "text",
-                                            validate: yup.string().required('*obligatorisk'),
-                                        },
-                                        telefon: {
-                                            colSpan: 1,
-                                            placeholder: "Telefon",
-                                            type: "tel",
-                                            validate: yup.string().required('*obligatorisk'),
-                                        },
-                                        mail: {
-                                            colSpan: 1,
-                                            placeholder: "Mail",
-                                            type: "email",
-                                            validate: yup.string().email('Vennligst legg til en gyldig e-post').required('*obligatorisk'),
-                                        },
-                                    }}
-                                    button={{
-                                        colSpanLg: 1,
-                                        colSpanMd: 2,
-                                        colSpanSm: 2,
-                                        colSpanBase: 2,
-                                        text: "Bestill",
-                                        loadingText: "Sending...",
-                                    }}
-                                />
+                                <HeroForm />
                             </Flex>
                         </Flex>
                     </Box>
