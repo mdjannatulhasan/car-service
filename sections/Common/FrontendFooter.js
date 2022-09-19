@@ -3,16 +3,14 @@ import React from 'react';
 import FooterColumnTitle from '../../components/atoms/FooterColumnTitle';
 import FooterLink from '../../components/atoms/FooterLink';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
-import GetServices from '../../hooks/GetServices';
-import GetWorkshops from '../../hooks/GetWorkshops';
+import useServices, { getServices } from '../../hooks/useServices';
+import useWorkshops, { getWorkshops } from '../../hooks/useWorkshops';
 import fixDark from './../../images/logo-dark.png'
 import automester from './../../images/logo-auto.png'
 import * as yup from 'yup'
 import { Form } from './Form';
 
-const FrontendFooter = () => {
-    const { servicesData } = GetServices();
-    const { workshopData } = GetWorkshops();
+export default function FrontendFooter({ services, workshops }) {
     return (
         <Box as='footer' bg='#000000' pt={16}>
             <Container maxW='container.xl'>
@@ -51,7 +49,7 @@ const FrontendFooter = () => {
                         <VStack spacing={7} align={{ lg: 'flex-start' }}>
                             <FooterColumnTitle>Tjenester</FooterColumnTitle>
                             <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={2}>
-                                {servicesData?.data.map(service => <GridItem key={service?.id}><FooterLink url={`/tjenester/${service?.slug}`}>{service?.name}</FooterLink></GridItem>)}
+                                {services?.map(service => <GridItem key={service?.id}><FooterLink url={`/tjenester/${service?.slug}`}>{service?.name}</FooterLink></GridItem>)}
                             </Grid>
                         </VStack>
                     </GridItem>
@@ -59,7 +57,7 @@ const FrontendFooter = () => {
                         <VStack spacing={7} align={{ lg: 'flex-start' }}>
                             <FooterColumnTitle>Verksteder</FooterColumnTitle>
                             <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={2}>
-                                {workshopData?.data.map(service => <GridItem key={service?.id}><FooterLink url={`/verksteder/${service?.slug}`}>{service?.name}</FooterLink></GridItem>)}
+                                {workshops?.map(service => <GridItem key={service?.id}><FooterLink url={`/verksteder/${service?.slug}`}>{service?.name}</FooterLink></GridItem>)}
                             </Grid>
                         </VStack>
                     </GridItem>
@@ -71,5 +69,3 @@ const FrontendFooter = () => {
         </Box>
     );
 };
-
-export default FrontendFooter;

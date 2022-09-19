@@ -57,7 +57,7 @@ export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step, 
                 <GridItem colSpan={2}>
                     <FormControl >
                         <Grid color='sectionText.500' templateColumns={{ base: `repeat(${1}, 1fr)`, sm: `repeat(${1}, 1fr)`, md: `repeat(${2}, 1fr)`, lg: `repeat(${4}, 1fr)` }} gap={10} my={5}>
-                            {servicesData?.data.map(service => <GridItem key={service?.id}>
+                            {servicesData?.map(service => <GridItem key={service?.id}>
                                 <Checkbox value='' height='100%' width='100%'>
                                     <Flex direction='column' justify='center' align='center' boxShadow='0px 10px 12px -3px rgba(0, 0, 0, 0.14), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)' p={{ base: '10px', lg: '30px' }} borderRadius='8px' height='100%' width='100%'>
                                         <Box bg='brand.400' display='inline-flex' justifyContent='center' alignItems='center' borderRadius={100} height='80px' width='80px' p={4}>
@@ -100,7 +100,7 @@ export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step, 
                 <GridItem colSpan={1}>
                     <FormControl>
                         <Select placeholder='Velg avdeling'>
-                            {workshopData?.data.map(workshop => <option key={workshop?.id} value={workshop?.slug}>{workshop?.name}</option>)}
+                            {workshopData?.map(workshop => <option key={workshop?.id} value={workshop?.slug}>{workshop?.name}</option>)}
                         </Select>
                     </FormControl>
                 </GridItem>

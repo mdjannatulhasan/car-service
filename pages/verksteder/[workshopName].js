@@ -5,7 +5,6 @@ import { Form } from './../../sections/Common/Form'
 import FrontendHeader from './../../sections/Common/FrontendHeader'
 import herobg from './.././../images/hero.png'
 import * as yup from 'yup'
-import AllServicesSlider from './../../sections/Landing/AllServicesSlider'
 import FinancialFixbil from './../../sections/Landing/FinancialFixbil'
 import FrontendFooter from './../../sections/Common/FrontendFooter'
 import Testimonial from './../../sections/Landing/Testimonial'
@@ -13,28 +12,28 @@ import FeaturedServices from './../../sections/Landing/FeaturedServices'
 import { useRouter } from 'next/router'
 import EUKontroll from '../../sections/verksteder/EUKontroll'
 import VerkstederService from '../../sections/verksteder/VerkstederService'
-import GetWorkshops from '../../hooks/GetWorkshops'
+import useWorkshops, { getWorkshops } from '../../hooks/useWorkshops'
 import Kontakt from '../../sections/verksteder/Kontakt'
 import NewAboutUs from '../../sections/Landing/NewAboutUs'
 import InfoSec from '../../sections/verksteder/InfoSec'
 import HeroForm from '../../components/molecules/common/HeroForm'
+import { getFeaturedServices } from '../../hooks/useFeaturedServices'
+import { getServices } from '../../hooks/useServices'
+import { getTestimonials } from '../../hooks/useTestimonials'
 
-export default function Home() {
+export default function Home({ workshops, featuredServices, testimonials, services }) {
     const router = useRouter();
     const { workshopName } = router.query;
 
-    const { workshopData, workshopLoading } = GetWorkshops();
-    let thisWorkshop = workshopData?.data.filter(workshop => workshop.slug === workshopName);
-    if (workshopLoading) {
-        return 'loading....'
-    }
+    let thisWorkshop = workshops?.filter(workshop => workshop.slug === workshopName);
+
     return (
         <>
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
                 <title>Fixbil - {thisWorkshop[0]?.name}</title>
             </Head>
-            <FrontendHeader />
+            <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
@@ -51,13 +50,22 @@ export default function Home() {
             </Box>
             <InfoSec workshop={thisWorkshop[0]} />
             <VerkstederService title={thisWorkshop[0]?.secTitle} description={thisWorkshop[0]?.description} secondTitle={thisWorkshop[0]?.secondSecTitile} secondDesc={thisWorkshop[0]?.secDescription} />
-            <FeaturedServices />
+            <FeaturedServices featuredServices={featuredServices} />
             <EUKontroll />
             <FinancialFixbil />
             <NewAboutUs />
-            <Testimonial />
+            <Testimonial testimonials={testimonials} />
             <Kontakt workshop={thisWorkshop[0]} pt={16} />
-            <FrontendFooter />
+            <FrontendFooter services={services} workshops={workshops} />
         </>
     )
+}
+export async function getServerSideProps(context) {
+    const services = await getServices();
+    const featuredServices = await getFeaturedServices();
+    const workshops = await getWorkshops();
+    const testimonials = await getTestimonials();
+    return {
+        props: { services, workshops, testimonials, featuredServices },
+    }
 }

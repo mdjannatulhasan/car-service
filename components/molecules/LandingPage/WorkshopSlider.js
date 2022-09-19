@@ -38,7 +38,7 @@ const WorkshopSlider = ({ workshopData, isLoading, path, roundedBg }) => {
         >
 
             {
-                isLoading || workshopData?.data.map(service => <SwiperSlide key={service?.id}>
+                isLoading || workshopdata?.map(service => <SwiperSlide key={service?.id}>
                     <SingleWorkshopSliderNew
                         percent='10%'
                         imageIcon={service?.imageIcon}

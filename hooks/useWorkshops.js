@@ -2,15 +2,19 @@ import React, { useState } from 'react';
 import { useQuery } from "@tanstack/react-query"
 import axios from 'axios';
 
-const GetWorkshops = () => {
+export const getWorkshops = () => {
+    return axios
+        .get("http://localhost:3000/api/workshops")
+        .then((res) => res.data);
+};
+
+const useWorkshops = () => {
     const {
         isLoading: workshopLoading,
         data: workshopData,
         error
-    } = useQuery(["workshopList"], () => {
-        return axios.get("/api/workshops");
-    })
+    } = useQuery(["workshopList"], getWorkshops)
     return { workshopData, workshopLoading };
 };
 
-export default GetWorkshops;
+export default useWorkshops;

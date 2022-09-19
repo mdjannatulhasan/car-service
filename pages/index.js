@@ -7,7 +7,6 @@ import TextPrimary from '../components/atoms/TextPrimary'
 import { Form } from '../sections/Common/Form'
 import FrontendHeader from '../sections/Common/FrontendHeader'
 import herobg from './../images/hero.png'
-import AllServicesSlider from '../sections/Landing/AllServicesSlider'
 import FinancialFixbil from '../sections/Landing/FinancialFixbil'
 import FrontendFooter from '../sections/Common/FrontendFooter'
 import Testimonial from '../sections/Landing/Testimonial'
@@ -18,14 +17,18 @@ import FeaturedServices from '../sections/Landing/FeaturedServices'
 import NewAboutUs from '../sections/Landing/NewAboutUs'
 import OutlineButton from '../components/atoms/OutlineButton'
 import HeroForm from '../components/molecules/common/HeroForm'
+import { getServices } from '../hooks/useServices'
+import { getWorkshops } from '../hooks/useWorkshops'
+import { getTestimonials } from '../hooks/useTestimonials'
+import { getFeaturedServices } from '../hooks/useFeaturedServices'
 
-export default function Home() {
+export default function Home({ services, workshops, testimonials, featuredServices }) {
     return (
         <>
             <Head>
                 <title>Fixbil</title>
             </Head>
-            <FrontendHeader />
+            <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <Box color='white' textAlign='center'>
@@ -51,14 +54,23 @@ export default function Home() {
                     </Box>
                 </Container>
             </Box>
-            <FeaturedServices />
+            <FeaturedServices featuredServices={featuredServices} />
             <FinancialFixbil />
             <BrandService />
             <NewAboutUs />
-            <Testimonial />
+            <Testimonial testimonials={testimonials} />
             <FAQSection></FAQSection>
 
-            <FrontendFooter />
+            <FrontendFooter services={services} workshops={workshops} />
         </>
     )
+}
+export async function getServerSideProps(context) {
+    const services = await getServices();
+    const featuredServices = await getFeaturedServices();
+    const workshops = await getWorkshops();
+    const testimonials = await getTestimonials();
+    return {
+        props: { services, workshops, testimonials, featuredServices },
+    }
 }

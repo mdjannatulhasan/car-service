@@ -3,8 +3,10 @@ import { Box, Container, Flex, Grid, GridItem, Link, Text, VStack } from '@chakr
 import Head from 'next/head';
 import React, { useState } from 'react';
 import HeroTitle from '../../components/atoms/HeroTitle';
-import GetServices from '../../hooks/GetServices';
-import GetWorkshops from '../../hooks/GetWorkshops';
+import { getFeaturedServices } from '../../hooks/useFeaturedServices';
+import { getServices } from '../../hooks/useServices';
+import { getTestimonials } from '../../hooks/useTestimonials';
+import useWorkshops, { getWorkshops } from '../../hooks/useWorkshops';
 import Blog from '../../sections/Blog/Blog';
 import { FormMultistep } from '../../sections/Common/FormMultistep';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
@@ -12,7 +14,7 @@ import FrontendHeader from '../../sections/Common/FrontendHeader';
 import InfoSec from '../../sections/verksteder/InfoSec';
 import herobg from './.././../images/hero.png'
 
-const Index = () => {
+const Index = ({ services, workshops }) => {
     const [step, setStep] = useState(1);
     const thisWorkshop = {
         location: 'Fanavegen 15, 5221 Nesttun',
@@ -20,8 +22,6 @@ const Index = () => {
         mobile: '06066',
         openingHours: 'Mandag til Fredag 08:00 - 16:00',
     }
-    const { servicesData } = GetServices();
-    const { workshopData } = GetWorkshops();
     const increaseStep = () => {
         let newStep = step + 1;
         setStep(newStep);
@@ -36,7 +36,7 @@ const Index = () => {
                 <link rel="shortcut icon" href='./../favicon.svg' />
                 <title>Fixbil - Bestill Time</title>
             </Head>
-            <FrontendHeader />
+            <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
@@ -93,12 +93,20 @@ const Index = () => {
             </Box>
             <Box pt={10} pb={16}>
                 <Container maxW='container.2xl'>
-                    <FormMultistep workshopData={workshopData} servicesData={servicesData} increaseStep={increaseStep} decreaseStep={decreaseStep} step={step}></FormMultistep>
+                    <FormMultistep workshopData={workshops} servicesData={services} increaseStep={increaseStep} decreaseStep={decreaseStep} step={step}></FormMultistep>
                 </Container>
             </Box>
-            <FrontendFooter />
+            <FrontendFooter services={services} workshops={workshops} />
         </>
     );
 };
 
 export default Index;
+
+export async function getServerSideProps(context) {
+    const services = await getServices();
+    const workshops = await getWorkshops();
+    return {
+        props: { services, workshops },
+    }
+}

@@ -6,7 +6,7 @@ import herobg from './.././../images/hero.png'
 import FrontendFooter from './../../sections/Common/FrontendFooter'
 import { useRouter } from 'next/router'
 import TextPrimary from '../../components/atoms/TextPrimary'
-import GetWorkshops from '../../hooks/GetWorkshops'
+import useWorkshops, { getWorkshops } from '../../hooks/useWorkshops'
 
 import { Wrapper, Status } from "@googlemaps/react-wrapper";
 import Map from '../../components/GoogleMap/MyMap'
@@ -18,19 +18,16 @@ import PrimaryButton from '../../components/atoms/PrimaryButton'
 import NewAboutUs from '../../sections/Landing/NewAboutUs'
 import InfoSec from '../../sections/verksteder/InfoSec'
 import FinancialFixbil from '../../sections/Landing/FinancialFixbil'
+import { getServices } from '../../hooks/useServices'
 
-export default function Home() {
+export default function Home({ workshops, services }) {
     const router = useRouter();
     const { workshopName } = router.query;
     const render = (status = Status) => {
         return <h1>{status}</h1>;
     };
 
-    const { workshopData, workshopLoading } = GetWorkshops();
-    let thisWorkshop = workshopData?.data.filter(workshop => workshop.slug === workshopName);
-    if (workshopLoading) {
-        return 'loading....'
-    }
+    let thisWorkshop = workshops?.filter(workshop => workshop.slug === workshopName);
 
     return (
         <>
@@ -38,7 +35,7 @@ export default function Home() {
                 <link rel="shortcut icon" href='./../favicon.svg' />
                 <title>Fixbil - Verksteder</title>
             </Head>
-            <FrontendHeader />
+            <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
@@ -50,12 +47,19 @@ export default function Home() {
             </Box>
             <Container maxW='container.2xl' py={16}>
                 <Grid templateColumns={{ lg: 'repeat(1,1fr)' }} gap={10}>
-                    {workshopData?.data.map(workshop => <SingleWorkshopListing key={workshop?.id} workshop={workshop} />)}
+                    {workshops?.map(workshop => <SingleWorkshopListing key={workshop?.id} workshop={workshop} />)}
                 </Grid>
             </Container>
 
             <FinancialFixbil pb={16} />
-            <FrontendFooter />
+            <FrontendFooter services={services} workshops={workshops} />
         </>
     )
+}
+export async function getServerSideProps(context) {
+    const services = await getServices();
+    const workshops = await getWorkshops();
+    return {
+        props: { services, workshops },
+    }
 }

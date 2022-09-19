@@ -7,7 +7,7 @@ import herobg from './.././../images/hero.png'
 import * as yup from 'yup'
 import FrontendFooter from './../../sections/Common/FrontendFooter'
 import { useRouter } from 'next/router'
-import GetServices from '../../hooks/GetServices'
+import { getServices } from '../../hooks/useServices'
 import SectionTitle from '../../components/atoms/SectionTitle'
 import SectionText300 from '../../components/atoms/SectionText300'
 import PrimaryButton from '../../components/atoms/PrimaryButton'
@@ -15,23 +15,21 @@ import ImagwWithOrangeShape from '../../components/molecules/LandingPage/ImagwWi
 import mail from '../../images/mail.jpeg'
 import AllServices from '../../sections/tjenester/AllServices'
 import HeroForm from '../../components/molecules/common/HeroForm'
+import { getWorkshops } from '../../hooks/useWorkshops'
 
-export default function Home() {
+export default function Home({ services, workshops }) {
     const router = useRouter();
     const { serviceName } = router.query;
 
-    const { servicesData, isLoading } = GetServices();
-    let thisService = servicesData?.data.filter(service => service.slug === serviceName);
-    if (isLoading) {
-        return 'loading....'
-    }
+    let thisService = services?.filter(service => service.slug === serviceName);
+
     return (
         <>
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
                 <title>Fixbil - {thisService[0]?.name}</title>
             </Head>
-            <FrontendHeader />
+            <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
@@ -67,8 +65,15 @@ export default function Home() {
                     </Grid>
                 </Container>
             </Box>
-            <AllServices path={'../'} imgWithBg={true} title='Alle vare tjenester' />
-            <FrontendFooter />
+            <AllServices services={services} path={'../'} imgWithBg={true} title='Alle vare tjenester' />
+            <FrontendFooter services={services} workshops={workshops} />
         </>
     )
+}
+export async function getServerSideProps(context) {
+    const services = await getServices();
+    const workshops = await getWorkshops();
+    return {
+        props: { services, workshops }, // will be passed to the page component as props
+    }
 }

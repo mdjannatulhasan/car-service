@@ -4,15 +4,14 @@ import React, { useState } from 'react';
 import FloatingButton from '../../components/atoms/FloatingButton';
 import FloatingCallButton from '../../components/atoms/FloatingCallButton';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
-import GetServices from '../../hooks/GetServices';
+import useServices, { getServices } from '../../hooks/useServices';
 import fixbilLogo from './../../images/Logo_Fixbil.png'
 
-const FrontendHeader = () => {
+const FrontendHeader = ({ services }) => {
     const [open, setOpen] = useState(false);
     const menuOpen = () => {
         setOpen(!open);
     }
-    const { servicesData } = GetServices();
 
     return (
         <>
@@ -33,7 +32,7 @@ const FrontendHeader = () => {
                                 <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={5} pb={1} fontWeight={600} href='/tjenester'><Flex justify='space-between' align='center'><Box as='span'>Tjenester</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
                                 </Link>
                                 <Grid templateColumns='repeat(2,1fr)' gap={2} display={{ base: 'none', lg: 'grid' }}>
-                                    {servicesData?.data.map(service => <Link key={service?.id} href={`/tjenester/${service?.slug}`} fontSize={18} _hover={{ textDecoration: 'none', color: 'brand.500' }}>{service?.name}</Link>)}
+                                    {services?.map(service => <Link key={service?.id} href={`/tjenester/${service?.slug}`} fontSize={18} _hover={{ textDecoration: 'none', color: 'brand.500' }}>{service?.name}</Link>)}
                                 </Grid>
                             </GridItem>
                             <GridItem>

@@ -5,12 +5,14 @@ import Head from 'next/head';
 import React from 'react';
 import HeroTitle from '../../components/atoms/HeroTitle';
 import TextPrimary from '../../components/atoms/TextPrimary';
+import { getServices } from '../../hooks/useServices';
+import { getWorkshops } from '../../hooks/useWorkshops';
 import Blog from '../../sections/Blog/Blog';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';
 import herobg from './.././../images/hero.png'
 
-const index = () => {
+const index = ({ services, workshops }) => {
     const thisWorkshop = {
         location: 'Fanavegen 15, 5221 Nesttun',
         mail: 'fanadekk@fixbil.no',
@@ -23,7 +25,7 @@ const index = () => {
                 <link rel="shortcut icon" href='./../favicon.svg' />
                 <title>Fixbil - Blogg</title>
             </Head>
-            <FrontendHeader />
+            <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
@@ -74,9 +76,17 @@ const index = () => {
                 </Container>
 
             </Box>
-            <FrontendFooter />
+            <FrontendFooter services={services} workshops={workshops} />
         </>
     );
 };
 
 export default index;
+
+export async function getServerSideProps(context) {
+    const services = await getServices();
+    const workshops = await getWorkshops();
+    return {
+        props: { services, workshops },
+    }
+}

@@ -4,10 +4,10 @@ import { Navigation, Pagination } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import TextBlock from '../../components/atoms/TextBlock';
-import GetServices from '../../hooks/GetServices';
+import useServices from '../../hooks/useServices';
 
 const TjenesterIconAndName = ({ path }) => {
-    const { data, isLoading } = GetServices();
+    const { data, isLoading } = useServices();
     return (
         <Box as='section' pt={16} px={{ base: 5, lg: 0 }}>
             <Container maxW='container.xl' pb={8}>
@@ -41,7 +41,7 @@ const TjenesterIconAndName = ({ path }) => {
                         }}
                     >
                         {
-                            data?.data.map(service =>
+                            data?.map(service =>
                                 <SwiperSlide key={service?.id}>
                                     <Link href={`${service?.slug}`} _hover={{ color: 'brand.500' }}><Image src={`../${service?.imageIcon}`} alt=''></Image>
                                         <Text>{service?.name}</Text></Link>

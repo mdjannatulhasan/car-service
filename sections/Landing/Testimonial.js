@@ -5,16 +5,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import TextPrimary from '../../components/atoms/TextPrimary';
 import TestimonialColumn from '../../components/molecules/LandingPage/TestimonialColumn';
-import GetTestimonial from '../../hooks/GetTestimonials';
+import useTestimonials from '../../hooks/useTestimonials';
 import image1 from './../../images/ProfileImg.png'
 import TestimonialCard from './../../components/molecules/LandingPage/TestimonialCard'
 
-const Testimonial = () => {
-    const { testimonialData, testimonialLoading } = GetTestimonial();
-    if (testimonialLoading) {
-        return 'Loading......'
-    }
-    let testimonials = testimonialData?.data;
+const Testimonial = ({ testimonials }) => {
     return (
         <Box as='section' py={16}>
             <Container maxW='container.2xl'>

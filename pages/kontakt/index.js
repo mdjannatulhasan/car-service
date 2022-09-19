@@ -7,13 +7,15 @@ import HeroTitle from '../../components/atoms/HeroTitle';
 import TextPrimary from '../../components/atoms/TextPrimary';
 import MyMap from '../../components/GoogleMap/MyMap';
 import ContactForm from '../../components/molecules/verksteder/ContactForm';
+import { getServices } from '../../hooks/useServices';
+import { getWorkshops } from '../../hooks/useWorkshops';
 import Blog from '../../sections/Blog/Blog';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';
 import InfoSec from '../../sections/verksteder/InfoSec';
 import herobg from './.././../images/hero.png'
 
-const index = () => {
+const index = ({ services, workshops }) => {
     const thisWorkshop = {
         location: 'Fanavegen 15, 5221 Nesttun',
         mail: 'fanadekk@fixbil.no',
@@ -26,7 +28,7 @@ const index = () => {
                 <link rel="shortcut icon" href='./../favicon.svg' />
                 <title>Fixbil - Kontakt</title>
             </Head>
-            <FrontendHeader />
+            <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={14}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
@@ -85,9 +87,16 @@ const index = () => {
                     </Box>
                 </Container></Box>
             <InfoSec workshop={thisWorkshop} pt='0px' pb={16} />
-            <FrontendFooter />
+            <FrontendFooter services={services} workshops={workshops} />
         </>
     );
 };
 
 export default index;
+export async function getServerSideProps(context) {
+    const services = await getServices();
+    const workshops = await getWorkshops();
+    return {
+        props: { services, workshops },
+    }
+}

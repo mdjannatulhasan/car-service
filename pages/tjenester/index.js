@@ -7,7 +7,8 @@ import SectionTitle from '../../components/atoms/SectionTitle';
 import TextPrimary from '../../components/atoms/TextPrimary';
 import SingleSlideAllService from '../../components/molecules/LandingPage/SingleSlideAllService';
 import SingleServiceListing from '../../components/molecules/ServicePage/SingleServiceListing';
-import GetServices from '../../hooks/GetServices';
+import useServices, { getServices } from '../../hooks/useServices';
+import { getWorkshops } from '../../hooks/useWorkshops';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';
 import FAQSection from '../../sections/Landing/FAQSection';
@@ -21,14 +22,13 @@ const thisWorkshop = {
     mobile: '2345434563',
     openingHours: 'Monday to Saturday (8 am - 12 pm)',
 }
-const index = () => {
-    const { servicesData, isLoading } = GetServices();
+const index = ({ services, workshops }) => {
     return (
         <>
             <Head>
                 <title>Fixbil - Tjenester</title>
             </Head>
-            <FrontendHeader />
+            <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
@@ -42,9 +42,9 @@ const index = () => {
                 <Container maxW='container.2xl'>
                     <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={10} mt={9}>
 
-                        {servicesData?.data.map(service =>
+                        {services?.map(service =>
                             <GridItem key={service?.id}>
-                                <Skeleton isLoaded={isLoading === false ? true : false}>
+                                <Skeleton isLoaded={true}>
                                     <SingleServiceListing
                                         imgBg={herobg}
                                         imageIcon={service?.imageIcon2}
@@ -71,9 +71,16 @@ const index = () => {
             <FAQSection></FAQSection>
             <NewAboutUs ></NewAboutUs>
             <InfoSec workshop={thisWorkshop} pt={8} pb={16} />
-            <FrontendFooter />
+            <FrontendFooter services={services} workshops={workshops} />
         </>
     );
 };
 
 export default index;
+export async function getServerSideProps(context) {
+    const services = await getServices();
+    const workshops = await getWorkshops();
+    return {
+        props: { services, workshops },
+    }
+}
