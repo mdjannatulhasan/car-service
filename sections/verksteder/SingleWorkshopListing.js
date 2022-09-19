@@ -13,7 +13,7 @@ const SingleWorkshopListing = ({ workshop }) => {
                 <GridItem fontSize={15} color='#000000' colSpan={2} px={{ base: 0, lg: 5 }} py={{ base: 0, lg: 3 }}>
                     <Grid templateColumns={{ base: 'repeat(1,1fr)', lg: 'repeat(3,1fr)' }} fontSize='13px' mt={5} gap={{ base: 5, lg: 3 }}>
                         <GridItem colSpan={{ lg: 2 }} >
-                            <Link fontSize='26px' fontWeight={500} textColor='brand.btn' href={`/verksteder/${workshop?.slug}`}>{workshop?.name}</Link>
+                            <Link fontSize='26px' fontWeight={500} textColor='brand.btn' href={`/verksteder/${workshop?.slug}`} lineHeight='26px' mb={2} display='inline-block'>{workshop?.name}</Link>
                             <Text fontSize='26px' fontWeight={500} textTransform='uppercase' mb={3}>Arna</Text>
                             <hr />
                             <Flex align='flex-start' gap={3} mt={5}><Box mt={1}><LocationMarkerIcon width={22} color='#2B3FFF' /></Box>{workshop?.location}</Flex>
