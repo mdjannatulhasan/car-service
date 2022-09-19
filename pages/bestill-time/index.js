@@ -49,20 +49,20 @@ const Index = () => {
                     <Box>
                         <Flex justify='space-between' align='center' maxW='800px' mx='auto'>
                             <Box>
-                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background='#FF773D' height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
-                                    <Box background='#D9D9D9' height='14px' width='14px' borderRadius='100px'></Box>
+                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background='#58F266' height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
+                                    <Box background={'#ffffff' || '#D9D9D9'} height='14px' width='14px' borderRadius='100px'></Box>
                                 </Flex>
                             </Box>
                             <Box borderTop='1px dashed #3976C8' width='100%'></Box>
                             <Box>
-                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background={step >= 2 ? '#FF773D' : '#FFFFFF'} height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
-                                    <Box background='#D9D9D9' height='14px' width='14px' borderRadius='100px'></Box>
+                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background={step >= 2 ? '#58F266' : '#FFFFFF'} height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
+                                    <Box background={step >= 2 ? '#ffffff' : '#D9D9D9'} height='14px' width='14px' borderRadius='100px'></Box>
                                 </Flex>
                             </Box>
                             <Box borderTop='1px dashed #3976C8' width='100%'></Box>
                             <Box>
-                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background={step >= 3 ? '#FF773D' : '#FFFFFF'} height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
-                                    <Box background='#D9D9D9' height='14px' width='14px' borderRadius='100px'></Box>
+                                <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background={step >= 3 ? '#58F266' : '#FFFFFF'} height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
+                                    <Box background={step >= 3 ? '#ffffff' : '#D9D9D9'} height='14px' width='14px' borderRadius='100px'></Box>
                                 </Flex>
                             </Box>
                         </Flex>
@@ -71,30 +71,29 @@ const Index = () => {
                         <Box>
                             <Flex align='center' gap={3}>
                                 <Text fontSize='80px' fontWeight={500} color='#FF9654'>1</Text>
-                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Select service </Text>
+                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Velg service </Text>
                             </Flex>
                         </Box>
                         <Box>
                             <Flex align='center' gap={3}>
                                 <Text fontSize='80px' fontWeight={500} color={step >= 2 ? '#FF9654' : 'rgba(75, 75, 75, 0.6)'}>2</Text>
-                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>License Number</Text>
+                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Skiltnummer</Text>
                             </Flex>
                         </Box>
                         <Box>
                             <Flex align='center' gap={3}>
                                 <Text fontSize='80px' fontWeight={500} color={step >= 3 ? '#FF9654' : 'rgba(75, 75, 75, 0.6)'}>3</Text>
-                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Contact Details </Text>
+                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Fullfør bestillingen </Text>
                             </Flex>
                         </Box>
                     </Flex>
                 </Container>
             </Box>
-            <Box pt={10}>
+            <Box pt={10} pb={16}>
                 <Container maxW='container.2xl'>
                     <FormMultistep servicesData={servicesData} increaseStep={increaseStep} decreaseStep={decreaseStep} step={step}></FormMultistep>
                 </Container>
             </Box>
-            <InfoSec workshop={thisWorkshop} pb={16} />
             <FrontendFooter />
         </>
     );

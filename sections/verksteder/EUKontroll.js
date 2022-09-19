@@ -13,7 +13,7 @@ const EUKontroll = () => {
         <Box as='section' pt={0} pb={16}>
             <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8} px={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
-                    <GridItem colSpan={{ lg: 3 }}>
+                    <GridItem colSpan={{ lg: 3 }} order={{ base: 2, lg: 1 }}>
                         <SectionTitle color='#4B4B4B'>
                             EU-Kontroll
                         </SectionTitle>
@@ -27,7 +27,7 @@ const EUKontroll = () => {
                         </Grid>
                         <PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton>
                     </GridItem>
-                    <GridItem colSpan={{ lg: 2 }} height='100%' pb={6}>
+                    <GridItem colSpan={{ lg: 2 }} height='100%' pb={6} order={{ base: 1, lg: 2 }}>
                         <ImagwWithOrangeShape imageSec={mail} />
                     </GridItem>
                 </Grid>

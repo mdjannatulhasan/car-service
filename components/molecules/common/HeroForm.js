@@ -6,6 +6,7 @@ const HeroForm = () => {
         <Form
             columns={5}
             columnsSm={2}
+            columnsBase={2}
             fields={{
                 date: {
                     colSpan: 1,
@@ -36,7 +37,7 @@ const HeroForm = () => {
                 colSpanLg: 1,
                 colSpanMd: 2,
                 colSpanSm: 2,
-                colSpanBase: 1,
+                colSpanBase: 2,
                 text: "Bestill",
                 loadingText: "Sending...",
             }}

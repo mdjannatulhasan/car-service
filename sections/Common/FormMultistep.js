@@ -72,10 +72,10 @@ export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step }
                 </GridItem>
                 <GridItem colSpan={2}>
                     <FormControl >
-                        <FormLabel color={'sectionText.500'}>Comment</FormLabel>
+                        <FormLabel color={'sectionText.500'}>Beskjed</FormLabel>
                         <Textarea
                             // onChange={handleInputChange}
-                            placeholder={'field.placeholder'}
+                            placeholder={'Skriv her'}
                             size='sm'
                             borderRadius={6}
                             bg={'inputBg'}
