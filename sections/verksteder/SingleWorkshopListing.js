@@ -16,8 +16,8 @@ const SingleWorkshopListing = ({ workshop }) => {
                             <Text fontSize='26px' fontWeight={500} mb={2} textColor='brand.btn' lineHeight='26px' >{workshop?.secondTitle}</Text>
                             <Link fontSize='26px' fontWeight={500} href={`/verksteder/${workshop?.slug}`} mb={3} textTransform='uppercase' display='inline-block'>{workshop?.name}</Link>
                             <hr />
-                            <Flex align='flex-start' gap={3} mt={5}><Box mt={1}><LocationMarkerIcon width={22} color='#2B3FFF' /></Box>{workshop?.location}</Flex>
-                            <Flex align='flex-start' gap={3} mt={3} maxW='200px'><Box mt={1}><ClockIcon width={22} color='#2B3FFF' /></Box>{workshop?.openingHours}</Flex>
+                            <Flex gap={3} mt={5} align='center'><Box><LocationMarkerIcon width={22} color='#2B3FFF' /></Box>{workshop?.location}</Flex>
+                            <Flex gap={3} mt={3} alignItems='center'><Box><ClockIcon width={22} color='#2B3FFF' /></Box>{workshop?.openingHours}</Flex>
 
                         </GridItem>
                         <GridItem>
