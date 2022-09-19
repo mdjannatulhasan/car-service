@@ -7,23 +7,23 @@ const FAQSection = () => {
     return (
         <Box py={10}>
             <Container maxW='container.xl'>
-                <SectionTitle>FAQs</SectionTitle>
+                <SectionTitle textAlign='center'>Ofte spurte spørsmål</SectionTitle>
                 <Accordion allowMultiple mt={9}>
                     <FAQSingleItem
-                        query='Sed eget accumsan ipsum. Praesent dignissim?'
-                        answer='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod orci sed tristique placerat. Fusce in ligula urna. Fusce eget nunc et libero accumsan rutrum quis nec lectus. Quisque luctus sem nibh, quis ornare neque consectetur varius. Maecenas rhoncus consectetur rutrum.'
+                        query='Hvilken bilmerker kan man få reparert hos dere?'
+                        answer='Hos oss på Fixbil så kan du få reparert alle typer bilmerker, uansett alder og modell. Vår avdeling Fixbil Damsgård Karosseri er også Tesla Approved – verksted.'
                     />
                     <FAQSingleItem
-                        query='After curabitur eu laoreet libero eget en vel odio?'
-                        answer='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod orci sed tristique placerat. Fusce in ligula urna. Fusce eget nunc et libero accumsan rutrum quis nec lectus. Quisque luctus sem nibh, quis ornare neque consectetur varius. Maecenas rhoncus consectetur rutrum.'
+                        query='Kan dere ta service på min el-bl?'
+                        answer='Ja, alle våre verksteder er godkjent for el-biler. Vi kan utføre arbeid på alle typer el-biler.'
                     />
                     <FAQSingleItem
-                        query='A eget euismod dignissim, felis tortor mollis eros, non ultricies turpis eget leo?'
-                        answer='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod orci sed tristique placerat. Fusce in ligula urna. Fusce eget nunc et libero accumsan rutrum quis nec lectus. Quisque luctus sem nibh, quis ornare neque consectetur varius. Maecenas rhoncus consectetur rutrum.'
+                        query='Beholder jeg min orginalgaranti om jeg bruker Fixbil?'
+                        answer='Ja, fritt verkstedsvalg betyr at du har full garanti -og reklamasjonsrett. Det har derfor ikke noe betydning om du bruker et merkeverksted eller et frittstående verksted.'
                     />
                     <FAQSingleItem
-                        query='Curabitur elementum eu metus ut consequat?'
-                        answer='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod orci sed tristique placerat. Fusce in ligula urna. Fusce eget nunc et libero accumsan rutrum quis nec lectus. Quisque luctus sem nibh, quis ornare neque consectetur varius. Maecenas rhoncus consectetur rutrum.'
+                        query='Når må man skifte til vinterdekk?'
+                        answer='I Perioden mellom 15. november og 31. mars er det påbudt med vinterdekk på kjøretøyer over 3500 kilo tillatt totalvekt.'
                     />
                 </Accordion>
             </Container>
