@@ -8,12 +8,12 @@ import SectionTitle from '../../components/atoms/SectionTitle';
 import ImagwWithOrangeShape from '../../components/molecules/LandingPage/ImagwWithOrangeShape';
 import mail from '../../images/mail.jpeg'
 
-const EUKontroll = ({ pt, pb }) => {
+const EUKontroll = ({ pt, pb, order }) => {
     return (
         <Box as='section' pt={pt || 0} pb={pb || 16}>
             <Container maxW='container.2xl' bg='#f7f7f7' py={12} borderRadius={8} px={8}>
                 <Grid templateColumns={{ lg: 'repeat(5,1fr)' }} gap={10} alignItems='center'>
-                    <GridItem colSpan={{ lg: 3 }} order={{ base: 2, lg: 1 }}>
+                    <GridItem colSpan={{ lg: 3 }} order={{ base: 2, lg: order || 1 }}>
                         <SectionTitle color='#4B4B4B'>
                             EU-Kontroll
                         </SectionTitle>

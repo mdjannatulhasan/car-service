@@ -52,7 +52,7 @@ export default function Home({ workshops, featuredServices, testimonials, servic
             <VerkstederService title={thisWorkshop[0]?.secTitle} description={thisWorkshop[0]?.description} secondTitle={thisWorkshop[0]?.secondSecTitile} secondDesc={thisWorkshop[0]?.secDescription} />
             <FeaturedServices featuredServices={featuredServices} />
             <FinancialFixbil pb={16} />
-            <EUKontroll pb={8} />
+            <EUKontroll pb={8} order={3} />
             <NewAboutUs />
             <Testimonial testimonials={testimonials} />
             <Kontakt workshop={thisWorkshop[0]} pt={16} />
