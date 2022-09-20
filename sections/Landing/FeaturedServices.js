@@ -4,7 +4,6 @@ import PrimaryButton from '../../components/atoms/PrimaryButton';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import TextBlock from '../../components/atoms/TextBlock';
 import ServicesSlider from '../../components/molecules/LandingPage/ServicesSlider';
-import useFeaturedServices, { getFeaturedServices } from '../../hooks/useFeaturedServices';
 
 const FeaturedServices = ({ path, featuredServices }) => {
     return (
