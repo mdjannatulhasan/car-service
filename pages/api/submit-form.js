@@ -33,6 +33,9 @@ const handler = nc({
         case "heroBestill":
             await handleHeroFormMail(transporter, req.body);
             break;
+        case "pristilbud":
+            await handlePristilbudFormMail(transporter, req.body);
+            break;
     }
 
     return res.send({
@@ -64,6 +67,38 @@ Services: ${services.join(", ")}
 License plate number: ${licensePlate}
 Workshop: ${workshop}
 Email: ${email}
+Message:
+${message}
+`,
+    });
+};
+
+// function for sending out emails from bestill page
+const handlePristilbudFormMail = async (transporter, body) => {
+    const {
+        message,
+        licensePlate,
+        fullName,
+        workshop,
+        email,
+        distance,
+        telefon,
+        agreedRegCorrect,
+        agreedTOC,
+    } = body;
+    await transporter.sendMail({
+        from: "Fixbil Web <no-reply@fixbil.no>",
+        to: process.env.TO_EMAIL,
+        subject: `${fullName}`,
+        text: `
+Name: ${fullName}
+Phone: ${telefon}
+Distance: ${distance}
+License plate number: ${licensePlate}
+Workshop: ${workshop}
+Email: ${email}
+Registration Correct Confirmation: ${agreedRegCorrect && 'Agreed'}
+Agreed with TOC: ${agreedTOC}
 Message:
 ${message}
 `,

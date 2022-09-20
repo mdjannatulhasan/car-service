@@ -56,17 +56,19 @@ export const PristilbudForm = ({
         fullName: "",
         workshop: "",
         email: "",
+        distance: "",
         telefon: "",
-        agreedRegCorrect: "",
-        agreedTOC: "",
+        agreedRegCorrect: false,
+        agreedTOC: false,
     },
         validationRules = {
             licensePlate: yup.string().required("*obligatorisk"),
             email: yup.string().email().required("*obligatorisk"),
             workshop: yup.string().required("*velg en avdeling"),
             telefon: yup.string().required("*obligatorisk"),
-            agreedRegCorrect: yup.string().required("*obligatorisk"),
-            agreedTOC: yup.string().required("*obligatorisk"),
+            distance: yup.string().required("*obligatorisk"),
+            agreedRegCorrect: yup.boolean().oneOf([true], 'Must Agree the reg is correct'),
+            agreedTOC: yup.boolean().oneOf([true], 'Must Accept Terms and Conditions'),
         };
 
     // chakra for handling radio
@@ -82,7 +84,7 @@ export const PristilbudForm = ({
             try {
                 await axios({
                     method: "POST",
-                    url: "/api/submit-form?type=bestill",
+                    url: "/api/submit-form?type=pristilbud",
                     data,
                 });
                 toast({
@@ -133,44 +135,49 @@ export const PristilbudForm = ({
                             placeholder={"Hvor mye har bilen kjørt?"}
                             _placeholder={{ color: "#cccccc" }}
                             bg="#F1F1F3"
-                            {...formik.getFieldProps("email")}
-                            name='email'
+                            {...formik.getFieldProps("distance")}
+                            name='distance'
                         />
-                        {formik.errors.email && formik.touched.email ? (
-                            <Text color='red'>{formik.errors.email}</Text>
+                        {formik.errors.distance && formik.touched.distance ? (
+                            <Text color='red'>{formik.errors.distance}</Text>
                         ) : null}
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input
-                            type={"text"}
-                            placeholder={"Ønsket avdeling"}
-                            _placeholder={{ color: "#cccccc" }}
+                        <Select
+                            name="workshop"
+                            placeholder="Ønsket avdeling"
                             bg="#F1F1F3"
-                            {...formik.getFieldProps("telefon")}
-                            name='telefon'
-                        />
-                        {formik.errors.telefon && formik.touched.telefon ? (
-                            <Text color='red'>{formik.errors.telefon}</Text>
+                            onChange={(e) => {
+                                formik.setFieldValue("workshop", e.target.value);
+                            }}
+                        >
+                            {workshopData?.map((workshop) => (
+                                <option key={workshop?.id} value={workshop?.slug}>
+                                    {workshop?.name}
+                                </option>
+                            ))}
+                        </Select>
+                        {formik.errors.workshop && formik.touched.workshop ? (
+                            <Text color='red'>{formik.errors.workshop}</Text>
                         ) : null}
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={{ lg: 2 }}>
                     <FormControl>
                         <Textarea
-                            type={"date"}
-                            placeholder={"Dato"}
+                            placeholder={"Beskjed"}
                             _placeholder={{ color: "#cccccc" }}
                             bg="#F1F1F3"
-                            {...formik.getFieldProps("date")}
+                            {...formik.getFieldProps("message")}
                             name='dato'
                             onChange={(e) => {
-                                formik.setFieldValue("date", e.target.value);
+                                formik.setFieldValue("message", e.target.value);
                             }}
                         />
-                        {formik.errors.dato && formik.touched.dato ? (
-                            <Text color='red'>{formik.errors.dato}</Text>
+                        {formik.errors.message && formik.touched.message ? (
+                            <Text color='red'>{formik.errors.message}</Text>
                         ) : null}
                     </FormControl>
                 </GridItem>
@@ -214,7 +221,7 @@ export const PristilbudForm = ({
                         ) : null}
                     </FormControl>
                 </GridItem>
-                <GridItem colSpan={1}>
+                <GridItem colSpan={{ lg: 2 }}>
                     <FormControl>
                         <Input
                             type={"email"}
@@ -229,28 +236,8 @@ export const PristilbudForm = ({
                         ) : null}
                     </FormControl>
                 </GridItem>
-                <GridItem colSpan={1}>
-                    <FormControl>
-                        <Select
-                            name="workshop"
-                            placeholder="Ønsket avdeling"
-                            bg="#F1F1F3"
-                            onChange={(e) => {
-                                formik.setFieldValue("workshop", e.target.value);
-                            }}
-                        >
-                            {workshopData?.map((workshop) => (
-                                <option key={workshop?.id} value={workshop?.slug}>
-                                    {workshop?.name}
-                                </option>
-                            ))}
-                        </Select>
-                        {formik.errors.workshop && formik.touched.workshop ? (
-                            <Text color='red'>{formik.errors.workshop}</Text>
-                        ) : null}
-                    </FormControl>
-                </GridItem>
-                <GridItem colSpan={2}>
+
+                <GridItem colSpan={{ lg: 2 }}>
                     <FormControl>
                         <Checkbox
                             colorScheme="green"
@@ -258,17 +245,13 @@ export const PristilbudForm = ({
                             placeholder={"Ønsket avdeling"}
                             {...formik.getFieldProps("agreedRegCorrect")}
                             name='agreedRegCorrect'
-                            onChange={(e) => {
-                                formik.setFieldValue("agreedRegCorrect", e.target.value);
-                            }}
-
                         >I confirm that the registration number is correct. <Box as='span' color='red'>*</Box> {formik.errors.agreedRegCorrect && formik.touched.agreedRegCorrect ? (
                             <Box as='span' color='red'>{formik.errors.agreedRegCorrect}</Box>
                         ) : null}</Checkbox>
 
                     </FormControl>
                 </GridItem>
-                <GridItem colSpan={2}>
+                <GridItem colSpan={{ lg: 2 }}>
                     <FormControl>
                         <Checkbox
                             colorScheme='green'
@@ -276,10 +259,6 @@ export const PristilbudForm = ({
                             placeholder={"Ønsket avdeling"}
                             {...formik.getFieldProps("agreedTOC")}
                             name='agreedTOC'
-                            onChange={(e) => {
-                                formik.setFieldValue("agreedTOC", e.target.value);
-                            }}
-
                         >I agree to the privacy terms and conditions for booking an appointment. <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
                             <Box as='span' color='red'>{formik.errors.agreedTOC}</Box>
                         ) : null}</Checkbox>
