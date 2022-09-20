@@ -22,7 +22,7 @@ const SingleServiceListing = ({ imageIcon, title, imgBg, url, desc, path }) => {
                             <Link border='1px solid' borderColor='brand.btn' color='brand.btn' rounded={4} py={1} px={2} display='block' textAlign='center' _hover={{ textDecoration: 'none', bg: 'brand.btn', color: '#ffffff' }} href={`${url}`}>Les mer</Link>
                         </GridItem>
                         <GridItem textAlign='center'>
-                            <Link color='brand.btn2' textAlign='center' _hover={{ textDecoration: 'none', }}><Flex gap={1} display='inline-flex' pb={'1px'} mb='3px' align='center' borderBottom='1px solid' borderBottomColor='brand.btn2'>Bestill Time <ArrowRightIcon width='14px' /></Flex></Link>
+                            <Link color='brand.btn2' textAlign='center' _hover={{ textDecoration: 'none', }} href='/bestill-time'><Flex gap={1} display='inline-flex' pb={'1px'} mb='3px' align='center' borderBottom='1px solid' borderBottomColor='brand.btn2'>Bestill Time <ArrowRightIcon width='14px' /></Flex></Link>
                         </GridItem>
                     </Grid>
                 </GridItem>

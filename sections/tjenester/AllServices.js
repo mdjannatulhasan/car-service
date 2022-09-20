@@ -15,7 +15,7 @@ const AllServices = ({ path, imgWithBg, title, services }) => {
                     <ServicesSlider imgWithBg={imgWithBg} data={services} path={path} />
                 </Box>
                 <Box mt={8}>
-                    <PrimaryButton>Flere Tjenester</PrimaryButton>
+                    <PrimaryButton url='/tjenester'>Flere Tjenester</PrimaryButton>
                 </Box>
             </Container>
         </Box>

@@ -15,7 +15,7 @@ const FeaturedServices = ({ path, featuredServices }) => {
                     <ServicesSlider data={featuredServices} path={path} />
                 </Box>
                 <Box mt={8}>
-                    <PrimaryButton bg='btn.secondary'>Flere Tjenester</PrimaryButton>
+                    <PrimaryButton bg='btn.secondary' url='/tjenester'>Flere Tjenester</PrimaryButton>
                 </Box>
             </Container>
         </Box>

@@ -16,7 +16,7 @@ const FinancialFixbil = ({ pb, pt }) => {
                             allerede i dag!</SectionTitle>
                         <Text fontSize={22} color='white' maxW='430px' mt={5} mb={14} fontWeight={300}>Del opp faktura i 3, 6, 9 eller 12 måneder.
                             Så svare med en gang!</Text>
-                        <PrimaryButton bg='btn.secondary'>Søk om finansiering</PrimaryButton>
+                        <PrimaryButton bg='btn.secondary' url='https://apponline.resurs.com/form/no8350'>Søk om finansiering</PrimaryButton>
                     </GridItem>
                     <GridItem position='relative'>
                         <Image display={{ lg: 'none' }} src={fixbilFinance.src} alt=''></Image>

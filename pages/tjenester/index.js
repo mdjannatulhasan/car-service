@@ -64,7 +64,7 @@ const index = ({ services, workshops }) => {
                         Boost up with us
                     </SectionTitle>
                     <Box mt={8}>
-                        <PrimaryButton>Bestil Time</PrimaryButton>
+                        <PrimaryButton url='/bestill-time'>Bestil Time</PrimaryButton>
                     </Box>
                 </Container>
             </Box>
