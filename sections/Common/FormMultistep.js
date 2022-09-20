@@ -1,148 +1,358 @@
 /**
  * Import UI Components
  */
-import { Box, Button, Checkbox, Flex, FormControl, FormErrorMessage, FormLabel, Grid, GridItem, HStack, Image, Input, Radio, RadioGroup, Select, Spinner, Stack, Text, Textarea, useToast } from "@chakra-ui/react"
+import {
+  Box,
+  Button,
+  Checkbox,
+  Flex,
+  FormControl,
+  FormErrorMessage,
+  FormLabel,
+  Grid,
+  GridItem,
+  HStack,
+  Image,
+  Input,
+  Radio,
+  RadioGroup,
+  Select,
+  Spinner,
+  Stack,
+  Text,
+  Textarea,
+  useToast,
+} from "@chakra-ui/react";
 
 /**
  * Import Hooks
  */
-import { useFormik, Field } from "formik"
-import React, { useState } from "react"
+import { useFormik, Field } from "formik";
+import React, { useState } from "react";
 
 /**
  * Import Utils
  */
-import * as yup from 'yup'
-import axios from "axios"
+import * as yup from "yup";
+import axios from "axios";
 
-import ContactForm from './../../components/molecules/verksteder/ContactForm'
+import ContactForm from "./../../components/molecules/verksteder/ContactForm";
 
 /**
  * Exported Component
  */
-export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step, workshopData }) => {
-    const toast = useToast()
-    const initialValues = {},
-        validationRules = {}
+export const FormMultistep = ({
+  servicesData,
+  increaseStep,
+  decreaseStep,
+  step,
+  workshopData,
+}) => {
+  const toast = useToast();
+  const initialValues = {
+      services: [],
+      message: "",
+      licensePlate: "",
+      fullName: "",
+      workshop: "",
+      email: "",
+      telefon: "",
+      date: "",
+    },
+    validationRules = {};
 
-    // chakra for handling radio
-    const [value, setValue] = useState('1')
+  // chakra for handling radio
+  const [value, setValue] = useState("1");
 
-    // formik for handling forms
-    const [isLoading, setIsLoading] = useState(false)
-    const formik = useFormik({
-        initialValues,
-        validationSchema: yup.object().shape(validationRules),
-        onSubmit: async (data) => {
-            setIsLoading(true)
-            try {
-                await axios({
-                    method: method,
-                    url: api,
-                    data,
-                })
-                if (success.message) toast({ status: "success", title: success.message })
-                if (success.redirect) push(success.redirect)
-            } catch (err) {
-                const errorMessage = err.response?.data?.message || err.message
-                toast({ status: "error", title: errorMessage })
-            }
-            setIsLoading(false)
-        },
-    })
+  // formik for handling forms
+  const [isLoading, setIsLoading] = useState(false);
+  const formik = useFormik({
+    initialValues,
+    validationSchema: yup.object().shape(validationRules),
+    onSubmit: async (data) => {
+      setIsLoading(true);
+      try {
+        await axios({
+          method: "POST",
+          url: "/api/submit-form?type=bestill",
+          data,
+        });
+        toast({
+          status: "success",
+          title: "Success! Thank you for contacting us.",
+        });
+      } catch (err) {
+        const errorMessage = err.response?.data?.message || err.message;
+        toast({ status: "error", title: errorMessage });
+      }
+      setIsLoading(false);
+    },
+  });
 
-    return (
-        <form onSubmit={formik.handleSubmit}>
-            <Grid display={step === 1 ? 'grid' : 'none'} templateColumns={{ base: `repeat(${1}, 1fr)`, sm: `repeat(${1}, 1fr)`, md: `repeat(${2}, 1fr)`, lg: `repeat(${2}, 1fr)` }} gap={10}>
-                <GridItem colSpan={2}>
-                    <FormControl >
-                        <Grid color='sectionText.500' templateColumns={{ base: `repeat(${1}, 1fr)`, sm: `repeat(${1}, 1fr)`, md: `repeat(${2}, 1fr)`, lg: `repeat(${4}, 1fr)` }} gap={10} my={5}>
-                            {servicesData?.map(service => <GridItem key={service?.id}>
-                                <Checkbox value='' height='100%' width='100%'>
-                                    <Flex direction='column' justify='center' align='center' boxShadow='0px 10px 12px -3px rgba(0, 0, 0, 0.14), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)' p={{ base: '10px', lg: '30px' }} borderRadius='8px' height='100%' width='100%'>
-                                        <Box bg='brand.400' display='inline-flex' justifyContent='center' alignItems='center' borderRadius={100} height='80px' width='80px' p={4}>
-                                            <Image src={`../${service?.imageIcon}`} alt='' />
-                                        </Box>
-                                        <Text fontSize={{ base: 18, lg: 18 }} color='#262125' fontWeight={500} mt={4}>{service?.name}</Text>
-                                    </Flex>
-                                </Checkbox>
-                            </GridItem>)}
-                        </Grid>
-                    </FormControl>
+  return (
+    <form onSubmit={formik.handleSubmit}>
+      <Grid
+        display={step === 1 ? "grid" : "none"}
+        templateColumns={{
+          base: `repeat(${1}, 1fr)`,
+          sm: `repeat(${1}, 1fr)`,
+          md: `repeat(${2}, 1fr)`,
+          lg: `repeat(${2}, 1fr)`,
+        }}
+        gap={10}
+      >
+        <GridItem colSpan={2}>
+          <FormControl>
+            <Grid
+              color="sectionText.500"
+              templateColumns={{
+                base: `repeat(${1}, 1fr)`,
+                sm: `repeat(${1}, 1fr)`,
+                md: `repeat(${2}, 1fr)`,
+                lg: `repeat(${4}, 1fr)`,
+              }}
+              gap={10}
+              my={5}
+            >
+              {servicesData?.map((service) => (
+                <GridItem key={service?.id}>
+                  <Checkbox
+                    value={service?.name}
+                    height="100%"
+                    width="100%"
+                    onChange={(e) => {
+                      const service = e.target.value,
+                        checked = e.target.checked;
+                      if (checked) {
+                        formik.setFieldValue("services", [
+                          ...formik.values.services,
+                          service,
+                        ]);
+                      } else {
+                        formik.setFieldValue(
+                          "services",
+                          formik.values.services.filter((el) => el !== service)
+                        );
+                      }
+                    }}
+                  >
+                    <Flex
+                      direction="column"
+                      justify="center"
+                      align="center"
+                      boxShadow="0px 10px 12px -3px rgba(0, 0, 0, 0.14), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)"
+                      p={{ base: "10px", lg: "30px" }}
+                      borderRadius="8px"
+                      height="100%"
+                      width="100%"
+                    >
+                      <Box
+                        bg="brand.400"
+                        display="inline-flex"
+                        justifyContent="center"
+                        alignItems="center"
+                        borderRadius={100}
+                        height="80px"
+                        width="80px"
+                        p={4}
+                      >
+                        <Image src={`../${service?.imageIcon}`} alt="" />
+                      </Box>
+                      <Text
+                        fontSize={{ base: 18, lg: 18 }}
+                        color="#262125"
+                        fontWeight={500}
+                        mt={4}
+                      >
+                        {service?.name}
+                      </Text>
+                    </Flex>
+                  </Checkbox>
                 </GridItem>
-                <GridItem colSpan={2}>
-                    <FormControl >
-                        <FormLabel color={'sectionText.500'}>Beskjed</FormLabel>
-                        <Textarea
-                            // onChange={handleInputChange}
-                            placeholder={'Skriv her'}
-                            size='sm'
-                            borderRadius={6}
-                            bg={'inputBg'}
-                            color={'color'}
-                        />
-                    </FormControl>
-                </GridItem>
+              ))}
             </Grid>
-            <Box display={step === 2 ? 'block' : 'none'} boxShadow='0px 4px 12px rgba(0, 0, 0, 0.16)' p={10} borderRadius={8}>
-                <Text color='#4B4B4B' fontSize={24} fontWeight={500}>Skiltnummer</Text>
-                <Text color='#4B4B4B' fontSize={18} fontWeight={300} my={6}>Skriv inn ditt skiltnummer, forsikre deg om at skriver riktig skiltnummer.</Text>
-                <FormControl>
-                    <Input type={'text'} placeholder={'Hva er ditt skiltnummer?'} _placeholder={{ color: '#cccccc' }} mt={4} bg='#F1F1F3' />
-                </FormControl>
-            </Box>
-            <Grid display={step === 3 ? 'grid' : 'none'} templateColumns={{ base: `repeat(${1}, 1fr)`, sm: `repeat(${1}, 1fr)`, md: `repeat(${2}, 1fr)`, lg: `repeat(${2}, 1fr)` }} gap={5} boxShadow='0px 4px 12px rgba(0, 0, 0, 0.16)' p={10} borderRadius={6}>
-                <GridItem colSpan={1}>
-                    <FormControl>
-                        <Input type={'text'} placeholder={'Navn'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
-                    </FormControl>
-                </GridItem>
-                <GridItem colSpan={1}>
-                    <FormControl>
-                        <Select placeholder='Velg avdeling' bg='#F1F1F3'>
-                            {workshopData?.map(workshop => <option key={workshop?.id} value={workshop?.slug}>{workshop?.name}</option>)}
-                        </Select>
-                    </FormControl>
-                </GridItem>
-                <GridItem colSpan={1}>
-                    <FormControl>
-                        <Input type={'text'} placeholder={'Mail'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
-                    </FormControl>
-                </GridItem>
-                <GridItem colSpan={1}>
-                    <FormControl>
-                        <Input type={'text'} placeholder={'Telefon'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
-                    </FormControl>
-                </GridItem>
-                <GridItem colSpan={1}>
-                    <FormControl>
-                        <Input type={'text'} placeholder={'Noen beskjed til oss?'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
-                    </FormControl>
-                </GridItem>
-                <GridItem colSpan={1}>
-                    <FormControl>
-                        <Input type={'text'} placeholder={'Dato'} _placeholder={{ color: '#cccccc' }} bg='#F1F1F3' />
-                    </FormControl>
-                </GridItem>
-            </Grid>
-            <Flex justify='space-between' gap={8} mt={8}>
-                <Flex justify='space-between' flexGrow={1}>
-                    {step > 1 && <Button textAlign='center' bg={'#ffffff'} color='brand.btn' borderRadius={8} size="lg" onClick={() => decreaseStep()} _hover={{ bg: 'brand.btn', color: 'white' }} border='1px solid' borderColor='brand.btn' mr={6}>
-                        Forrige
-                    </Button>}
-                    {step !== 3 && <Button textAlign='center' bg={'brand.btn'} color='white' borderRadius={8} size="lg" onClick={() => increaseStep()} _hover={{ bg: 'transparent', color: 'brand.btn' }} border='1px solid' borderColor='brand.btn'>
-                        Neste
-                    </Button>}
-                </Flex>
-                {step == 3 && <Box textAlign='center'>
-                    <Button type="submit" textAlign='center' bg={'brand.btn'} color='white' borderRadius={8} size="lg" onClick={formik.handleSubmit} _hover={{ bg: 'transparent', color: 'brand.btn' }} border='1px solid' borderColor='brand.btn'>
-                        <HStack>
-                            {isLoading && <Spinner size="sm" />}
-                            {isLoading ? <span>Submitting</span> : <span>Send</span>}
-                        </HStack>
-                    </Button>
-                </Box>}
-            </Flex>
-        </form>
-    )
-}
+          </FormControl>
+        </GridItem>
+        <GridItem colSpan={2}>
+          <FormControl>
+            <FormLabel color={"sectionText.500"}>Beskjed</FormLabel>
+            <Textarea
+              // onChange={handleInputChange}
+              placeholder={"Skriv her"}
+              size="sm"
+              borderRadius={6}
+              bg={"inputBg"}
+              color={"color"}
+              {...formik.getFieldProps("message")}
+            />
+          </FormControl>
+        </GridItem>
+      </Grid>
+      <Box
+        display={step === 2 ? "block" : "none"}
+        boxShadow="0px 4px 12px rgba(0, 0, 0, 0.16)"
+        p={10}
+        borderRadius={8}
+      >
+        <Text color="#4B4B4B" fontSize={24} fontWeight={500}>
+          Skiltnummer
+        </Text>
+        <Text color="#4B4B4B" fontSize={18} fontWeight={300} my={6}>
+          Skriv inn ditt skiltnummer, forsikre deg om at skriver riktig
+          skiltnummer.
+        </Text>
+        <FormControl>
+          <Input
+            type={"text"}
+            placeholder={"Hva er ditt skiltnummer?"}
+            _placeholder={{ color: "#cccccc" }}
+            mt={4}
+            bg="#F1F1F3"
+            {...formik.getFieldProps("licensePlate")}
+          />
+        </FormControl>
+      </Box>
+      <Grid
+        display={step === 3 ? "grid" : "none"}
+        templateColumns={{
+          base: `repeat(${1}, 1fr)`,
+          sm: `repeat(${1}, 1fr)`,
+          md: `repeat(${2}, 1fr)`,
+          lg: `repeat(${2}, 1fr)`,
+        }}
+        gap={5}
+        boxShadow="0px 4px 12px rgba(0, 0, 0, 0.16)"
+        p={10}
+        borderRadius={6}
+      >
+        <GridItem colSpan={1}>
+          <FormControl>
+            <Input
+              type={"text"}
+              placeholder={"Navn"}
+              _placeholder={{ color: "#cccccc" }}
+              bg="#F1F1F3"
+              {...formik.getFieldProps("fullName")}
+            />
+          </FormControl>
+        </GridItem>
+        <GridItem colSpan={1}>
+          <FormControl>
+            <Select
+              placeholder="Velg avdeling"
+              bg="#F1F1F3"
+              onChange={(e) => {
+                formik.setFieldValue("workshop", e.target.value);
+              }}
+            >
+              {workshopData?.map((workshop) => (
+                <option key={workshop?.id} value={workshop?.slug}>
+                  {workshop?.name}
+                </option>
+              ))}
+            </Select>
+          </FormControl>
+        </GridItem>
+        <GridItem colSpan={1}>
+          <FormControl>
+            <Input
+              type={"text"}
+              placeholder={"Mail"}
+              _placeholder={{ color: "#cccccc" }}
+              bg="#F1F1F3"
+              {...formik.getFieldProps("email")}
+            />
+          </FormControl>
+        </GridItem>
+        <GridItem colSpan={1}>
+          <FormControl>
+            <Input
+              type={"text"}
+              placeholder={"Telefon"}
+              _placeholder={{ color: "#cccccc" }}
+              bg="#F1F1F3"
+              {...formik.getFieldProps("telefon")}
+            />
+          </FormControl>
+        </GridItem>
+        <GridItem colSpan={1}>
+          <FormControl>
+            <Input
+              type={"text"}
+              placeholder={"Noen beskjed til oss?"}
+              _placeholder={{ color: "#cccccc" }}
+              bg="#F1F1F3"
+            />
+          </FormControl>
+        </GridItem>
+        <GridItem colSpan={1}>
+          <FormControl>
+            <Input
+              type={"text"}
+              placeholder={"Dato"}
+              _placeholder={{ color: "#cccccc" }}
+              bg="#F1F1F3"
+              {...formik.getFieldProps("date")}
+            />
+          </FormControl>
+        </GridItem>
+      </Grid>
+      <Flex justify="space-between" gap={8} mt={8}>
+        <Flex justify="space-between" flexGrow={1}>
+          {step > 1 && (
+            <Button
+              textAlign="center"
+              bg={"#ffffff"}
+              color="brand.btn"
+              borderRadius={8}
+              size="lg"
+              onClick={() => decreaseStep()}
+              _hover={{ bg: "brand.btn", color: "white" }}
+              border="1px solid"
+              borderColor="brand.btn"
+              mr={6}
+            >
+              Forrige
+            </Button>
+          )}
+          {step !== 3 && (
+            <Button
+              textAlign="center"
+              bg={"brand.btn"}
+              color="white"
+              borderRadius={8}
+              size="lg"
+              onClick={() => increaseStep()}
+              _hover={{ bg: "transparent", color: "brand.btn" }}
+              border="1px solid"
+              borderColor="brand.btn"
+            >
+              Neste
+            </Button>
+          )}
+        </Flex>
+        {step == 3 && (
+          <Box textAlign="center">
+            <Button
+              type="submit"
+              textAlign="center"
+              bg={"brand.btn"}
+              color="white"
+              borderRadius={8}
+              size="lg"
+              onClick={formik.handleSubmit}
+              _hover={{ bg: "transparent", color: "brand.btn" }}
+              border="1px solid"
+              borderColor="brand.btn"
+            >
+              <HStack>
+                {isLoading && <Spinner size="sm" />}
+                {isLoading ? <span>Submitting</span> : <span>Send</span>}
+              </HStack>
+            </Button>
+          </Box>
+        )}
+      </Flex>
+    </form>
+  );
+};
