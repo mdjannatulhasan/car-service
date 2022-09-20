@@ -23,7 +23,9 @@ import ContactForm from './../../components/molecules/verksteder/ContactForm'
 export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step, workshopData }) => {
     const toast = useToast()
     const initialValues = {},
-        validationRules = {}
+        validationRules = {
+            skiltnummer: yup.string().required('Please fill this up')
+        }
 
     // chakra for handling radio
     const [value, setValue] = useState('1')
@@ -88,7 +90,10 @@ export const FormMultistep = ({ servicesData, increaseStep, decreaseStep, step, 
                 <Text color='#4B4B4B' fontSize={24} fontWeight={500}>Skiltnummer</Text>
                 <Text color='#4B4B4B' fontSize={18} fontWeight={300} my={6}>Skriv inn ditt skiltnummer, forsikre deg om at skriver riktig skiltnummer.</Text>
                 <FormControl>
-                    <Input type={'text'} placeholder={'Hva er ditt skiltnummer?'} _placeholder={{ color: '#cccccc' }} mt={4} bg='#F1F1F3' />
+                    <Input type={'text'} name='skiltnummer' placeholder={'Hva er ditt skiltnummer?'} _placeholder={{ color: '#cccccc' }} mt={4} bg='#F1F1F3' />
+                    {errors.skiltnummer && touched.skiltnummer ? (
+                        <FormErrorMessage>{errors.skiltnummer}</FormErrorMessage>
+                    ) : null}
                 </FormControl>
             </Box>
             <Grid display={step === 3 ? 'grid' : 'none'} templateColumns={{ base: `repeat(${1}, 1fr)`, sm: `repeat(${1}, 1fr)`, md: `repeat(${2}, 1fr)`, lg: `repeat(${2}, 1fr)` }} gap={5} boxShadow='0px 4px 12px rgba(0, 0, 0, 0.16)' p={10} borderRadius={6}>
