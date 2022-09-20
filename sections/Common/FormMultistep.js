@@ -61,6 +61,9 @@ export const FormMultistep = ({
     },
         validationRules = {
             email: yup.string().email().required("Email is required"),
+            workshop: yup.string().required("Workshop is required"),
+            telefon: yup.string().required("Telefon is required"),
+            dato: yup.date().required("Dato is required"),
         };
 
     // chakra for handling radio
@@ -241,6 +244,7 @@ export const FormMultistep = ({
                 <GridItem colSpan={1}>
                     <FormControl>
                         <Select
+                            name="workshop"
                             placeholder="Velg avdeling"
                             bg="#F1F1F3"
                             onChange={(e) => {
@@ -253,17 +257,24 @@ export const FormMultistep = ({
                                 </option>
                             ))}
                         </Select>
+                        {formik.errors.workshop && formik.touched.workshop ? (
+                            <Text color='red'>{formik.errors.workshop}</Text>
+                        ) : null}
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
                         <Input
-                            type={"text"}
+                            type={"email"}
                             placeholder={"Mail"}
                             _placeholder={{ color: "#cccccc" }}
                             bg="#F1F1F3"
                             {...formik.getFieldProps("email")}
+                            name='email'
                         />
+                        {formik.errors.email && formik.touched.email ? (
+                            <Text color='red'>{formik.errors.email}</Text>
+                        ) : null}
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
@@ -274,7 +285,11 @@ export const FormMultistep = ({
                             _placeholder={{ color: "#cccccc" }}
                             bg="#F1F1F3"
                             {...formik.getFieldProps("telefon")}
+                            name='telefon'
                         />
+                        {formik.errors.telefon && formik.touched.telefon ? (
+                            <Text color='red'>{formik.errors.telefon}</Text>
+                        ) : null}
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
@@ -285,17 +300,25 @@ export const FormMultistep = ({
                             _placeholder={{ color: "#cccccc" }}
                             bg="#F1F1F3"
                         />
+
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
                         <Input
-                            type={"text"}
+                            type={"date"}
                             placeholder={"Dato"}
                             _placeholder={{ color: "#cccccc" }}
                             bg="#F1F1F3"
                             {...formik.getFieldProps("date")}
+                            name='dato'
+                            onChange={(e) => {
+                                formik.setFieldValue("date", e.target.value);
+                            }}
                         />
+                        {formik.errors.dato && formik.touched.dato ? (
+                            <Text color='red'>{formik.errors.dato}</Text>
+                        ) : null}
                     </FormControl>
                 </GridItem>
             </Grid>
