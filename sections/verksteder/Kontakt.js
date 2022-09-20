@@ -11,9 +11,9 @@ const Kontakt = ({ workshop, pt }) => {
         <Box as='section' pb={16} pt={pt || 0}>
             <Container maxW='container.2xl' >
                 <Grid templateColumns={{ lg: 'repeat(3,1fr)' }} bg='#F7F7F7' borderRadius={8} overflow='hidden'>
-                    <GridItem bg='brand.400' color='white' px={8} py={9}>
-                        <Text fontSize='30px' fontWeight='600'>Let’s contact with us</Text>
-                        <Text fontSize='20px' my={5}>Once you fill out this form, we will contact you within 24 hours and discuss further about your problem & solution</Text>
+                    <GridItem bg='#000000' color='white' px={8} py={9}>
+                        <Text fontSize='30px' fontWeight='600'>Spør oss</Text>
+                        <Text fontSize='20px' my={5}>Vi svarer gjerne på spørsmål du har relatert til bilen din, kontakt oss gjerne på telefon eller mail.</Text>
                         <VStack align='flex-start'>
                             <HStack align='flex-start'><Box as='span' mt={1}><LocationMarkerIcon width={26} /></Box><Text fontSize={18}>{workshop?.location}</Text></HStack>
                             <HStack align='flex-start'><Box as='span'><EmailIcon width={26} /></Box><Link href={`mailto:${workshop?.mail}`}><Text fontSize={18}>{workshop?.mail}</Text></Link></HStack>
@@ -21,7 +21,7 @@ const Kontakt = ({ workshop, pt }) => {
                         </VStack>
                     </GridItem>
                     <GridItem px={8} py={9} colSpan={2}>
-                        <Text fontSize='30px' fontWeight='600' mb={6}>Contact <>Us</></Text>
+                        <Text fontSize='30px' fontWeight='600' mb={6}>Kontakt <>oss</></Text>
                         <ContactForm></ContactForm>
                     </GridItem>
                 </Grid>

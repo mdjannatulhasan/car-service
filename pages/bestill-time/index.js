@@ -7,7 +7,6 @@ import { getFeaturedServices } from '../../hooks/useFeaturedServices';
 import { getServices } from '../../hooks/useServices';
 import { getTestimonials } from '../../hooks/useTestimonials';
 import useWorkshops, { getWorkshops } from '../../hooks/useWorkshops';
-import Blog from '../../sections/Blog/Blog';
 import { FormMultistep } from '../../sections/Common/FormMultistep';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';

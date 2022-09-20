@@ -23,15 +23,14 @@ const index = ({ services, workshops }) => {
         <>
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
-                <title>Fixbil - Blogg</title>
+                <title>Fixbil - Artikler</title>
             </Head>
             <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <>Blogg</><br />
-                            Velkommen til ditt lokale bilverksted i Arna
+                            <>Artikler</><br />
                         </HeroTitle>
                     </VStack>
                 </Container>

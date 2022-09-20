@@ -60,11 +60,11 @@ export const FormMultistep = ({
         date: "",
     },
         validationRules = {
-            licensePlate: yup.string().required("License Plate is required"),
-            email: yup.string().email().required("Email is required"),
-            workshop: yup.string().required("Workshop is required"),
-            telefon: yup.string().required("Telefon is required"),
-            dato: yup.date().required("Dato is required"),
+            licensePlate: yup.string().required("*obligatorisk"),
+            email: yup.string().email().required("*obligatorisk"),
+            workshop: yup.string().required("*velg en avdeling"),
+            telefon: yup.string().required("*obligatorisk"),
+            dato: yup.date().required("*obligatorisk"),
         };
 
     // chakra for handling radio
@@ -152,18 +152,9 @@ export const FormMultistep = ({
                                             height="100%"
                                             width="100%"
                                         >
-                                            <Box
-                                                bg="brand.400"
-                                                display="inline-flex"
-                                                justifyContent="center"
-                                                alignItems="center"
-                                                borderRadius={100}
-                                                height="80px"
-                                                width="80px"
-                                                p={4}
-                                            >
-                                                <Image src={`../${service?.imageIcon}`} alt="" />
-                                            </Box>
+                                            <Flex bg='#ffffff' p={7} borderRadius={100} width='120px' height='120px' boxShadow='1px 4px 10px rgba(0, 0, 0, 0.15)'>
+                                                <Image src={`${service?.imageIcon2}`} alt=''></Image>
+                                            </Flex>
                                             <Text
                                                 fontSize={{ base: 18, lg: 18 }}
                                                 color="#262125"

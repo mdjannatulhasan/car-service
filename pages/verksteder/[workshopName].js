@@ -51,8 +51,8 @@ export default function Home({ workshops, featuredServices, testimonials, servic
             <InfoSec workshop={thisWorkshop[0]} />
             <VerkstederService title={thisWorkshop[0]?.secTitle} description={thisWorkshop[0]?.description} secondTitle={thisWorkshop[0]?.secondSecTitile} secondDesc={thisWorkshop[0]?.secDescription} />
             <FeaturedServices featuredServices={featuredServices} />
-            <EUKontroll />
-            <FinancialFixbil />
+            <FinancialFixbil pb={16} />
+            <EUKontroll pb={8} />
             <NewAboutUs />
             <Testimonial testimonials={testimonials} />
             <Kontakt workshop={thisWorkshop[0]} pt={16} />

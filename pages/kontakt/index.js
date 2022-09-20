@@ -18,7 +18,7 @@ import herobg from './.././../images/hero.png'
 const index = ({ services, workshops }) => {
     const thisWorkshop = {
         location: 'Fanavegen 15, 5221 Nesttun',
-        mail: 'fanadekk@fixbil.no',
+        mail: 'post@fixbil.no',
         mobile: '06066',
         openingHours: 'Mandag til Fredag 08:00 - 16:00',
     }
@@ -26,29 +26,29 @@ const index = ({ services, workshops }) => {
         <>
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
-                <title>Fixbil - Kontakt</title>
+                <title>Fixbil - Kontakt oss</title>
             </Head>
             <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={14}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <>Kontakt</>
+                            <>Kontakt oss</>
                         </HeroTitle>
                     </VStack>
                 </Container>
             </Box>
             <Box>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 16 }} color='#262125'>
-                    <Text fontSize='30px' fontWeight='600' mb={6}>Contact <>Us</></Text>
+                    <Text fontSize='30px' fontWeight='600' mb={6}>Kontakt <>oss</></Text>
                     <Grid templateColumns={{ sm: 'repeat(1,1fr)', lg: 'repeat(5,1fr)' }} gap={9}>
                         <GridItem colSpan={{ lg: 3 }} order={{ base: 2, lg: 1 }}>
 
                             <ContactForm></ContactForm>
                         </GridItem>
                         <GridItem colSpan={{ lg: 2 }} maxW='400px' order={{ base: 1, lg: 2 }}>
-                            <Text fontSize='30px' fontWeight='600' lineHeight={'20px'} mb={6}>Our Address </Text>
-                            <Text>Leave the work to a professional dealer and expect a higher selling price than if you sell privately</Text>
+                            <Text fontSize='30px' fontWeight='600' lineHeight={'20px'} mb={6}>Besøk oss</Text>
+                            <Text>Besøk oss på en av våre lokale verksteder eller ring oss om du lurer på noe.</Text>
                             <Grid fontSize={18} alignItems='center' gap={4} mt={7}>
                                 <GridItem>
                                     <Flex align='center' gap={3} height='100%'>

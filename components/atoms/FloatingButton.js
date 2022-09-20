@@ -30,16 +30,16 @@ const FloatingButton = () => {
                 </MenuButton>
                 <MenuList position='relative' zIndex={100}>
                     <MenuItem>
-                        <Link display='block' w='100%' href='/kontakt' _hover={{ textDecoration: 'none' }}>Kontakt</Link>
+                        <Link display='block' w='100%' href='/verksteder' _hover={{ textDecoration: 'none' }}>Finn verksted</Link>
                     </MenuItem>
                     <MenuItem>
-                        <Link display='block' w='100%' href='/blog' _hover={{ textDecoration: 'none' }}>Blogg</Link>
+                        <Link display='block' w='100%' href='/bestill-time' _hover={{ textDecoration: 'none' }}>Bestill time</Link>
                     </MenuItem>
                     <MenuItem>
-                        <Link display='block' w='100%' href='/tjenester' _hover={{ textDecoration: 'none' }}>Tjenester</Link>
+                        <Link display='block' w='100%' href='/tjenester' _hover={{ textDecoration: 'none' }}>Våre tjenester</Link>
                     </MenuItem>
                     <MenuItem>
-                        <Link display='block' w='100%' href='/verksteder' _hover={{ textDecoration: 'none' }}>Verksteder</Link>
+                        <Link display='block' w='100%' href='tel:06066' _hover={{ textDecoration: 'none' }}>Ring oss</Link>
                     </MenuItem>
                 </MenuList>
             </Menu>
