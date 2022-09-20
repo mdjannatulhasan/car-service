@@ -112,7 +112,7 @@ export const PristilbudForm = ({
                 p={10}
                 borderRadius={6}
             >
-                <GridItem colSpan={2}>
+                <GridItem colSpan={{ lg: 2 }}>
                     <FormControl>
                         <Input
                             type={"text"}
