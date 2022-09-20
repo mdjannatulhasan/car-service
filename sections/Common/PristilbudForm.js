@@ -156,7 +156,7 @@ export const PristilbudForm = ({
                         ) : null}
                     </FormControl>
                 </GridItem>
-                <GridItem colSpan={2}>
+                <GridItem colSpan={{ lg: 2 }}>
                     <FormControl>
                         <Textarea
                             type={"date"}
