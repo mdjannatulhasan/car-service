@@ -106,6 +106,7 @@ export const FormMultistep = ({
                     lg: `repeat(${2}, 1fr)`,
                 }}
                 gap={10}
+                className='serviceCheckbox'
             >
                 <GridItem colSpan={2}>
                     <FormControl>

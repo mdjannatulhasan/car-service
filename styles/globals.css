@@ -202,14 +202,14 @@ textarea::placeholder{
     width: 45px;
     transform: rotate(90deg);
 }
-.chakra-checkbox__control{
+.serviceCheckbox .chakra-checkbox__control{
     display: none !important;
 }
-.chakra-checkbox__label{
+.serviceCheckbox .chakra-checkbox__label{
     margin: 0 !important;
     width: 100%;
 }
-input[type=checkbox]:checked~span{
+.serviceCheckbox input[type=checkbox]:checked~span{
     background-color: #58F267;
     /* background-color: #ffe7dd; */
     border-radius: 8px;
