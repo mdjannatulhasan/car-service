@@ -60,6 +60,7 @@ export const FormMultistep = ({
         date: "",
     },
         validationRules = {
+            licensePlate: yup.string().required("License Plate is required"),
             email: yup.string().email().required("Email is required"),
             workshop: yup.string().required("Workshop is required"),
             telefon: yup.string().required("Telefon is required"),
@@ -214,7 +215,11 @@ export const FormMultistep = ({
                         mt={4}
                         bg="#F1F1F3"
                         {...formik.getFieldProps("licensePlate")}
+                        name='licensePlate'
                     />
+                    {formik.errors.licensePlate && formik.touched.licensePlate ? (
+                        <Text color='red'>{formik.errors.licensePlate}</Text>
+                    ) : null}
                 </FormControl>
             </Box>
             <Grid

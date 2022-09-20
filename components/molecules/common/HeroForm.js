@@ -7,6 +7,11 @@ const HeroForm = () => {
             columns={5}
             columnsSm={2}
             columnsBase={2}
+            api="/api/submit-form?type=heroBestill"
+            method="POST"
+            success={{
+                message: "Success! Thank you for contacting us.",
+            }}
             fields={{
                 date: {
                     colSpan: 1,
