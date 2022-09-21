@@ -18,11 +18,7 @@ const MyMap = ({ address, id }) => {
     const [coordinates, setCoordinates] = useState({ lat: 0, lng: 0 })
     const getCoordinates = async (address) => {
         if (id >= 11) {
-            console.log('before');
-
             await delay(3000);
-
-            console.log('after');
             var geocoder = new google.maps.Geocoder();
             geocoder.geocode({ 'address': address }, function (results, status) {
                 if (status == google.maps.GeocoderStatus.OK) {
@@ -46,7 +42,7 @@ const MyMap = ({ address, id }) => {
 
     }
     return (
-        <Box height='100%' w='full' minH='200px'>
+        <Box height='100%' w='100%' minH='200px'>
 
             <GoogleMapReact
                 bootstrapURLKeys={{ key: 'AIzaSyD02t_VDReDcQESF7uPlqgE77nXfLWS7iU' }}
