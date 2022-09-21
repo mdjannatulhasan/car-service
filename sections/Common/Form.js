@@ -155,9 +155,12 @@ export const Form = ({
                                         placeholder={"Ønsket avdeling"}
                                         {...formik.getFieldProps("agreedTOC")}
                                         name={field?.name}
-                                    >{field?.label} <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
-                                        <Box as='span' color='red'>{formik.errors[key]}</Box>
-                                    ) : null}</Checkbox>
+                                        w='full'
+                                    >
+                                        {field?.label} <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
+                                            <Box as='span' color='red'>{formik.errors[key]}</Box>
+                                        ) : null}
+                                    </Checkbox>
                                 </FormControl>
                             </GridItem>
                         );
