@@ -45,49 +45,32 @@ const Index = ({ services, workshops }) => {
                     </VStack>
                 </Container>
             </Box>
-            <Box pt={16}>
-                <Container maxW='container.2xl'>
+            <Box pt={20} maxW={{ base: '80%', lg: 'auto' }} mx='auto'>
+                <Container maxW='container.2xl' >
                     <Box>
                         <Flex justify='space-between' align='center' maxW='800px' mx='auto'>
-                            <Box>
+                            <Box position='relative'>
+                                <Text fontSize={{ base: 16, lg: '20px' }} fontWeight={500} color='#4B4B4B' position='absolute' w='183px' transform={{ base: 'translateX(-17%)', lg: 'translateX(-20%)' }} top={{ base: '-45px', lg: '-35px' }}>Velg service </Text>
                                 <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background='#58F266' height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
                                     <Box background={'#ffffff' || '#D9D9D9'} height='14px' width='14px' borderRadius='100px'></Box>
                                 </Flex>
                             </Box>
-                            <Box borderTop='1px dashed #3976C8' width='100%'></Box>
-                            <Box>
+                            <Box borderTop='1px dashed' borderColor={step >= 2 ? '#58F266' : '#3976C8'} width='100%'></Box>
+                            <Box position='relative'>
+                                <Text fontSize={{ base: 16, lg: '20px' }} fontWeight={500} color='#4B4B4B' position='absolute' w='183px' transform={{ base: 'translateX(-18%)', lg: 'translateX(-22%)' }} top={{ base: '-45px', lg: '-35px' }}>Skiltnummer</Text>
                                 <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background={step >= 2 ? '#58F266' : '#FFFFFF'} height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
                                     <Box background={step >= 2 ? '#ffffff' : '#D9D9D9'} height='14px' width='14px' borderRadius='100px'></Box>
                                 </Flex>
                             </Box>
-                            <Box borderTop='1px dashed #3976C8' width='100%'></Box>
-                            <Box>
+                            <Box borderTop='1px dashed' borderColor={step >= 3 ? '#58F266' : '#3976C8'} width='100%'></Box>
+                            <Box position='relative'>
+                                <Text fontSize={{ base: 16, lg: '20px' }} fontWeight={500} color='#4B4B4B' position='absolute' w={{ lg: '183px' }} transform={{ base: 'translateX(-30%)', lg: 'translateX(-37%)' }} top={{ base: '-55px', lg: '-35px' }} textAlign='center'>Fullfør bestillingen </Text>
                                 <Flex boxShadow='2px 4px 10px rgba(0, 0, 0, 0.15)' background={step >= 3 ? '#58F266' : '#FFFFFF'} height='38px' width='38px' borderRadius='100px' justify='center' align='center'>
                                     <Box background={step >= 3 ? '#ffffff' : '#D9D9D9'} height='14px' width='14px' borderRadius='100px'></Box>
                                 </Flex>
                             </Box>
                         </Flex>
                     </Box>
-                    <Flex justify='space-between' align='center' mt={8} maxW='1050px' mx={'auto'} display={{ base: 'none', lg: 'flex' }}>
-                        <Box>
-                            <Flex align='center' gap={3}>
-                                <Text fontSize='80px' fontWeight={500} color='#FF9654'>1</Text>
-                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Velg service </Text>
-                            </Flex>
-                        </Box>
-                        <Box>
-                            <Flex align='center' gap={3}>
-                                <Text fontSize='80px' fontWeight={500} color={step >= 2 ? '#FF9654' : 'rgba(75, 75, 75, 0.6)'}>2</Text>
-                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Skiltnummer</Text>
-                            </Flex>
-                        </Box>
-                        <Box>
-                            <Flex align='center' gap={3}>
-                                <Text fontSize='80px' fontWeight={500} color={step >= 3 ? '#FF9654' : 'rgba(75, 75, 75, 0.6)'}>3</Text>
-                                <Text fontSize={{ base: 18, lg: '20px' }} fontWeight={500} color='#4B4B4B'>Fullfør bestillingen </Text>
-                            </Flex>
-                        </Box>
-                    </Flex>
                 </Container>
             </Box>
             <Box pt={10} pb={16}>

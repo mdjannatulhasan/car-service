@@ -21,6 +21,8 @@ import { getServices } from '../hooks/useServices'
 import { getWorkshops } from '../hooks/useWorkshops'
 import { getTestimonials } from '../hooks/useTestimonials'
 import { getFeaturedServices } from '../hooks/useFeaturedServices'
+import HeroForm2 from '../components/molecules/common/HeroForm2'
+import SectionTitle from '../components/atoms/SectionTitle'
 
 export default function Home({ services, workshops, testimonials, featuredServices }) {
     return (
@@ -29,8 +31,8 @@ export default function Home({ services, workshops, testimonials, featuredServic
                 <title>Fixbil</title>
             </Head>
             <FrontendHeader services={services} />
-            <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
-                <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
+            <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12} mb='100px'>
+                <Container maxW='container.2xl' pt={{ base: 16, lg: 104 }}>
                     <Box color='white' textAlign='center'>
                         <HeroTitle>
                             <>Foretrukket verksted</><br />
@@ -45,10 +47,12 @@ export default function Home({ services, workshops, testimonials, featuredServic
                             <OutlineButton url='/bestill-time' brdrColor='brand.400'>Bestill Time</OutlineButton>
                             <OutlineButton url='tel:06066' brdrColor='#58F267'>Ring oss</OutlineButton>
                         </Flex>
-                        <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }}>
+                        <Flex alignItems={{ lg: 'center' }} justify='center' direction={{ base: 'column', lg: 'row' }} position='relative' bottom='-100px' mt='-100px'>
 
-                            <Flex bg='white' px={4} py={3} alignItems='center' color='#000000' borderRadius={4}>
-                                <HeroForm />
+                            <Flex bg='white' px={6} pt={5} pb={8} justify='center' color='#000000' borderRadius={4} boxShadow='0px 4px 8px rgba(0, 0, 0, 0.08)' flexDirection='column' maxW='800px' width='100%'>
+                                <SectionTitle mb={5}>Bestill Time</SectionTitle>
+                                <TextBlock pt='0'>Alle garantier blir ivaretatt</TextBlock>
+                                <HeroForm2 />
                             </Flex>
                         </Flex>
                     </Box>

@@ -2,7 +2,9 @@
  * Import UI Components
  */
 import {
+    Box,
     Button,
+    Checkbox,
     FormControl,
     FormErrorMessage,
     FormLabel,
@@ -139,6 +141,26 @@ export const Form = ({
                                 </FormControl>
                             </GridItem>
                         );
+                    } else if (field.type == "checkbox") {
+                        return (
+                            <GridItem key={key} colSpan={{ base: field.colSpanBase || 1, lg: field.colSpan || 1 }}>
+                                <FormControl
+                                    isInvalid={formik.touched[key] && formik.errors[key]}
+                                >
+                                    <Checkbox
+                                        textAlign='left'
+                                        color={color || "sectionText.500"}
+                                        colorScheme='green'
+                                        type={"checkbox"}
+                                        placeholder={"Ønsket avdeling"}
+                                        {...formik.getFieldProps("agreedTOC")}
+                                        name={field?.name}
+                                    >{field?.label} <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
+                                        <Box as='span' color='red'>{formik.errors[key]}</Box>
+                                    ) : null}</Checkbox>
+                                </FormControl>
+                            </GridItem>
+                        );
                     } else {
                         return (
                             <GridItem key={key} colSpan={{ lg: field.colSpan || 1 }}>
@@ -202,32 +224,29 @@ export const Form = ({
 
             {/* submit button */}
             {!button?.colSpanBase && (
-                <GridItem>
-                    {/* submit button */}
-                    <Button
-                        type="submit"
-                        mt={8}
-                        w="full"
-                        bg={button?.bg || "brand.btn"}
-                        color="white"
-                        borderRadius={4}
-                        size="lg"
-                        onClick={formik.handleSubmit}
-                        _hover={{ bg: "transparent", color: "brand.btn" }}
-                        border="1px solid"
-                        borderColor="brand.btn"
-                    >
-                        <HStack>
-                            {isLoading && <Spinner size="sm" />}
-                            {isLoading ? (
-                                <span>{button.loadingText}</span>
-                            ) : (
-                                <span>{button.text}</span>
-                            )}
-                        </HStack>
-                    </Button>
-                </GridItem>
+                <Button
+                    type="submit"
+                    mt={8}
+                    w={button.width || 'full'}
+                    bg={button?.bg || "brand.btn"}
+                    color="white"
+                    borderRadius={4}
+                    size="lg"
+                    onClick={formik.handleSubmit}
+                    _hover={{ bg: "transparent", color: "brand.btn" }}
+                    border="1px solid"
+                    borderColor="brand.btn"
+                >
+                    <HStack>
+                        {isLoading && <Spinner size="sm" />}
+                        {isLoading ? (
+                            <span>{button.loadingText}</span>
+                        ) : (
+                            <span>{button.text}</span>
+                        )}
+                    </HStack>
+                </Button>
             )}
-        </form>
+        </form >
     );
 };
