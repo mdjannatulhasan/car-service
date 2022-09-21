@@ -16,6 +16,8 @@ import mail from '../../images/mail.jpeg'
 import AllServices from '../../sections/tjenester/AllServices'
 import HeroForm from '../../components/molecules/common/HeroForm'
 import { getWorkshops } from '../../hooks/useWorkshops'
+import TextBlock from '../../components/atoms/TextBlock'
+import HeroForm2 from '../../components/molecules/common/HeroForm2'
 
 export default function Home({ services, workshops }) {
     const router = useRouter();
@@ -31,14 +33,16 @@ export default function Home({ services, workshops }) {
             </Head>
             <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
-                <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
+                <Container maxW='container.2xl' pt={{ base: 16, lg: 104 }} mb='100px'>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
                             <Box as='span' color='brand.400'>{thisService[0]?.name}</Box><br />
                         </HeroTitle>
-                        <Flex alignItems={{ lg: 'center' }} direction={{ base: 'column', lg: 'row' }} maxW='850px'>
-                            <Flex bg='white' px={4} py={3} alignItems='center' color='#000000' borderRadius={4}>
-                                <HeroForm />
+                        <Flex alignItems={{ lg: 'center' }} justify='center' direction={{ base: 'column', lg: 'row' }} position='relative' bottom='-100px' marginTop='-80px !important' w='full'>
+                            <Flex bg='white' px={6} pt={5} pb={8} justify='center' color='#000000' borderRadius={4} boxShadow='0px 4px 8px rgba(0, 0, 0, 0.08)' flexDirection='column' maxW='800px' width='100%'>
+                                <SectionTitle mb={2}>Bestill Time</SectionTitle>
+                                <TextBlock pt='0'>Alle garantier blir ivaretatt</TextBlock>
+                                <HeroForm2 />
                             </Flex>
                         </Flex>
                     </VStack>

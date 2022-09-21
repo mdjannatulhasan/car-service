@@ -4,6 +4,7 @@ import HeroTitle from '../../../components/atoms/HeroTitle';
 import OutlineButton from '../../../components/atoms/OutlineButton';
 import SectionTitle from '../../../components/atoms/SectionTitle';
 import TextBlock from '../../../components/atoms/TextBlock';
+import HeroForm from '../../../components/molecules/common/HeroForm';
 import HeroForm2 from '../../../components/molecules/common/HeroForm2';
 import { getFeaturedServices } from '../../../hooks/useFeaturedServices';
 import { getServices } from '../../../hooks/useServices';
@@ -48,6 +49,30 @@ export default function index({ services, workshops, testimonials, featuredServi
                                 <SectionTitle mb={2}>Bestill Time</SectionTitle>
                                 <TextBlock pt='0'>Alle garantier blir ivaretatt</TextBlock>
                                 <HeroForm2 />
+                            </Flex>
+                        </Flex>
+                    </Box>
+                </Container>
+            </Box>
+            <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
+                <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
+                    <Box color='white' textAlign='center'>
+                        <HeroTitle>
+                            <>Foretrukket verksted</><br />
+                            i Bergen, Sotra, Askøy & Alver
+                        </HeroTitle>
+                        <Box maxW='450px' fontWeight={500} mx='auto'>
+                            <TextBlock color='white'>
+                                Våre bilverksteder i Bergen og omegn utfører reperasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.
+                            </TextBlock>
+                        </Box>
+                        <Flex mb={{ base: 5, lg: 10 }} justify='center' flexWrap='wrap' gap={6}>
+                            <OutlineButton url='/bestill-time' brdrColor='brand.400'>Bestill Time</OutlineButton>
+                            <OutlineButton url='tel:06066' brdrColor='#58F267'>Ring oss</OutlineButton>
+                        </Flex>
+                        <Flex alignItems={{ lg: 'center' }} justify='center' direction={{ base: 'column', lg: 'row' }}>
+                            <Flex bg='white' px={4} py={3} justify='center' color='#000000' borderRadius={4} boxShadow='0px 4px 8px rgba(0, 0, 0, 0.08)' flexDirection='column'>
+                                <HeroForm />
                             </Flex>
                         </Flex>
                     </Box>
