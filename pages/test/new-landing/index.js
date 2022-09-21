@@ -45,7 +45,7 @@ export default function index({ services, workshops, testimonials, featuredServi
                         <Flex alignItems={{ lg: 'center' }} justify='center' direction={{ base: 'column', lg: 'row' }} position='relative' bottom='-100px' mt='-100px'>
 
                             <Flex bg='white' px={6} pt={5} pb={8} justify='center' color='#000000' borderRadius={4} boxShadow='0px 4px 8px rgba(0, 0, 0, 0.08)' flexDirection='column' maxW='800px' width='100%'>
-                                <SectionTitle mb={3}>Bestill Time</SectionTitle>
+                                <SectionTitle mb={2}>Bestill Time</SectionTitle>
                                 <TextBlock pt='0'>Alle garantier blir ivaretatt</TextBlock>
                                 <HeroForm2 />
                             </Flex>

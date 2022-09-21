@@ -12,6 +12,7 @@ const HeroForm2 = () => {
             success={{
                 message: "Success! Thank you for contacting us.",
             }}
+            inputBg='#F5F5F5'
             fields={{
                 date: {
                     colSpan: 1,
