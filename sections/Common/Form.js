@@ -181,8 +181,7 @@ export const Form = ({
                                         placeholder={field?.placeholder}
                                         bg={inputBg}
                                         color={color}
-                                        _placeholder={{ color: plColor || "inherit" }}
-                                    />
+                                        _placeholder={{ color: plColor || "inherit" }} />
                                     <FormErrorMessage>{formik.errors[key]}</FormErrorMessage>
                                 </FormControl>
                             </GridItem>
@@ -190,15 +189,12 @@ export const Form = ({
                     }
                 })}
                 {button?.colSpanBase && (
-                    <GridItem
-                        colSpan={{
-                            base: button.colSpanBase || 1,
-                            md: button.colSpanMd || 1,
-                            sm: button.colSpanSm || 1,
-                            lg: button.colSpanLg || 1,
-                        }}
-                    >
-                        {/* submit button */}
+                    <GridItem colSpan={{
+                        base: button.colSpanBase || 1,
+                        md: button.colSpanMd || 1,
+                        sm: button.colSpanSm || 1,
+                        lg: button.colSpanLg || 1,
+                    }}>
                         <Button
                             type="submit"
                             w="full"
@@ -224,8 +220,6 @@ export const Form = ({
                     </GridItem>
                 )}
             </Grid>
-
-            {/* submit button */}
             {!button?.colSpanBase && (
                 <Button
                     type="submit"
@@ -238,8 +232,7 @@ export const Form = ({
                     onClick={formik.handleSubmit}
                     _hover={{ bg: "transparent", color: "brand.btn" }}
                     border="1px solid"
-                    borderColor="brand.btn"
-                >
+                    borderColor="brand.btn">
                     <HStack>
                         {isLoading && <Spinner size="sm" />}
                         {isLoading ? (

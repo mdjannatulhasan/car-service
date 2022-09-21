@@ -6,7 +6,7 @@ const HeroForm2 = () => {
         <Form
             columns={2}
             columnsSm={2}
-            columnsBase={2}
+            columnsBase={1}
             api="/api/submit-form?type=heroBestill"
             method="POST"
             success={{
@@ -40,10 +40,10 @@ const HeroForm2 = () => {
                 },
                 checkbox: {
                     colSpan: 2,
-                    colSpanBase: 2,
+                    value: false,
                     label: "Jeg godkjenner personvern & vilkårene for å bestille time.",
                     type: "checkbox",
-                    validate: yup.string().email('Vennligst legg til en gyldig e-post').required('*obligatorisk'),
+                    validate: yup.boolean().oneOf([true], 'Must Agree the reg is correct'),
                 },
             }}
             button={{
