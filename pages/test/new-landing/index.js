@@ -40,7 +40,6 @@ export default function index({ services, workshops, testimonials, featuredServi
                             </TextBlock>
                         </Box>
                         <Flex minW='200px' mb={{ base: 5, lg: 10 }} justify='center' flexWrap='wrap' gap={6}>
-                            <OutlineButton url='/bestill-time' brdrColor='brand.400'>Bestill Time</OutlineButton>
                             <OutlineButton url='tel:06066' brdrColor='#58F267'>Ring oss</OutlineButton>
                         </Flex>
                         <Flex alignItems={{ lg: 'center' }} justify='center' direction={{ base: 'column', lg: 'row' }} position='relative' bottom='-100px' mt='-100px'>
