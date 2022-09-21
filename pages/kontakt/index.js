@@ -47,7 +47,7 @@ const index = ({ services, workshops }) => {
                             <ContactForm></ContactForm>
                         </GridItem>
                         <GridItem colSpan={{ lg: 2 }} maxW='400px' order={{ base: 1, lg: 2 }}>
-                            <Text fontSize='30px' fontWeight='600' lineHeight={'20px'} mb={6}>Besøk oss</Text>
+                            <Text fontSize='30px' fontWeight='600' lineHeight={'20px'} mb={6} display={{ base: 'none', lg: 'block' }}>Besøk oss</Text>
                             <Text>Besøk oss på en av våre lokale verksteder eller ring oss om du lurer på noe.</Text>
                             <Grid fontSize={18} alignItems='center' gap={4} mt={7}>
                                 <GridItem>
@@ -86,7 +86,7 @@ const index = ({ services, workshops }) => {
                         <MyMap address={thisWorkshop?.location}></MyMap>
                     </Box>
                 </Container></Box>
-            <InfoSec workshop={thisWorkshop} pt='0px' pb={16} />
+            <InfoSec workshop={thisWorkshop} pt='0px' pb={16} hidden='none' />
             <FrontendFooter services={services} workshops={workshops} />
         </>
     );

@@ -99,7 +99,7 @@ export const Form = ({
                 {Object.entries(fields).map(([key, field]) => {
                     if (field.type == "radio") {
                         return (
-                            <GridItem key={key} colSpan={field.colSpan || 1}>
+                            <GridItem key={key} colSpan={{ lg: field.colSpan || 1 }}>
                                 <FormControl
                                     isInvalid={formik.touched[key] && formik.errors[key]}
                                 >
@@ -118,7 +118,7 @@ export const Form = ({
                         );
                     } else if (field.type == "textarea") {
                         return (
-                            <GridItem key={key} colSpan={field.colSpan || 1}>
+                            <GridItem key={key} colSpan={{ lg: field.colSpan || 1 }}>
                                 <FormControl
                                     isInvalid={formik.touched[key] && formik.errors[key]}
                                 >
@@ -141,7 +141,7 @@ export const Form = ({
                         );
                     } else {
                         return (
-                            <GridItem key={key} colSpan={field.colSpan || 1}>
+                            <GridItem key={key} colSpan={{ lg: field.colSpan || 1 }}>
                                 <FormControl
                                     isInvalid={formik.touched[key] && formik.errors[key]}
                                 >

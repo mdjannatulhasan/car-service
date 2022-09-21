@@ -3,9 +3,9 @@ import { Box, Container, Flex, Grid, GridItem, Link, Text } from '@chakra-ui/rea
 import { ClockIcon, LocationMarkerIcon } from '@heroicons/react/solid';
 import React from 'react';
 
-const InfoSec = ({ workshop, pt, pb }) => {
+const InfoSec = ({ workshop, pt, pb, hidden }) => {
     return (
-        <Box as='section' pt={pt || 16} pb={pb}>
+        <Box as='section' pt={pt || 16} pb={pb} display={{ base: hidden || 'block', lg: 'block' }}>
             <Container maxW={'container.2xl'} >
                 <Box background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} mx='auto' borderRadius={8}>
                     <Grid templateColumns={{ sm: 'repeat(2,1fr)', lg: 'repeat(4,1fr)' }} color='#ffffff' fontSize={18} alignItems='center' >
