@@ -17,7 +17,7 @@ const NewAboutUs = ({ pb }) => {
                     <GridItem colSpan={{ lg: 3 }} order={{ base: 2, lg: 1 }}>
                         <SectionTitle baseFont={28}>En trygghet for deg <br /> og din bil</SectionTitle>
                         <SectionText300>
-                            På Fixbil får du samme service, reparasjoner og garanti som på et merkeverksted. Har du nybilgaranti så blir den ivaretatt hos os. Snakk med en av våre lokale servicemedarbeidere i dag. Du kan alltid stole på at vi får jobben gjort til oppsatt tidspunkt og vi kan også gi et uforpliktende tilbud på utbedring av eventuelle feil eller mangler.
+                            På Fixbil får du samme service, reparasjoner og garanti som på et merkeverksted. Du kan alltid stole på at vi får jobben gjort til oppsatt tidspunkt og vi kan også gi et uforpliktende tilbud på utbedring av eventuelle feil eller mangler.
                         </SectionText300>
                         <Flex justify='space-between' flexWrap={{ base: 'wrap', lg: 'nowrap' }} gap={5} my={8}>
                             <CounterTitle number='30+' normalText='Års' boldText='Drift'></CounterTitle>

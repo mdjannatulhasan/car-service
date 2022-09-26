@@ -15,7 +15,7 @@ const FinancialFixbil = ({ pb, pt }) => {
                             gjennom Fixbil finansiering
                             allerede i dag!</SectionTitle>
                         <Text fontSize={22} color='white' maxW='430px' mt={5} mb={14} fontWeight={300}>Del opp faktura i 3, 6, 9 eller 12 måneder.
-                            Så svare med en gang!</Text>
+                            Få svar med en gang</Text>
                         <PrimaryButton bg='btn.secondary' url='https://apponline.resurs.com/form/no8350'>Søk om finansiering</PrimaryButton>
                     </GridItem>
                     <GridItem position='relative'>
@@ -23,7 +23,7 @@ const FinancialFixbil = ({ pb, pt }) => {
                         <Box bg='white' p={{ base: 3, lg: 4 }} position='absolute' top='50%' boxShadow='0px 10px 12px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)' borderRadius={10} maxW={{ base: '250px', lg: '260px' }} left={{ lg: '-60px' }}>
                             <VStack spacing={2} alignItems='flex-start'>
                                 <CheckIconBullet fontSizeSm={14} fontSize={16} text='Utsette uten gebyr' />
-                                <CheckIconBullet fontSizeSm={14} fontSize={16} text='Betal tilbake på en gang eller del opp faktura' />
+                                <CheckIconBullet fontSizeSm={14} fontSize={16} text='Betal tilbake alt på en gang eller del opp faktura' />
                                 <CheckIconBullet fontSizeSm={14} fontSize={16} text='Del opp uten renter' />
                                 <CheckIconBullet fontSizeSm={14} fontSize={16} text='Få svar umiddelbart' />
                             </VStack>

@@ -69,7 +69,7 @@ export default function Home({ services, workshops }) {
                     </Grid>
                 </Container>
             </Box>
-            <AllServices services={services} path={'../'} imgWithBg={true} title='Alle vare tjenester' />
+            <AllServices services={services} path={'../'} imgWithBg={true} title='Alle våre tjenester' />
             <FrontendFooter services={services} workshops={workshops} />
         </>
     )
