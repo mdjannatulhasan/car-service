@@ -23,6 +23,8 @@ import { getTestimonials } from '../hooks/useTestimonials'
 import { getFeaturedServices } from '../hooks/useFeaturedServices'
 import HeroForm2 from '../components/molecules/common/HeroForm2'
 import SectionTitle from '../components/atoms/SectionTitle'
+import { HeroFormMultistep } from '../sections/Common/HeroFormMultistep'
+import HeroFormNew from '../sections/Common/HeroFormNew'
 
 export default function Home({ services, workshops, testimonials, featuredServices }) {
     return (
@@ -51,7 +53,7 @@ export default function Home({ services, workshops, testimonials, featuredServic
                             <Flex bg='white' px={6} pt={5} pb={8} justify='center' color='#000000' borderRadius={4} boxShadow='0px 4px 8px rgba(0, 0, 0, 0.08)' flexDirection='column' maxW='800px' width='100%'>
                                 <SectionTitle mb={2}>Bestill Time</SectionTitle>
                                 <TextBlock pt='0'>Alle garantier blir ivaretatt</TextBlock>
-                                <HeroForm2 />
+                                <HeroFormNew services={services} />
                             </Flex>
                         </Flex>
                     </Box>
