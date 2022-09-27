@@ -37,6 +37,13 @@ const ContactForm = () => {
                         type: "textarea",
                         placeholder: "Skriv inn din melding her",
                     },
+                    checkbox: {
+                        colSpan: 2,
+                        value: false,
+                        label: "Jeg godkjenner <a href='/personvern'>personvern & vilkårene</a> for å bestille time.",
+                        type: "checkbox",
+                        validate: yup.boolean().oneOf([true], 'Must Agree the reg is correct'),
+                    },
                 }}
                 button={{
                     text: "Send",

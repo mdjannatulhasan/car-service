@@ -14,6 +14,7 @@ import {
     HStack,
     Image,
     Input,
+    Link,
     Radio,
     RadioGroup,
     Select,
@@ -259,7 +260,7 @@ export const PristilbudForm = ({
                             placeholder={"Ønsket avdeling"}
                             {...formik.getFieldProps("agreedTOC")}
                             name='agreedTOC'
-                        >I agree to the privacy terms and conditions for booking an appointment. <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
+                        >I agree to the <Link href="/personvern">privacy terms and conditions</Link> for booking an appointment. <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
                             <Box as='span' color='red'>{formik.errors.agreedTOC}</Box>
                         ) : null}</Checkbox>
 

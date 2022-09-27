@@ -16,7 +16,7 @@ const HeroForm2 = () => {
             fields={{
                 date: {
                     colSpan: 1,
-                    placeholder: "Valg dato",
+                    placeholder: "Velg dato",
                     type: "text",
                     validate: yup.string().required('*obligatorisk'),
                 },
@@ -41,7 +41,7 @@ const HeroForm2 = () => {
                 checkbox: {
                     colSpan: 2,
                     value: false,
-                    label: "Jeg godkjenner personvern & vilkårene for å bestille time.",
+                    label: "Jeg godkjenner <a href='/personvern'>personvern & vilkårene</a> for å bestille time.",
                     type: "checkbox",
                     validate: yup.boolean().oneOf([true], 'Must Agree the reg is correct'),
                 },

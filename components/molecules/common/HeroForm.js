@@ -15,7 +15,7 @@ const HeroForm = () => {
             fields={{
                 date: {
                     colSpan: 1,
-                    placeholder: "Valg dato",
+                    placeholder: "Velg dato",
                     type: "text",
                     validate: yup.string().required('*obligatorisk'),
                 },

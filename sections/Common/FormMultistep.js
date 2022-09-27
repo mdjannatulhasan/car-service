@@ -14,6 +14,7 @@ import {
     HStack,
     Image,
     Input,
+    Link,
     Radio,
     RadioGroup,
     Select,
@@ -58,6 +59,7 @@ export const FormMultistep = ({
         email: "",
         telefon: "",
         date: "",
+        agreedTOC: false,
     },
         validationRules = {
             licensePlate: yup.string().required("*obligatorisk"),
@@ -65,6 +67,7 @@ export const FormMultistep = ({
             workshop: yup.string().required("*velg en avdeling"),
             telefon: yup.string().required("*obligatorisk"),
             dato: yup.date().required("*obligatorisk"),
+            agreedTOC: yup.boolean().oneOf([true], 'Must Accept Terms and Conditions'),
         };
 
     // chakra for handling radio
@@ -316,6 +319,20 @@ export const FormMultistep = ({
                         {formik.errors.dato && formik.touched.dato ? (
                             <Text color='red'>{formik.errors.dato}</Text>
                         ) : null}
+                    </FormControl>
+                </GridItem>
+                <GridItem colSpan={{ lg: 2 }}>
+                    <FormControl>
+                        <Checkbox
+                            colorScheme='green'
+                            type={"checkbox"}
+                            placeholder={"Ønsket avdeling"}
+                            {...formik.getFieldProps("agreedTOC")}
+                            name='agreedTOC'
+                        >Jeg godkjenner <Link href='/personvern'>personvern & vilkårene</Link> for å bestille time. <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
+                            <Box as='span' color='red'>{formik.errors.agreedTOC}</Box>
+                        ) : null}</Checkbox>
+
                     </FormControl>
                 </GridItem>
             </Grid>

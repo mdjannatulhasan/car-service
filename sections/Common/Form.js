@@ -16,6 +16,7 @@ import {
     RadioGroup,
     Spinner,
     Stack,
+    Text,
     Textarea,
     useToast,
 } from "@chakra-ui/react";
@@ -152,12 +153,11 @@ export const Form = ({
                                         color={color || "sectionText.500"}
                                         colorScheme='green'
                                         type={"checkbox"}
-                                        placeholder={"Ønsket avdeling"}
                                         {...formik.getFieldProps("agreedTOC")}
                                         name={field?.name}
                                         w='full'
                                     >
-                                        {field?.label} <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
+                                        <Box as='span' dangerouslySetInnerHTML={{ __html: field?.label }}></Box><Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
                                             <Box as='span' color='red'>{formik.errors[key]}</Box>
                                         ) : null}
                                     </Checkbox>
