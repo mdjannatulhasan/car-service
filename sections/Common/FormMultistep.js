@@ -66,7 +66,7 @@ export const FormMultistep = ({
             email: yup.string().email().required("*obligatorisk"),
             workshop: yup.string().required("*velg en avdeling"),
             telefon: yup.string().required("*obligatorisk"),
-            dato: yup.date().required("*obligatorisk"),
+            // dato: yup.date().required("*obligatorisk"),
             agreedTOC: yup.boolean().oneOf([true], 'Must Accept Terms and Conditions'),
         };
 

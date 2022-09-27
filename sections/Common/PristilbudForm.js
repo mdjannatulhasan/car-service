@@ -84,7 +84,6 @@ export const PristilbudForm = ({
         reader.onload = () => {
             if (reader.readyState === 2) {
                 setImg(reader.result);
-                console.log(img);
             }
         }
         reader.readAsDataURL(e.currentTarget.files[0]);

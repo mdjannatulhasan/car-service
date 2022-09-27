@@ -55,9 +55,35 @@ const handleBestillFormMail = async (transporter, body) => {
         telefon,
         date,
     } = body;
+    let workshopEmail = ''
+    if (workshop == 'fixbil-arna') {
+        workshopEmail = 'arna@fixbil.no'
+    } else if (workshop == 'fixbil-damsgaard-karosseri') {
+        workshopEmail = 'damsgaardkarosseri@fixbil.no'
+    } else if (workshop == 'fixbil-fana-bilverksted') {
+        workshopEmail = 'fana@fixbil.no'
+    } else if (workshop == 'fana-dekksenter') {
+        workshopEmail = 'fanadekk@fixbil.no'
+    } else if (workshop == 'fixbil-knarvik') {
+        workshopEmail = 'knarvik@fixbil.no'
+    } else if (workshop == 'fixbil-landas') {
+        workshopEmail = 'landaas@fixbil.no'
+    } else if (workshop == 'fixbil-mollendalsveien') {
+        workshopEmail = 'hartveit@fixbil.no'
+    } else if (workshop == 'fixbil-nesttun') {
+        workshopEmail = 'nesttun@fixbil.no'
+    } else if (workshop == 'fixbil-olsvik') {
+        workshopEmail = 'olsvik@fixbil.no'
+    } else if (workshop == 'fixbil-sotra') {
+        workshopEmail = 'sotra@fixbil.no'
+    } else if (workshop == 'fana-dekksenter') {
+        workshopEmail = 'fanadekk@fixbil.no'
+    } else if (workshop == 'fixbil-asane') {
+        workshopEmail = 'asane@fixbil.no'
+    }
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
-        to: process.env.TO_EMAIL,
+        to: [process.env.TO_EMAIL, workshopEmail],
         subject: `${fullName}`,
         text: `
 Name: ${fullName}
@@ -88,9 +114,35 @@ const handlePristilbudFormMail = async (transporter, body) => {
         fileUploaded,
         imgbase64
     } = body;
+    let workshopEmail = ''
+    if (workshop == 'fixbil-arna') {
+        workshopEmail = 'arna@fixbil.no'
+    } else if (workshop == 'fixbil-damsgaard-karosseri') {
+        workshopEmail = 'damsgaardkarosseri@fixbil.no'
+    } else if (workshop == 'fixbil-fana-bilverksted') {
+        workshopEmail = 'fana@fixbil.no'
+    } else if (workshop == 'fana-dekksenter') {
+        workshopEmail = 'fanadekk@fixbil.no'
+    } else if (workshop == 'fixbil-knarvik') {
+        workshopEmail = 'knarvik@fixbil.no'
+    } else if (workshop == 'fixbil-landas') {
+        workshopEmail = 'landaas@fixbil.no'
+    } else if (workshop == 'fixbil-mollendalsveien') {
+        workshopEmail = 'hartveit@fixbil.no'
+    } else if (workshop == 'fixbil-nesttun') {
+        workshopEmail = 'nesttun@fixbil.no'
+    } else if (workshop == 'fixbil-olsvik') {
+        workshopEmail = 'olsvik@fixbil.no'
+    } else if (workshop == 'fixbil-sotra') {
+        workshopEmail = 'sotra@fixbil.no'
+    } else if (workshop == 'fana-dekksenter') {
+        workshopEmail = 'fanadekk@fixbil.no'
+    } else if (workshop == 'fixbil-asane') {
+        workshopEmail = 'asane@fixbil.no'
+    }
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
-        to: process.env.TO_EMAIL,
+        to: [process.env.TO_EMAIL, workshopEmail],
         subject: `${fullName}`,
         text: `
 Name: ${fullName}
