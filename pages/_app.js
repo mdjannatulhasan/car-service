@@ -1,4 +1,4 @@
-import { ChakraProvider, extendTheme } from '@chakra-ui/react'
+import { ChakraProvider, extendTheme, Link } from '@chakra-ui/react'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import '../styles/globals.css'
 import 'swiper/css';
@@ -6,6 +6,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import Head from 'next/head';
+import CookieConsent from 'react-cookie-consent';
 function MyApp({ Component, pageProps }) {
 
     const colors = {
@@ -60,6 +61,16 @@ function MyApp({ Component, pageProps }) {
             <ChakraProvider theme={theme}>
                 <Component {...pageProps} />
             </ChakraProvider>
+            <CookieConsent
+                location="bottom"
+                buttonText="Ok"
+                cookieName="myAwesomeCookieName2"
+                style={{ background: "#000000" }}
+                buttonStyle={{ color: "#ffffff", fontSize: "13px", backgroundColor: "#FE9454", borderRadius: '2px' }}
+                expires={150}
+            >
+                Vi bruker cookies og andre tilsvarende tekniske løsninger for å forbedre din opplevelse av vårt nettsted, analysere bruksmønstre og levere relevante annonser. <Link href='/personvern' color='#FE9454' ml={7}>Les Mer</Link>
+            </CookieConsent>
         </QueryClientProvider>
     )
 }
