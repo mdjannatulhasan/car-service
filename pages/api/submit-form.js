@@ -85,6 +85,8 @@ const handlePristilbudFormMail = async (transporter, body) => {
         telefon,
         agreedRegCorrect,
         agreedTOC,
+        fileUploaded,
+        imgbase64
     } = body;
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
@@ -102,6 +104,11 @@ Agreed with TOC: ${agreedTOC}
 Message:
 ${message}
 `,
+        attachments: [
+            {
+                path: imgbase64
+            }
+        ]
     });
 };
 

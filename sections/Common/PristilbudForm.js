@@ -37,7 +37,7 @@ import React, { useState } from "react";
 import * as yup from "yup";
 import axios from "axios";
 
-import ContactForm from "./../../components/molecules/verksteder/ContactForm";
+import uploadIcon from "./../../images/upload.svg";
 
 /**
  * Exported Component
@@ -61,6 +61,7 @@ export const PristilbudForm = ({
         telefon: "",
         agreedRegCorrect: false,
         agreedTOC: false,
+        fileUploaded: null
     },
         validationRules = {
             licensePlate: yup.string().required("*obligatorisk"),
@@ -74,13 +75,25 @@ export const PristilbudForm = ({
 
     // chakra for handling radio
     const [value, setValue] = useState("1");
+    const [img, setImg] = useState();
 
     // formik for handling forms
     const [isLoading, setIsLoading] = useState(false);
+    const fileUpload = (e) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            if (reader.readyState === 2) {
+                setImg(reader.result);
+                console.log(img);
+            }
+        }
+        reader.readAsDataURL(e.currentTarget.files[0]);
+    }
     const formik = useFormik({
         initialValues,
         validationSchema: yup.object().shape(validationRules),
         onSubmit: async (data) => {
+            data.imgbase64 = img;
             setIsLoading(true);
             try {
                 await axios({
@@ -182,6 +195,36 @@ export const PristilbudForm = ({
                         ) : null}
                     </FormControl>
                 </GridItem>
+                <GridItem colSpan={{ lg: 2 }}>
+                    <FormLabel for='fileUpload' border='1px dashed rgba(0, 0, 0, 0.25)' p={3} rounded={'8px'}>
+                        <Flex gap={5}>
+                            <Image src={uploadIcon.src} alt='Upload Icon'></Image>
+                            <Box>
+                                <Text fontSize={14}>Last opp bilde eller filer</Text>
+                                <Text fontSize={15} color='rgba(0, 0, 0, 0.4)' fontWeight={300} mt={1}>JPG, PNG or PDF, filer ikke mer enn 10MB</Text>
+                            </Box>
+                        </Flex>
+                    </FormLabel>
+                    <Input
+                        display='none'
+                        id='fileUpload'
+                        type={'file'}
+                        placeholder={"File"}
+                        _placeholder={{ color: "#cccccc" }}
+                        {...formik.getFieldProps("fileUploaded")}
+                        name='fileUploaded'
+                        onChange={(e) => {
+                            formik.setFieldValue("fileUploaded", fileUpload(e));
+                        }}
+                        value={undefined}
+                        border='0px solid'
+                        px={0}
+                        py={1}
+                    />
+                    {formik.errors.fileUploaded && formik.touched.fileUploaded ? (
+                        <Text color='red'>{formik.errors.fileUploaded}</Text>
+                    ) : null}
+                </GridItem>
             </Grid>
             <Grid
                 display={step === 2 ? "grid" : "none"}
@@ -246,7 +289,7 @@ export const PristilbudForm = ({
                             placeholder={"Ønsket avdeling"}
                             {...formik.getFieldProps("agreedRegCorrect")}
                             name='agreedRegCorrect'
-                        >I confirm that the registration number is correct. <Box as='span' color='red'>*</Box> {formik.errors.agreedRegCorrect && formik.touched.agreedRegCorrect ? (
+                        >Jeg bekrefter at skiltnummer er riktig. <Box as='span' color='red'>*</Box> {formik.errors.agreedRegCorrect && formik.touched.agreedRegCorrect ? (
                             <Box as='span' color='red'>{formik.errors.agreedRegCorrect}</Box>
                         ) : null}</Checkbox>
 
@@ -260,7 +303,7 @@ export const PristilbudForm = ({
                             placeholder={"Ønsket avdeling"}
                             {...formik.getFieldProps("agreedTOC")}
                             name='agreedTOC'
-                        >I agree to the <Link href="/personvern">privacy terms and conditions</Link> for booking an appointment. <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
+                        >Jeg godkjenner <Link href="/personvern">personvern</Link> og vilkårene. <Box as='span' color='red'>*</Box> {formik.errors.agreedTOC && formik.touched.agreedTOC ? (
                             <Box as='span' color='red'>{formik.errors.agreedTOC}</Box>
                         ) : null}</Checkbox>
 
