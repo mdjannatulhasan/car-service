@@ -83,7 +83,7 @@ export const HeroFormMultistep = ({
             try {
                 await axios({
                     method: "POST",
-                    url: "/api/submit-form?type=bestill",
+                    url: "/api/submit-form?type=heroBestill",
                     data,
                 });
                 toast({
@@ -206,8 +206,8 @@ export const HeroFormMultistep = ({
                             color="sectionText.500"
                             templateColumns={{
                                 base: `repeat(${1}, 1fr)`,
-                                sm: `repeat(${1}, 1fr)`,
-                                md: `repeat(${2}, 1fr)`,
+                                sm: `repeat(${2}, 1fr)`,
+                                md: `repeat(${3}, 1fr)`,
                                 lg: `repeat(${4}, 1fr)`,
                             }}
                             gap={2}
@@ -248,7 +248,7 @@ export const HeroFormMultistep = ({
                                             <Text
                                                 fontSize={{ base: 13, lg: 14 }}
                                                 color="#262125"
-                                                fontWeight={500}
+                                                fontWeight={400}
                                             >
                                                 {service?.name}
                                             </Text>
@@ -274,8 +274,8 @@ export const HeroFormMultistep = ({
                     </FormControl>
                 </GridItem>
             </Grid>
-            <Flex justify="space-between" gap={8} mt={8}>
-                <Flex justify="center" flexGrow={1}>
+            <Flex justify="center" mt={8}>
+                <Flex justify="center">
                     {step > 1 && (
                         <Button
                             textAlign="center"
@@ -292,7 +292,7 @@ export const HeroFormMultistep = ({
                             Forrige
                         </Button>
                     )}
-                    {step !== 3 && (
+                    {step !== 2 && (
                         <Button
                             textAlign="center"
                             bg={"brand.btn"}
@@ -308,7 +308,7 @@ export const HeroFormMultistep = ({
                         </Button>
                     )}
                 </Flex>
-                {step == 3 && (
+                {step == 2 && (
                     <Box textAlign="center">
                         <Button
                             type="submit"

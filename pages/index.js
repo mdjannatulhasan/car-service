@@ -75,7 +75,6 @@ export async function getServerSideProps(context) {
     const featuredServices = await getFeaturedServices();
     const workshops = await getWorkshops();
     const testimonials = await getTestimonials();
-    console.log(featuredServices)
     return {
         props: { services, workshops, testimonials, featuredServices },
     }
