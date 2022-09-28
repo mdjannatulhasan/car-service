@@ -8,7 +8,7 @@ import { getWorkshops } from '../../hooks/useWorkshops';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';
 import herobg from './.././../images/hero.png'
-import fb from './.././../images/fb.svg'
+import fb from './.././../images/fb.png'
 
 const index = ({ services, workshops }) => {
     const thisWorkshop = {
