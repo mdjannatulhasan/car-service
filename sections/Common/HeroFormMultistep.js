@@ -283,7 +283,7 @@ export const HeroFormMultistep = ({
                             _hover={{ bg: "transparent", color: "brand.btn" }}
                             border="1px solid"
                             borderColor="brand.btn"
-                        >Nestes
+                        >Bestill time
                         </Button>
                     )}
                 </Flex>
