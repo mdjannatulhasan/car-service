@@ -18,6 +18,8 @@ import HeroForm from '../../components/molecules/common/HeroForm'
 import { getWorkshops } from '../../hooks/useWorkshops'
 import TextBlock from '../../components/atoms/TextBlock'
 import HeroForm2 from '../../components/molecules/common/HeroForm2'
+import { HeroFormMultistep } from '../../sections/Common/HeroFormMultistep'
+import HeroFormNew from '../../sections/Common/HeroFormNew'
 
 export default function Home({ services, workshops }) {
     const router = useRouter();
@@ -42,7 +44,7 @@ export default function Home({ services, workshops }) {
                             <Flex bg='white' px={6} pt={5} pb={8} justify='center' color='#000000' borderRadius={4} boxShadow='0px 4px 8px rgba(0, 0, 0, 0.08)' flexDirection='column' maxW='800px' width='100%'>
                                 <SectionTitle mb={2}>Bestill Time</SectionTitle>
                                 <TextBlock pt='0'>Alle garantier blir ivaretatt</TextBlock>
-                                <HeroForm2 />
+                                <HeroFormNew services={services} path='./../' />
                             </Flex>
                         </Flex>
                     </VStack>

@@ -183,16 +183,18 @@ ${message}
 
 // function for sending out emails from contact page
 const handleHeroFormMail = async (transporter, body) => {
-    const { date, skiltnummer, telefon, mail } = body;
+    const { date, licensePlate, telefon, email, services, message } = body;
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
         to: process.env.TO_EMAIL,
-        subject: `${skiltnummer}`,
+        subject: `${licensePlate}`,
         text: `
 Date: ${date}
-Skiltnummer: ${skiltnummer}
+Skiltnummer: ${licensePlate}
 Phone: ${telefon}
-Mail: ${mail}
+Mail: ${email}
+Services: ${services}
+Message: ${message}
     `,
     });
 };

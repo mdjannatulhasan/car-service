@@ -4,10 +4,8 @@ import React from 'react';
 import HeroTitle from '../../components/atoms/HeroTitle';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
 import SectionTitle from '../../components/atoms/SectionTitle';
-import TextPrimary from '../../components/atoms/TextPrimary';
-import SingleSlideAllService from '../../components/molecules/LandingPage/SingleSlideAllService';
 import SingleServiceListing from '../../components/molecules/ServicePage/SingleServiceListing';
-import useServices, { getServices } from '../../hooks/useServices';
+import { getServices } from '../../hooks/useServices';
 import { getWorkshops } from '../../hooks/useWorkshops';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';
@@ -33,7 +31,7 @@ const index = ({ services, workshops }) => {
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <>Alle våre tjenester</>
+                            Alle våre tjenester
                         </HeroTitle>
                     </VStack>
                 </Container>
@@ -41,7 +39,6 @@ const index = ({ services, workshops }) => {
             <Box as='section' py={16}>
                 <Container maxW='container.2xl'>
                     <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} gap={10} mt={9}>
-
                         {services?.map(service =>
                             <GridItem key={service?.id}>
                                 <Skeleton isLoaded={true}>
@@ -52,7 +49,8 @@ const index = ({ services, workshops }) => {
                                         url={`/tjenester/${service?.slug}`}
                                         path='../'
                                         desc={service?.shortDescription}
-                                    /></Skeleton>
+                                    />
+                                </Skeleton>
                             </GridItem>
                         )}
                     </Grid>

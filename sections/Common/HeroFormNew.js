@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { HeroFormMultistep } from './HeroFormMultistep';
 
-const HeroFormNew = ({ services }) => {
+const HeroFormNew = ({ services, path }) => {
     const [step, setStep] = useState(1);
     const increaseStep = () => {
         let newStep = step + 1;
@@ -12,7 +12,7 @@ const HeroFormNew = ({ services }) => {
         setStep(newStep);
     }
     return (
-        <HeroFormMultistep servicesData={services} increaseStep={increaseStep} decreaseStep={decreaseStep} step={step}></HeroFormMultistep>
+        <HeroFormMultistep servicesData={services} increaseStep={increaseStep} decreaseStep={decreaseStep} step={step} path={path}></HeroFormMultistep>
     );
 };
 

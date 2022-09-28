@@ -1,24 +1,7 @@
 /**
  * Import UI Components
  */
-import {
-    Box,
-    Button,
-    Checkbox,
-    Flex,
-    FormControl,
-    FormLabel,
-    Grid,
-    GridItem,
-    HStack,
-    Image,
-    Input,
-    Link,
-    Spinner,
-    Text,
-    Textarea,
-    useToast,
-} from "@chakra-ui/react";
+import { Box, Button, Checkbox, Flex, FormControl, FormLabel, Grid, GridItem, HStack, Image, Input, Link, Spinner, Text, Textarea, useToast } from "@chakra-ui/react";
 
 /**
  * Import Hooks
@@ -31,6 +14,7 @@ import React, { useState } from "react";
  */
 import * as yup from "yup";
 import axios from "axios";
+import { useRouter } from "next/router";
 
 /**
  * Exported Component
@@ -41,6 +25,7 @@ export const HeroFormMultistep = ({
     decreaseStep,
     step,
     workshopData,
+    path = ''
 }) => {
     const toast = useToast();
     const initialValues = {
@@ -57,7 +42,6 @@ export const HeroFormMultistep = ({
         validationRules = {
             licensePlate: yup.string().required("*obligatorisk"),
             email: yup.string().email().required("*obligatorisk"),
-            workshop: yup.string().required("*velg en avdeling"),
             telefon: yup.string().required("*obligatorisk"),
             // dato: yup.date().required("*obligatorisk"),
             agreedTOC: yup.boolean().oneOf([true], 'Must Accept Terms and Conditions'),
@@ -68,6 +52,7 @@ export const HeroFormMultistep = ({
 
     // formik for handling forms
     const [isLoading, setIsLoading] = useState(false);
+    const router = useRouter()
     const formik = useFormik({
         initialValues,
         validationSchema: yup.object().shape(validationRules),
@@ -233,7 +218,7 @@ export const HeroFormMultistep = ({
                                             width="100%"
                                         >
                                             <Flex borderRadius={100} width='25px' height='25px'>
-                                                <Image src={`${service?.imageIcon2}`} alt=''></Image>
+                                                <Image src={`${path}${service?.imageIcon2}`} alt=''></Image>
                                             </Flex>
                                             <Text
                                                 fontSize={{ base: 13, lg: 14 }}
@@ -259,6 +244,7 @@ export const HeroFormMultistep = ({
                             borderRadius={6}
                             bg={"inputBg"}
                             color={"color"}
+                            name='message'
                             {...formik.getFieldProps("message")}
                         />
                     </FormControl>
