@@ -4,6 +4,7 @@ import HeroTitle from '../components/atoms/HeroTitle'
 import TextBlock from '../components/atoms/TextBlock'
 import FrontendHeader from '../sections/Common/FrontendHeader'
 import herobg from './../images/hero.png'
+import newBg from './../images/wide.jpg'
 import FinancialFixbil from '../sections/Landing/FinancialFixbil'
 import FrontendFooter from '../sections/Common/FrontendFooter'
 import Testimonial from '../sections/Landing/Testimonial'
@@ -55,6 +56,11 @@ export default function Home({ services, workshops, testimonials, featuredServic
             <FeaturedServices featuredServices={featuredServices} />
             <FinancialFixbil />
             <BrandService />
+            {/* <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${newBg.src})`} bgSize='cover' my={12}>
+                <Container maxW='container.2xl' pt={{ base: 16, lg: 104 }}>
+                    <SectionTitle></SectionTitle>
+                </Container>
+            </Box> */}
             <NewAboutUs />
             <Testimonial testimonials={testimonials} />
             <FAQSection></FAQSection>
