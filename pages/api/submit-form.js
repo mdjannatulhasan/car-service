@@ -127,7 +127,7 @@ ${message}
                 <td>
                     <table>
                         <td>
-                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.2785b954.svg" alt="" width="20px"></a>
+                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
                         </td>
                         <td><a href="">Følg oss på facebook</a></td>
                     </table>

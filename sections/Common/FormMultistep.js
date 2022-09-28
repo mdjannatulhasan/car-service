@@ -98,7 +98,13 @@ export const FormMultistep = ({
             setIsLoading(false);
         },
     });
-
+    const steptwo = async () => {
+        await formik.setTouched({ ...formik.touched, ['licensePlate']: true });
+        console.log(formik.errors)
+        if (!formik.errors.licensePlate && formik.touched.licensePlate) {
+            increaseStep();
+        }
+    };
     return (
         <form onSubmit={formik.handleSubmit}>
             <Grid
@@ -355,7 +361,22 @@ export const FormMultistep = ({
                             Forrige
                         </Button>
                     )}
-                    {step !== 3 && (
+                    {step == 2 && (
+                        <Button
+                            textAlign="center"
+                            bg={"brand.btn"}
+                            color="white"
+                            borderRadius={8}
+                            size="lg"
+                            onClick={() => { steptwo(); }}
+                            _hover={{ bg: "transparent", color: "brand.btn" }}
+                            border="1px solid"
+                            borderColor="brand.btn"
+                        >
+                            Neste
+                        </Button>
+                    )}
+                    {step == 1 && (
                         <Button
                             textAlign="center"
                             bg={"brand.btn"}

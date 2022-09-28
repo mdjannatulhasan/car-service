@@ -109,6 +109,14 @@ export const PristilbudForm = ({
         },
     });
 
+    const steptwo = () => {
+        formik.setTouched({ ...formik.touched, ['licensePlate']: true, ['distance']: true, ['workshop']: true });
+        console.log(formik.errors)
+        if (!formik.errors.licensePlate && formik.touched.licensePlate && !formik.errors.distance && formik.touched.distance && !formik.errors.workshop && formik.touched.workshop) {
+            increaseStep();
+        }
+    };
+
     return (
         <form onSubmit={formik.handleSubmit}>
             <Grid
@@ -324,6 +332,7 @@ export const PristilbudForm = ({
                             Forrige
                         </Button>
                     )}
+
                     {step !== 2 && (
                         <Button
                             textAlign="center"
@@ -331,7 +340,7 @@ export const PristilbudForm = ({
                             color="white"
                             borderRadius={8}
                             size="lg"
-                            onClick={() => increaseStep()}
+                            onClick={() => { steptwo(); }}
                             _hover={{ bg: "transparent", color: "brand.btn" }}
                             border="1px solid"
                             borderColor="brand.btn"

@@ -43,7 +43,6 @@ export const HeroFormMultistep = ({
             licensePlate: yup.string().required("*obligatorisk"),
             email: yup.string().email().required("*obligatorisk"),
             telefon: yup.string().required("*obligatorisk"),
-            // dato: yup.date().required("*obligatorisk"),
             agreedTOC: yup.boolean().oneOf([true], 'Must Accept Terms and Conditions'),
         };
 
@@ -72,6 +71,12 @@ export const HeroFormMultistep = ({
             setIsLoading(false);
         },
     });
+    const stepOne = () => {
+        formik.setTouched({ ...formik.touched, ['licensePlate']: true, ['email']: true, ['telefon']: true, ['agreedTOC']: true });
+        if (!formik.errors.licensePlate && formik.touched.licensePlate) {
+            increaseStep();
+        }
+    };
 
     return (
         <form onSubmit={formik.handleSubmit}>
@@ -264,8 +269,7 @@ export const HeroFormMultistep = ({
                             border="1px solid"
                             borderColor="brand.btn"
                             mr={6}
-                        >
-                            Forrige
+                        >Forrige
                         </Button>
                     )}
                     {step !== 2 && (
@@ -275,12 +279,11 @@ export const HeroFormMultistep = ({
                             color="white"
                             borderRadius={8}
                             size="lg"
-                            onClick={() => increaseStep()}
+                            onClick={() => { stepOne(); }}
                             _hover={{ bg: "transparent", color: "brand.btn" }}
                             border="1px solid"
                             borderColor="brand.btn"
-                        >
-                            Neste
+                        >Nestes
                         </Button>
                     )}
                 </Flex>
