@@ -32,6 +32,7 @@ import React, { useState } from "react";
  */
 import * as yup from "yup";
 import axios from "axios";
+import { useRouter } from "next/router";
 
 /**
  * Exported Component
@@ -62,6 +63,7 @@ export const Form = ({
 
     // chakra for handling radio
     const [value, setValue] = useState("1");
+    const router = useRouter();
 
     // formik for handling forms
     const [isLoading, setIsLoading] = useState(false);
@@ -76,9 +78,9 @@ export const Form = ({
                     url: api,
                     data,
                 });
-                if (success.message)
-                    toast({ status: "success", title: success.message });
-                if (success.redirect) push(success.redirect);
+                if (success.redirect) {
+                    router.push(success.redirect)
+                };
             } catch (err) {
                 const errorMessage = err.response?.data?.message || err.message;
                 toast({ status: "error", title: errorMessage });

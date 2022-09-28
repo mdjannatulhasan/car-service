@@ -36,8 +36,7 @@ import React, { useState } from "react";
  */
 import * as yup from "yup";
 import axios from "axios";
-
-import ContactForm from "./../../components/molecules/verksteder/ContactForm";
+import { useRouter } from "next/router";
 
 /**
  * Exported Component
@@ -72,7 +71,7 @@ export const FormMultistep = ({
 
     // chakra for handling radio
     const [value, setValue] = useState("1");
-
+    const router = useRouter();
     // formik for handling forms
     const [isLoading, setIsLoading] = useState(false);
     const formik = useFormik({
@@ -86,10 +85,12 @@ export const FormMultistep = ({
                     url: "/api/submit-form?type=bestill",
                     data,
                 });
-                toast({
-                    status: "success",
-                    title: "Success! Thank you for contacting us.",
-                });
+                // toast({
+                //     status: "success",
+                //     title: "Success! Thank you for contacting us.",
+                // });
+                router.push("/takk-for-bestilling")
+
             } catch (err) {
                 const errorMessage = err.response?.data?.message || err.message;
                 toast({ status: "error", title: errorMessage });

@@ -14,6 +14,7 @@ const ContactForm = () => {
                 method="POST"
                 success={{
                     message: "Success! Thank you for contacting us.",
+                    redirect: '/pristilbud-sendt'
                 }}
                 fields={{
                     fullName: {

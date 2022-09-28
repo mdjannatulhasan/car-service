@@ -7,7 +7,6 @@ import {
     Checkbox,
     Flex,
     FormControl,
-    FormErrorMessage,
     FormLabel,
     Grid,
     GridItem,
@@ -15,11 +14,7 @@ import {
     Image,
     Input,
     Link,
-    Radio,
-    RadioGroup,
-    Select,
     Spinner,
-    Stack,
     Text,
     Textarea,
     useToast,
@@ -36,8 +31,6 @@ import React, { useState } from "react";
  */
 import * as yup from "yup";
 import axios from "axios";
-
-import ContactForm from "../../components/molecules/verksteder/ContactForm";
 
 /**
  * Exported Component
@@ -86,10 +79,7 @@ export const HeroFormMultistep = ({
                     url: "/api/submit-form?type=heroBestill",
                     data,
                 });
-                toast({
-                    status: "success",
-                    title: "Success! Thank you for contacting us.",
-                });
+                router.push("/takk-for-bestilling")
             } catch (err) {
                 const errorMessage = err.response?.data?.message || err.message;
                 toast({ status: "error", title: errorMessage });

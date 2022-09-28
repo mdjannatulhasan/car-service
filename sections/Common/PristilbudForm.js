@@ -100,10 +100,7 @@ export const PristilbudForm = ({
                     url: "/api/submit-form?type=pristilbud",
                     data,
                 });
-                toast({
-                    status: "success",
-                    title: "Success! Thank you for contacting us.",
-                });
+                router.push("/pristilbud-sendt")
             } catch (err) {
                 const errorMessage = err.response?.data?.message || err.message;
                 toast({ status: "error", title: errorMessage });
