@@ -201,6 +201,45 @@ ${message}
             }
         ]
     });
+    await transporter.sendMail({
+        from: "Fixbil Web <no-reply@fixbil.no>",
+        to: email,
+        subject: `Fixbil.no - Takk for din bestilling`,
+        html: `
+        <table style="width:100%;">
+            <tr>
+                <td>
+                    Hei ${fullName},
+                </td>
+            </tr>
+            <tr>
+                <td style="padding-top:16px;">Takk for din bestilling.<br>
+                    Vi kontakter deg ganske snart for å bekrefte bestillingen din.</td>
+            </tr>
+            <tr>
+                <td style="padding-top:32px;">Med vennlig hilsen,</td>
+            </tr>
+            <tr>
+                <td>Team Fixbil</td>
+            </tr>
+            <tr>
+                <td>
+                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <td>
+                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
+                        </td>
+                        <td><a href="">Følg oss på facebook</a></td>
+                    </table>
+                </td>
+            </tr>
+        </table>
+`,
+    });
 };
 
 // function for sending out emails from contact page
@@ -217,6 +256,45 @@ Phone: ${telefon}
 Message:
 ${message}
     `,
+    });
+    await transporter.sendMail({
+        from: "Fixbil Web <no-reply@fixbil.no>",
+        to: email,
+        subject: `Fixbil.no - Takk for din bestilling`,
+        html: `
+        <table style="width:100%;">
+            <tr>
+                <td>
+                    Hei ${fullName},
+                </td>
+            </tr>
+            <tr>
+                <td style="padding-top:16px;">Takk for din bestilling.<br>
+                    Vi kontakter deg ganske snart for å bekrefte bestillingen din.</td>
+            </tr>
+            <tr>
+                <td style="padding-top:32px;">Med vennlig hilsen,</td>
+            </tr>
+            <tr>
+                <td>Team Fixbil</td>
+            </tr>
+            <tr>
+                <td>
+                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <td>
+                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
+                        </td>
+                        <td><a href="">Følg oss på facebook</a></td>
+                    </table>
+                </td>
+            </tr>
+        </table>
+`,
     });
 };
 
@@ -235,6 +313,45 @@ Mail: ${email}
 Services: ${services}
 Message: ${message}
     `,
+    });
+    await transporter.sendMail({
+        from: "Fixbil Web <no-reply@fixbil.no>",
+        to: email,
+        subject: `Fixbil.no - Takk for din bestilling`,
+        html: `
+        <table style="width:100%;">
+            <tr>
+                <td>
+                    Hei,
+                </td>
+            </tr>
+            <tr>
+                <td style="padding-top:16px;">Takk for din bestilling.<br>
+                    Vi kontakter deg ganske snart for å bekrefte bestillingen din.</td>
+            </tr>
+            <tr>
+                <td style="padding-top:32px;">Med vennlig hilsen,</td>
+            </tr>
+            <tr>
+                <td>Team Fixbil</td>
+            </tr>
+            <tr>
+                <td>
+                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <td>
+                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
+                        </td>
+                        <td><a href="">Følg oss på facebook</a></td>
+                    </table>
+                </td>
+            </tr>
+        </table>
+`,
     });
 };
 
