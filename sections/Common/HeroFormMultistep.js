@@ -181,6 +181,7 @@ export const HeroFormMultistep = ({
                 className='serviceCheckbox'
             >
                 <GridItem colSpan={2}>
+                    <FormLabel color={"sectionText.500"}>Velg Service</FormLabel>
                     <FormControl>
                         <Grid
                             color="sectionText.500"
@@ -195,6 +196,7 @@ export const HeroFormMultistep = ({
                         >
                             {servicesData?.map((service) => (
                                 <GridItem key={service?.id}>
+
                                     <Checkbox
                                         value={service?.name}
                                         height="100%"
