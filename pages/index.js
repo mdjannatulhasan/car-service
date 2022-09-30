@@ -1,4 +1,4 @@
-import { Box, Container, Flex } from '@chakra-ui/react'
+import { Box, Container, Flex, Text } from '@chakra-ui/react'
 import Head from 'next/head'
 import HeroTitle from '../components/atoms/HeroTitle'
 import TextBlock from '../components/atoms/TextBlock'
@@ -19,6 +19,8 @@ import { getTestimonials } from '../hooks/useTestimonials'
 import { getFeaturedServices } from '../hooks/useFeaturedServices'
 import SectionTitle from '../components/atoms/SectionTitle'
 import HeroFormNew from '../sections/Common/HeroFormNew'
+import PrimaryButton from '../components/atoms/PrimaryButton'
+import TextPrimary from '../components/atoms/TextPrimary'
 
 export default function Home({ services, workshops, testimonials, featuredServices }) {
     return (
@@ -56,11 +58,14 @@ export default function Home({ services, workshops, testimonials, featuredServic
             <FeaturedServices featuredServices={featuredServices} />
             <FinancialFixbil />
             <BrandService />
-            {/* <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${newBg.src})`} bgSize='cover' my={12}>
-                <Container maxW='container.2xl' pt={{ base: 16, lg: 104 }}>
-                    <SectionTitle></SectionTitle>
+            <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${newBg.src})`} bgSize='cover' my={12}>
+                <Container maxW='container.2xl' py={{ base: 16, lg: 104 }} color='white' textAlign='center'>
+                    <SectionTitle><TextPrimary>Alt du må vite om dekkskiftet</TextPrimary></SectionTitle>
+                    <Text maxW='600px' mx='auto' mt={5} mb={7} fontSize={{ lg: 18 }}>Det er ikke alltid like enkelt å vite når du må skifte dekk. Følger du ikke med kan det fort bli farlig og dyrt. Her er en kjapp oversikt over når og hvorfor du må skifte dekk i Norge.
+                    </Text>
+                    <PrimaryButton>Les mer</PrimaryButton>
                 </Container>
-            </Box> */}
+            </Box>
             <NewAboutUs />
             <Testimonial testimonials={testimonials} />
             <FAQSection></FAQSection>
