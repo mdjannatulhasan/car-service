@@ -19,7 +19,7 @@ const FrontendHeader = ({ services }) => {
                 <Container maxW='container.2xl' position='relative' zIndex={100} bg='white'>
                     <FloatingButton />
                     <Flex justify='space-between' py={2} align='center'>
-                        <Button name='' bg='transparent' _hover='transparent' onClick={menuOpen} px={0} minW='100px' justifyContent={{ base: 'right', lg: 'left' }} order={{ base: 3, lg: 1 }}><Box as='span' display={{ base: 'none', lg: 'block' }}>{!open && <MenuAlt1Icon width={26} />}</Box> <Box as='span' display={{ base: 'block', lg: 'none' }}>{!open && <MenuAlt3Icon width={26} />}</Box> {open && <XIcon width={20} />}</Button>
+                        <Button name='Menu Button' bg='transparent' _hover='transparent' onClick={menuOpen} px={0} minW='100px' justifyContent={{ base: 'right', lg: 'left' }} order={{ base: 3, lg: 1 }}><Box as='span' display={{ base: 'none', lg: 'block' }}>{!open && <MenuAlt1Icon width={26} />}</Box> <Box as='span' display={{ base: 'block', lg: 'none' }}>{!open && <MenuAlt3Icon width={26} />}</Box> {open && <XIcon width={20} />}</Button>
                         <Link href='/' order={{ base: 1, lg: 2 }}><Image alt='' height='40px' src={fixbilLogo?.src}></Image></Link>
                         {/* <Box display={{ base: 'none', lg: 'block' }} visibility={open && 'hidden'}><PrimaryButton>Bestill Time</PrimaryButton></Box> */}
                         <Box order={{ base: 3, lg: 4 }} display={{ base: 'none', lg: 'block' }}><PrimaryButton url='/bestill-time'>Bestill Time</PrimaryButton></Box>
