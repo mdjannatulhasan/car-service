@@ -63,7 +63,7 @@ export default function Home({ services, workshops, testimonials, featuredServic
                     <SectionTitle><TextPrimary>Alt du må vite om dekkskiftet</TextPrimary></SectionTitle>
                     <Text maxW='600px' mx='auto' mt={5} mb={7} fontSize={{ lg: 18 }}>Det er ikke alltid like enkelt å vite når du må skifte dekk. Følger du ikke med kan det fort bli farlig og dyrt. Her er en kjapp oversikt over når og hvorfor du må skifte dekk i Norge.
                     </Text>
-                    <PrimaryButton>Les mer</PrimaryButton>
+                    <PrimaryButton url='/'>Les mer</PrimaryButton>
                 </Container>
             </Box>
             <NewAboutUs />
