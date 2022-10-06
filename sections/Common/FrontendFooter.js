@@ -9,6 +9,7 @@ import fixDark from './../../images/logo-dark.png'
 import automester from './../../images/logo-auto.png'
 import * as yup from 'yup'
 import { Form } from './Form';
+import { Image as NextImage } from 'next/image';
 
 export default function FrontendFooter({ services, workshops }) {
     return (
@@ -17,8 +18,8 @@ export default function FrontendFooter({ services, workshops }) {
                 <Grid templateColumns={{ lg: 'repeat(3, 1fr)' }} gap={10}>
                     <GridItem colSpan={{ md: '' }} order={{ base: 1 }}>
                         <HStack flexDir={{ base: 'column', lg: 'row' }} gap={3} align={{ base: 'flex-start', lg: 'center' }} justify={{ base: 'center', lg: 'flex-start' }}>
-                            <Image alt='' src={fixDark?.src} maxW='150px'></Image>
-                            <Image alt='' src={automester?.src} maxW='150px'></Image>
+                            <Image as={NextImage} alt='' src={fixDark?.src} maxW='150px'></Image>
+                            <Image as={NextImage} alt='' src={automester?.src} maxW='150px'></Image>
                         </HStack>
                         <Text color='#dbdbdb' my={7}>Fixbil tilbyr verkstedstjenester til konkurransedyktige priser. Våre bilverksteder i Bergen og omegn utfører reparasjoner og service på alle bilmerker. Om du fremdeles har nybilgaranti på bilen din, så blir den ivaretatt hos oss.</Text>
                         {/* <Form

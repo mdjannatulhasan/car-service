@@ -3,6 +3,7 @@ import React from 'react';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import loan from './../../images/loan.png'
+import { Image as NextImage } from 'next/image';
 const FormSection = ({ pt, pb }) => {
     return (
         <Box as='section' pt={pt || 16} pb={pb || 16}>
@@ -23,7 +24,7 @@ const FormSection = ({ pt, pb }) => {
                             <Box mt={9}><PrimaryButton>Send</PrimaryButton></Box>
                         </Box>
                         <Box>
-                            <Image src={loan.src} alt='Loan' height='370px'></Image>
+                            <Image as={NextImage} src={loan.src} alt='Loan' height='370px'></Image>
                         </Box>
                     </Flex>
                 </Box>

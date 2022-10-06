@@ -7,6 +7,8 @@ import IconWithTitle from '../../components/molecules/LandingPage/IconWithTitle'
 import car from './../../images/car.svg'
 import carImg from './../../images/carImage.png'
 import service from './../../images/Service History.svg'
+import { Image as NextImage } from 'next/image';
+
 const OrderService = () => {
     return (
         <Box as='section' bg='#F7F7F7' py={16}>
@@ -38,7 +40,7 @@ const OrderService = () => {
                         <Box textAlign='center'><PrimaryButton>Flere tjenester</PrimaryButton></Box>
                     </GridItem>
                     <Box position='absolute' left='50%' top={{ base: '520px', lg: '50%' }} transform={{ base: 'translateX(-50%)', lg: 'translate(-50%,-50%)' }}>
-                        <Image src={carImg.src} transform={{ base: 'rotate(90deg)', lg: 'rotate(0deg)' }} alt=''></Image>
+                        <Image as={NextImage} src={carImg.src} transform={{ base: 'rotate(90deg)', lg: 'rotate(0deg)' }} alt=''></Image>
                     </Box>
                 </Grid>
 

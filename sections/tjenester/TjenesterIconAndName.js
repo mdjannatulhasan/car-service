@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import TextBlock from '../../components/atoms/TextBlock';
 import useServices from '../../hooks/useServices';
+import { Image as NextImage } from 'next/image';
 
 const TjenesterIconAndName = ({ path }) => {
     const { data, isLoading } = useServices();
@@ -43,7 +44,7 @@ const TjenesterIconAndName = ({ path }) => {
                         {
                             data?.map(service =>
                                 <SwiperSlide key={service?.id}>
-                                    <Link href={`${service?.slug}`} _hover={{ color: 'brand.500' }}><Image src={`../${service?.imageIcon}`} alt=''></Image>
+                                    <Link href={`${service?.slug}`} _hover={{ color: 'brand.500' }}><Image as={NextImage} src={`../${service?.imageIcon}`} alt=''></Image>
                                         <Text>{service?.name}</Text></Link>
                                 </SwiperSlide>)
                         }

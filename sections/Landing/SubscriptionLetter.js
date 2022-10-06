@@ -5,6 +5,7 @@ import TextPrimary from '../../components/atoms/TextPrimary';
 import joinus from '../../images/joinus.png'
 import { Form } from '../Common/Form';
 import * as yup from 'yup'
+import { Image as NextImage } from 'next/image';
 
 const SubscriptionLetter = () => {
     return (
@@ -14,7 +15,7 @@ const SubscriptionLetter = () => {
                     <GridItem>
                         <SectionTitle>Join our <TextPrimary>customer club</TextPrimary></SectionTitle>
                         <Text mt={3} fontSize={18} fontWeight={300} pb={10}>We regularly give out gift vouchers, prizes and competitions</Text>
-                        <Image alt='' src={joinus?.src}></Image>
+                        <Image as={NextImage} alt='' src={joinus?.src}></Image>
                     </GridItem>
                     <GridItem pb={16}>
                         <Box boxShadow='0px 10px 12px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.05)' p={9}>

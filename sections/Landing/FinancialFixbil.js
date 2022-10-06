@@ -4,6 +4,7 @@ import CheckIconBullet from '../../components/atoms/CheckIconBullet';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
 import SectionTitle from '../../components/atoms/SectionTitle';
 import fixbilFinance from './../../images/financeFix-2.png'
+import { Image as NextImage } from 'next/image';
 
 const FinancialFixbil = ({ pb, pt }) => {
     return (
@@ -19,7 +20,7 @@ const FinancialFixbil = ({ pb, pt }) => {
                         <PrimaryButton bg='btn.secondary' url='https://apponline.resurs.com/form/no8350'>Søk om finansiering</PrimaryButton>
                     </GridItem>
                     <GridItem position='relative'>
-                        <Image display={{ lg: 'none' }} src={fixbilFinance.src} alt=''></Image>
+                        <Image as={NextImage} display={{ lg: 'none' }} src={fixbilFinance.src} alt=''></Image>
                         <Box bg='white' p={{ base: 3, lg: 4 }} position='absolute' top='50%' boxShadow='0px 10px 12px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)' borderRadius={10} maxW={{ base: '250px', lg: '260px' }} left={{ lg: '-60px' }}>
                             <VStack spacing={2} alignItems='flex-start'>
                                 <CheckIconBullet fontSizeSm={14} fontSize={16} text='Utsette uten gebyr' />

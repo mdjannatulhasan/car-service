@@ -7,6 +7,7 @@ import rect1 from './../../images/IMG-7114.jpg'
 import rect2 from './../../images/IMG-7118.jpg'
 import rect3 from './../../images/IMG-7122.jpg'
 import rect4 from './../../images/IMG-7126.jpg'
+import { Image as NextImage } from 'next/image';
 
 // #515056
 const AboutUsV = () => {
@@ -20,16 +21,16 @@ const AboutUsV = () => {
             </Container>
             <Grid templateColumns='repeat(4,1fr)'>
                 <GridItem>
-                    <Image alt='' src={rect1?.src} w='100%'></Image>
+                    <Image as={NextImage} alt='' src={rect1?.src} w='100%'></Image>
                 </GridItem>
                 <GridItem>
-                    <Image alt='' src={rect2?.src} w='100%'></Image>
+                    <Image as={NextImage} alt='' src={rect2?.src} w='100%'></Image>
                 </GridItem>
                 <GridItem>
-                    <Image alt='' src={rect3?.src} w='100%'></Image>
+                    <Image as={NextImage} alt='' src={rect3?.src} w='100%'></Image>
                 </GridItem>
                 <GridItem>
-                    <Image alt='' src={rect4?.src} w='100%'></Image>
+                    <Image as={NextImage} alt='' src={rect4?.src} w='100%'></Image>
                 </GridItem>
             </Grid>
         </Box>

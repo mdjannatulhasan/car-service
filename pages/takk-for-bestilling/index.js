@@ -9,6 +9,7 @@ import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';
 import herobg from './.././../images/hero.png'
 import fb from './.././../images/fb.png'
+import { Image as NextImage } from 'next/image';
 
 const index = ({ services, workshops }) => {
     const thisWorkshop = {
@@ -44,7 +45,7 @@ const index = ({ services, workshops }) => {
                         <Text fontSize='18px' color='#4B4B4B' mt={2}>Vi kontakter deg ganske snart for å bekrefte bestillingen din.</Text>
                         <Link href='/' mt={16}>
                             <Flex align='center' gap={3}>
-                                <Image src={fb.src} alt='' width='40px'></Image>
+                                <Image as={NextImage} src={fb.src} alt='' width='40px'></Image>
                                 <Text>Følg oss på facebook</Text>
                             </Flex>
                         </Link>

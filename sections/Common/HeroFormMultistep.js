@@ -8,7 +8,7 @@ import { Box, Button, Checkbox, Flex, FormControl, FormLabel, Grid, GridItem, HS
  */
 import { useFormik, Field } from "formik";
 import React, { useState } from "react";
-
+import { Image as NextImage } from 'next/image';
 /**
  * Import Utils
  */
@@ -225,7 +225,7 @@ export const HeroFormMultistep = ({
                                             width="100%"
                                         >
                                             <Flex borderRadius={100} width='25px' height='25px'>
-                                                <Image src={`${path}${service?.imageIcon2}`} alt=''></Image>
+                                                <Image as={NextImage} src={`${path}${service?.imageIcon2}`} alt=''></Image>
                                             </Flex>
                                             <Text
                                                 fontSize={{ base: 13, lg: 14 }}

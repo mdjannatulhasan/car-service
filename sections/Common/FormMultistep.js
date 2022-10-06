@@ -24,7 +24,7 @@ import {
     Textarea,
     useToast,
 } from "@chakra-ui/react";
-
+import { Image as NextImage } from 'next/image';
 /**
  * Import Hooks
  */
@@ -164,7 +164,7 @@ export const FormMultistep = ({
                                             width="100%"
                                         >
                                             <Flex bg='#ffffff' p={7} borderRadius={100} width='120px' height='120px' boxShadow='1px 4px 10px rgba(0, 0, 0, 0.15)'>
-                                                <Image src={`${service?.imageIcon2}`} alt=''></Image>
+                                                <Image as={NextImage} src={`${service?.imageIcon2}`} alt=''></Image>
                                             </Flex>
                                             <Text
                                                 fontSize={{ base: 18, lg: 18 }}

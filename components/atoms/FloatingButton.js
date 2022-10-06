@@ -1,5 +1,6 @@
 import { Box, Container, Flex, Image, Link, Menu, MenuButton, MenuItem, MenuList, Text } from '@chakra-ui/react';
 import { MenuAlt1Icon } from '@heroicons/react/solid';
+import { Image as NextImage } from 'next/image';
 import React, { useCallback, useEffect, useState } from 'react';
 import favicon from './../../images/favicon.svg'
 
@@ -22,7 +23,7 @@ const FloatingButton = () => {
             <Menu>
                 <MenuButton bg='#000000' className='menuBtn' borderRadius={100}>
                     <Flex boxShadow='0 0.0625rem 0.375rem rgb(0 0 0 / 16%)' p={2} align='center' borderRadius={100} border='3px solid #000000' _hover={{ borderColor: 'brand.btn' }}>
-                        <Image alt='favicon' src={favicon?.src} height='30px' />
+                        <Image as={NextImage} alt='favicon' src={favicon?.src} height='30px' />
                         <Box className={`floatingBtnTxt ${scrollY > 10 && 'hideTxt'}`}>
                             <Text px={3} color='#ffffff'>Menu</Text>
                         </Box>

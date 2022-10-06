@@ -1,5 +1,6 @@
 import { Box, Grid, GridItem, Heading, HStack, Image, Text } from '@chakra-ui/react';
 import React from 'react';
+import { Image as NextImage } from 'next/image';
 import NumberInputs from '../ServicePage/NumberInputs';
 
 const CartSingleItem = ({ img, alt, heading, value, min, max, description }) => {
@@ -9,7 +10,7 @@ const CartSingleItem = ({ img, alt, heading, value, min, max, description }) => 
             <GridItem colSpan={6}>
                 <HStack spacing={5}>
                     <Box bg='brand.200' maxW='130px'>
-                        <Image src={img} alt={alt}></Image>
+                        <Image as={NextImage} src={img} alt={alt}></Image>
                     </Box>
                     <Box>
                         <Heading fontSize={22}>{heading}</Heading>

@@ -24,7 +24,7 @@ import {
     Textarea,
     useToast,
 } from "@chakra-ui/react";
-
+import { Image as NextImage } from 'next/image';
 /**
  * Import Hooks
  */
@@ -202,7 +202,7 @@ export const PristilbudForm = ({
                 <GridItem colSpan={{ lg: 2 }}>
                     <FormLabel for='fileUpload' border='1px dashed rgba(0, 0, 0, 0.25)' p={3} rounded={'8px'}>
                         <Flex gap={5}>
-                            <Image src={uploadIcon.src} alt='Upload Icon'></Image>
+                            <Image as={NextImage} src={uploadIcon.src} alt='Upload Icon'></Image>
                             <Box>
                                 <Text fontSize={14}>Last opp bilde eller filer</Text>
                                 <Text fontSize={15} color='rgba(0, 0, 0, 0.4)' fontWeight={300} mt={1}>JPG, PNG or PDF, filer ikke mer enn 10MB</Text>
