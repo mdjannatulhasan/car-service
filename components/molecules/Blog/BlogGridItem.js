@@ -11,7 +11,7 @@ const BlogGridItem = ({ imageSrc, url, heading, body }) => {
             <Box p={5} textAlign='left'>
                 <Link _hover={{ textDecoration: 'none' }} href={url || '/'}><Text fontSize={20} fontWeight={600}>{heading}</Text></Link>
                 <Text my={4}>{body}....</Text>
-                <Link href={url || '/'} _hover={{ color: 'brand.400' }} textTransform='uppercase'><Flex align='center' gap={2}><Box bg='brand.400' p={1} color='#ffffff'><ChevronRightIcon width={16} /></Box> Read More</Flex></Link>
+                <Link href={url || '/'} _hover={{ color: 'brand.400' }} textTransform='uppercase'><Flex align='center' gap={2}><Box bg='brand.400' p={1} color='#ffffff'><ChevronRightIcon width={16} /></Box> Les mer</Flex></Link>
             </Box>
         </Box>
     );
