@@ -3,7 +3,7 @@ import React from 'react';
 
 const AllServiceSliderTitle = ({ children, fontWeight }) => {
     return (
-        <Heading fontSize={16} fontWeight={fontWeight || 500} wordBreak='break-all'>{children}</Heading>
+        <Heading as='h3' fontSize={16} fontWeight={fontWeight || 500} wordBreak='break-all'>{children}</Heading>
     );
 };
 
