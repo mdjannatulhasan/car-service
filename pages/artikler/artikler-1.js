@@ -15,6 +15,7 @@ import blog1 from './.././../images/Blog1.png'
 import BlogTitle from '../../components/atoms/BlogTitle';
 import BlogOrangeTitle from '../../components/atoms/BlogOrangeTitle';
 import BlogGridItem from '../../components/molecules/Blog/BlogGridItem';
+import ThreeBlogItems from '../../sections/Landing/ThreeBlogItems';
 
 
 const artikler1 = ({ services, workshops }) => {
@@ -59,11 +60,7 @@ const artikler1 = ({ services, workshops }) => {
                         <Text color='#4B4B4B' my={3}>Hos Fixbil skifter vi dekk til alle person- og varebiler. Mange Fixbil-verksteder tilbyr også dekkhotell, sikker lagring og vedlikehold av dekkene. Finn din nærmeste Fixbil og bestill dekkskift her.</Text>
                     </Box>
                     <Divider borderTop='1px solid #000000' mt={12} mb={10}></Divider>
-                    <Grid templateColumns={{ lg: 'repeat(3,1fr)' }} gap={8} pt={12}>
-                        <GridItem><BlogGridItem imageSrc={blog1} /></GridItem>
-                        <GridItem><BlogGridItem imageSrc={blog1} /></GridItem>
-                        <GridItem><BlogGridItem imageSrc={blog1} /></GridItem>
-                    </Grid>
+                    <ThreeBlogItems />
                 </Container>
             </Box>
 

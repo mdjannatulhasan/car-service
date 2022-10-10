@@ -23,6 +23,7 @@ import PrimaryButton from '../components/atoms/PrimaryButton'
 import TextPrimary from '../components/atoms/TextPrimary'
 import blogImg from './../images/blogg.png'
 import BlogGridItem from '../components/molecules/Blog/BlogGridItem'
+import ThreeBlogItems from '../sections/Landing/ThreeBlogItems'
 
 export default function Home({ services, workshops, testimonials, featuredServices }) {
     return (
@@ -74,11 +75,7 @@ export default function Home({ services, workshops, testimonials, featuredServic
             <Box as='section' pt={8}>
                 <Container maxW='container.2xl' pb={{ base: 16, lg: 104 }} textAlign='center'>
                     <SectionTitle>Artikler</SectionTitle>
-                    <Grid templateColumns={{ lg: 'repeat(3,1fr)' }} gap={8} pt={12}>
-                        <GridItem><BlogGridItem imageSrc={blogImg} /></GridItem>
-                        <GridItem><BlogGridItem imageSrc={blogImg} /></GridItem>
-                        <GridItem><BlogGridItem imageSrc={blogImg} /></GridItem>
-                    </Grid>
+                    <ThreeBlogItems />
                 </Container>
             </Box>
             <FrontendFooter services={services} workshops={workshops} />
