@@ -12,9 +12,7 @@ const FinancialFixbil = ({ pb, pt }) => {
             <Container maxW='container.2xl' background={`linear-gradient(180deg, #FF9355 0%, #FF9F4E 61.78%)`} pt={12} pl={8} borderRadius={8}>
                 <Grid templateColumns={{ lg: 'repeat(2,1fr)' }} background={{ lg: `url(${fixbilFinance.src})` }} backgroundRepeat={{ lg: 'no-repeat' }} backgroundSize={{ lg: 'contain' }} backgroundPosition={{ lg: 'bottom right' }}>
                     <GridItem pb={20}>
-                        <SectionTitle fontLg='42px' baseFont={32} color='white'>Søk om betalingsutsettelse
-                            gjennom Fixbil finansiering
-                            allerede i dag!</SectionTitle>
+                        <SectionTitle fontLg='42px' baseFont={32} color='white'>Gjennom Fixbil finansiering kan du utsette betalingen allerede idag</SectionTitle>
                         <Text fontSize={22} color='white' maxW='430px' mt={5} mb={14} fontWeight={300}>Del opp faktura i 3, 6, 9 eller 12 måneder.
                             Få svar med en gang</Text>
                         <PrimaryButton bg='btn.secondary' url='https://apponline.resurs.com/form/no8350'>Søk om finansiering</PrimaryButton>

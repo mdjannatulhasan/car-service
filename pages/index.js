@@ -29,7 +29,17 @@ export default function Home({ services, workshops, testimonials, featuredServic
     return (
         <>
             <Head>
-                <title>Fixbil</title>
+                <title>Fixbil - Foretrukket Bilverksted i Bergen, Sotra, Askøy</title>
+                <meta name="description" content="Fixbil, Foretrukket Bilverksted i Bergen, Sotra, Askøy &amp; Alver beholder du ny bilgaranti. Vi har også svært konkurransedyktige priser på alle tjenester."></meta>
+                <meta property="og:type" content="website" />
+                <meta property="og:title" content="Fixbil - Foretrukket Bilverksted i Bergen, Sotra, Askøy" />
+                <meta property="og:site_name" content="Fixbil"></meta>
+                <meta property="og:url" content="https://fixbil.no/"></meta>
+                <meta property="og:description" content="Fixbil, Foretrukket Bilverksted i Bergen, Sotra, Askøy &amp; Alver beholder du ny bilgaranti. Vi har også svært konkurransedyktige priser på alle tjenester."></meta>
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Fixbil - Foretrukket Bilverksted i Bergen, Sotra, Askøy" />
+                <meta name="twitter:description" content="Fixbil, Foretrukket Bilverksted i Bergen, Sotra, Askøy &amp; Alver beholder du ny bilgaranti. Vi har også svært konkurransedyktige priser på alle tjenester." />
+                <link rel="canonical" href="https://fixbil.no/"></link>
             </Head>
             <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12} mb='100px'>

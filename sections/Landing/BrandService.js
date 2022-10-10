@@ -17,7 +17,7 @@ const BrandService = () => {
                     </GridItem>
                     <GridItem colSpan={{ lg: 3 }}>
                         <SectionTitle color='#4B4B4B'>
-                            Service på alle bilmerker
+                            Vi tilbyr service på alle merker
                         </SectionTitle>
                         <SectionText300>
                             Fixbil gir deg valget mellom bilprodusentens originaldeler og identiske deler som minst har samme kvalitet til lavere pris. Dersom du fremdeles har gjeldende nybilgaranti, så vil denne ivaretas når Fixbil foretar service eller reparasjoner på din bil.

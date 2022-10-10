@@ -21,12 +21,23 @@ export default function Home({ services, workshops }) {
     const { serviceName } = router.query;
 
     let thisService = services?.filter(service => service.slug === serviceName);
-
+    console.log(thisService)
     return (
         <>
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
-                <title>Fixbil - {thisService[0]?.name}</title>
+                <title>{thisService[0]?.name} - Fixbil</title>
+                <link rel="canonical" href="https://fixbil.no/tjenester/aircondition/" />
+                <meta property="og:locale" content="nb_NO" />
+                <meta property="og:type" content="article" />
+                <meta property="og:title" content="Aircondition - Fixbil" />
+                <meta property="og:description" content={thisService.metaDesc} />
+                <meta property="og:url" content="https://fixbil.no/tjenester/aircondition/" />
+                <meta property="og:site_name" content="Fixbil" />
+                <meta property="og:updated_time" content="2021-09-16T11:24:20+02:00" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Aircondition - Fixbil" />
+                <meta name="twitter:description" content={thisService.metaDesc}></meta>
             </Head>
             <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>

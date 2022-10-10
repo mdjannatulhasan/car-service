@@ -1,4 +1,4 @@
-import { Box, Flex, Grid, GridItem, Image, Link, Text } from '@chakra-ui/react';
+import { Box, Flex, Grid, GridItem, Heading, Image, Link, Text } from '@chakra-ui/react';
 import { ArrowRightIcon } from '@heroicons/react/solid';
 import React from 'react';
 import { Image as NextImage } from 'next/image';
@@ -14,7 +14,7 @@ const SingleServiceListing = ({ imageIcon, title, imgBg, url, desc, path }) => {
                     </Flex>
                 </GridItem>
                 <GridItem textAlign={{ base: 'center', lg: 'left' }}>
-                    <Text fontSize='22px' fontWeight={500}>{title}</Text>
+                    <Heading as='h4' fontSize='22px' fontWeight={500}>{title}</Heading>
                     <Text fontSize='14px' fontWeight={300} mt={2} mb={4}>{desc}...</Text>
                     <Grid templateColumns='repeat(2,1fr)' gap={2} fontSize='13px' alignItems='center'>
                         <GridItem>

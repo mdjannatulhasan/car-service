@@ -25,6 +25,12 @@ const index = ({ services, workshops }) => {
         <>
             <Head>
                 <title>Fixbil - Tjenester</title>
+                <meta property="og:type" content="article" />
+                <meta property="og:title" content="Tjenester - Fixbil" />
+                <meta property="og:url" content="https://fixbil.no/tjenester/"></meta>
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Tjenester - Fixbil" />
+
             </Head>
             <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
