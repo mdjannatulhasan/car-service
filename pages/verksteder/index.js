@@ -33,7 +33,18 @@ export default function Home({ workshops, services }) {
         <>
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
-                <title>Fixbil - Verksteder</title>
+                <title>Verksteder - Fixbil</title>
+                <link rel="canonical" href={`https://fixbil.no/verksteder/`} />
+                <meta name="description" content="Verksteder i bergen med kvalitetsarbeid til fornuftige priser, se alle verksteder på fixbil.no. Bestill online eller ring oss i dag."></meta>
+                <meta property="og:locale" content="nb_NO" />
+                <meta property="og:type" content="article" />
+                <meta property="og:title" content={`Verksteder - Fixbil`} />
+                <meta property="og:description" content="Verksteder i bergen med kvalitetsarbeid til fornuftige priser, se alle verksteder på fixbil.no. Bestill online eller ring oss i dag." />
+                <meta property="og:url" content={`https://fixbil.no/verksteder/`} />
+                <meta property="og:site_name" content="Fixbil" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content={`Verksteder - Fixbil`} />
+                <meta name="twitter:description" content="Verksteder i bergen med kvalitetsarbeid til fornuftige priser, se alle verksteder på fixbil.no. Bestill online eller ring oss i dag."></meta>
             </Head>
             <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>

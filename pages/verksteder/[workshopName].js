@@ -35,7 +35,18 @@ export default function Home({ workshops, featuredServices, testimonials, servic
         <>
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
-                <title>Fixbil - {thisWorkshop[0]?.name}</title>
+                <title>{thisWorkshop[0]?.name} - Fixbil</title>
+                <link rel="canonical" href={`https://fixbil.no/tjenester/${thisWorkshop[0].slug}/`} />
+                <meta name="description" content={thisWorkshop[0].metaDesc}></meta>
+                <meta property="og:locale" content="nb_NO" />
+                <meta property="og:type" content="article" />
+                <meta property="og:title" content={`${thisWorkshop[0]?.name} - Fixbil`} />
+                <meta property="og:description" content={thisWorkshop[0].metaDesc} />
+                <meta property="og:url" content={`https://fixbil.no/tjenester/${thisWorkshop[0].slug}/`} />
+                <meta property="og:site_name" content="Fixbil" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content={`${thisWorkshop[0]?.name} - Fixbil`} />
+                <meta name="twitter:description" content={thisWorkshop[0].metaDesc}></meta>
             </Head>
             <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12} mb='100px'>

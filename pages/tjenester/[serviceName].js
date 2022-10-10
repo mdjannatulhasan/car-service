@@ -26,7 +26,7 @@ export default function Home({ services, workshops }) {
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
                 <title>{thisService[0]?.name} - Fixbil</title>
-                <link rel="canonical" href="https://fixbil.no/tjenester/aircondition/" />
+                <link rel="canonical" href={`https://fixbil.no/tjenester/${thisService[0].slug}/`} />
                 <meta name="description" content={thisService[0].metaDesc}></meta>
                 <meta property="og:locale" content="nb_NO" />
                 <meta property="og:type" content="article" />
