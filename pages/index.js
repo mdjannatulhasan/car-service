@@ -1,4 +1,4 @@
-import { Box, Container, Flex, Text } from '@chakra-ui/react'
+import { Box, Container, Flex, Grid, GridItem, Text } from '@chakra-ui/react'
 import Head from 'next/head'
 import HeroTitle from '../components/atoms/HeroTitle'
 import TextBlock from '../components/atoms/TextBlock'
@@ -21,6 +21,8 @@ import SectionTitle from '../components/atoms/SectionTitle'
 import HeroFormNew from '../sections/Common/HeroFormNew'
 import PrimaryButton from '../components/atoms/PrimaryButton'
 import TextPrimary from '../components/atoms/TextPrimary'
+import blogImg from './../images/blogg.png'
+import BlogGridItem from '../components/molecules/Blog/BlogGridItem'
 
 export default function Home({ services, workshops, testimonials, featuredServices }) {
     return (
@@ -69,7 +71,16 @@ export default function Home({ services, workshops, testimonials, featuredServic
             <NewAboutUs />
             <Testimonial testimonials={testimonials} />
             <FAQSection></FAQSection>
-
+            <Box as='section' pt={8}>
+                <Container maxW='container.2xl' pb={{ base: 16, lg: 104 }} textAlign='center'>
+                    <SectionTitle>Artikler</SectionTitle>
+                    <Grid templateColumns={{ lg: 'repeat(3,1fr)' }} gap={8} pt={12}>
+                        <GridItem><BlogGridItem imageSrc={blogImg} /></GridItem>
+                        <GridItem><BlogGridItem imageSrc={blogImg} /></GridItem>
+                        <GridItem><BlogGridItem imageSrc={blogImg} /></GridItem>
+                    </Grid>
+                </Container>
+            </Box>
             <FrontendFooter services={services} workshops={workshops} />
         </>
     )
