@@ -2,9 +2,7 @@ import { Box, Button, Container, Flex, Grid, GridItem, HStack, IconButton, Image
 import { ArrowRightIcon, MenuAlt1Icon, MenuAlt3Icon, XIcon } from '@heroicons/react/solid'
 import React, { useState } from 'react';
 import FloatingButton from '../../components/atoms/FloatingButton';
-import FloatingCallButton from '../../components/atoms/FloatingCallButton';
 import PrimaryButton from '../../components/atoms/PrimaryButton';
-import useServices, { getServices } from '../../hooks/useServices';
 import fixbilLogo from './../../images/Logo_Fixbil.png'
 import { Image as NextImage } from 'next/image';
 
@@ -43,7 +41,7 @@ const FrontendHeader = ({ services }) => {
                                 </Link>
                                 <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={7} pb={1} fontWeight={600} href='/kontakt'><Flex justify='space-between' align='center'><Box as='span'>Kontakt</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
                                 </Link>
-                                <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={7} pb={1} fontWeight={600} href='/artikler'><Flex justify='space-between' align='center'><Box as='span'>Blogg</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
+                                <Link fontSize={24} borderBottom='1px solid' borderBottomColor='blackAlpha.500' display='block' _hover={{ textDecoration: 'none', color: 'brand.500' }} mb={7} pb={1} fontWeight={600} href='/artikler'><Flex justify='space-between' align='center'><Box as='span'>Artikler</Box> <Box as='span'><ArrowRightIcon width={20} /></Box></Flex>
                                 </Link>
                                 <Box display={{ base: 'block', lg: '' }}><PrimaryButton display='block' url='/bestill-time'>Bestill Time</PrimaryButton></Box>
                             </GridItem>

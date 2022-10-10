@@ -75,7 +75,7 @@ export default function Home({ services, workshops, testimonials, featuredServic
             <Box as='section' pt={8}>
                 <Container maxW='container.2xl' pb={{ base: 16, lg: 104 }} textAlign='center'>
                     <SectionTitle>Artikler</SectionTitle>
-                    <ThreeBlogItems />
+                    <ThreeBlogItems title />
                 </Container>
             </Box>
             <FrontendFooter services={services} workshops={workshops} />

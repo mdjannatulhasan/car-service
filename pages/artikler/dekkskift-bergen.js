@@ -29,14 +29,14 @@ const artikler1 = ({ services, workshops }) => {
         <>
             <Head>
                 <link rel="shortcut icon" href='./../favicon.svg' />
-                <title>Fixbil - Artikler</title>
+                <title>Fixbil - Dekkskift bergen</title>
             </Head>
             <FrontendHeader services={services} />
             <Box as='section' bg={`linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(${herobg.src})`} bgSize='cover' mt={12}>
                 <Container maxW='container.2xl' py={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            <>Artikler 1</><br />
+                            <>Dekkskift bergen</><br />
                         </HeroTitle>
                     </VStack>
                 </Container>
