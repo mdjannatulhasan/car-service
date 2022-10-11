@@ -53,7 +53,7 @@ export default function Home({ workshops, featuredServices, testimonials, servic
                 <Container maxW='container.2xl' pt={{ base: 16, lg: 104 }}>
                     <VStack color='white' textAlign='center' spacing={12}>
                         <HeroTitle>
-                            Velkommen til ditt lokale bilverksted i Arna
+                            Velkommen til ditt lokale bilverksted i {thisWorkshop[0]?.secondTitle}
                         </HeroTitle>
                         <Flex alignItems={{ lg: 'center' }} justify='center' direction={{ base: 'column', lg: 'row' }} position='relative' bottom='-100px' marginTop='-80px !important' w='full'>
                             <Flex bg='white' px={6} pt={5} pb={8} justify='center' color='#000000' borderRadius={4} boxShadow='0px 4px 8px rgba(0, 0, 0, 0.08)' flexDirection='column' maxW='800px' width='100%'>
