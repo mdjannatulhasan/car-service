@@ -71,7 +71,6 @@ body{
 }
 
 .allServiceSlider.workshop .swiper-button-prev, .allServiceSlider.workshop .swiper-button-next {
-
     top: 72%;
     transform: translateY(-50%) !important;
 }
@@ -209,8 +208,12 @@ textarea::placeholder{
     margin: 0 !important;
     width: 100%;
 }
-.serviceCheckbox input[type=checkbox]:checked~span,.serviceCheckbox input[type=checkbox]:hover~span{
-    background-color: #58F267;
+.serviceCheckbox input[type=checkbox]:checked~span{
+    background-color: #58F267 !important;
+    border-radius: 8px;
+}
+.serviceCheckbox input[type=checkbox]:hover~span{
+    background-color: #d4d4d4;
     border-radius: 8px;
 }
 input::placeholder, .reactDatePicker{
