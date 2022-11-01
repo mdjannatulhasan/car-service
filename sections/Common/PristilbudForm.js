@@ -49,6 +49,7 @@ export const PristilbudForm = ({
     step,
     workshopData,
 }) => {
+
     const toast = useToast();
     const initialValues = {
         services: [],
@@ -69,8 +70,8 @@ export const PristilbudForm = ({
             workshop: yup.string().required("*velg en avdeling"),
             telefon: yup.string().required("*obligatorisk"),
             distance: yup.string().required("*obligatorisk"),
-            agreedRegCorrect: yup.boolean().oneOf([true], 'Must Agree the reg is correct'),
-            agreedTOC: yup.boolean().oneOf([true], 'Must Accept Terms and Conditions'),
+            agreedRegCorrect: yup.boolean().oneOf([true], '*obligatorisk'),
+            agreedTOC: yup.boolean().oneOf([true], '*obligatorisk'),
         };
 
     // chakra for handling radio

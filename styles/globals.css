@@ -209,11 +209,11 @@ textarea::placeholder{
     margin: 0 !important;
     width: 100%;
 }
-.serviceCheckbox input[type=checkbox]:checked~span{
+.serviceCheckbox input[type=checkbox]:checked~span,.serviceCheckbox input[type=checkbox]:hover~span{
     background-color: #58F267;
     border-radius: 8px;
 }
-input::placeholder{
+input::placeholder, .reactDatePicker{
     color: #888888 !important;
 }
 .customTextBox ul li::before{
@@ -223,4 +223,25 @@ input::placeholder{
 }
 .customTextBox ul{
     list-style-type: none;
+}
+
+.reactDatePicker{
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    padding: 8px 16px;
+    border: 1px solid;
+    border-color: inherit;
+    background: #F1F1F3;
+    border-radius: 6px;
+    width: 100%;
+    color: #000000 !important;
+}
+.react-datepicker__header {
+    text-transform: capitalize;
+}
+.testimonial .swiper-button-next, .testimonial .swiper-button-prev{
+    visibility: hidden;
+}
+.testimonial:hover .swiper-button-next, .testimonial:hover .swiper-button-prev{
+    visibility: visible;
 }

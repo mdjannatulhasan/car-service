@@ -54,48 +54,190 @@ const handleBestillFormMail = async (transporter, body) => {
         email,
         telefon,
         date,
+        noen,
     } = body;
-    let workshopEmail = ''
-    if (workshop == 'fixbil-arna') {
-        workshopEmail = 'arna@fixbil.no'
-    } else if (workshop == 'fixbil-damsgaard-karosseri') {
-        workshopEmail = 'damsgaardkarosseri@fixbil.no'
-    } else if (workshop == 'fixbil-fana-bilverksted') {
-        workshopEmail = 'fana@fixbil.no'
-    } else if (workshop == 'fana-dekksenter') {
-        workshopEmail = 'fanadekk@fixbil.no'
-    } else if (workshop == 'fixbil-knarvik') {
-        workshopEmail = 'knarvik@fixbil.no'
-    } else if (workshop == 'fixbil-landas') {
-        workshopEmail = 'landaas@fixbil.no'
-    } else if (workshop == 'fixbil-mollendalsveien') {
-        workshopEmail = 'hartveit@fixbil.no'
-    } else if (workshop == 'fixbil-nesttun') {
-        workshopEmail = 'nesttun@fixbil.no'
-    } else if (workshop == 'fixbil-olsvik') {
-        workshopEmail = 'olsvik@fixbil.no'
-    } else if (workshop == 'fixbil-sotra') {
-        workshopEmail = 'sotra@fixbil.no'
-    } else if (workshop == 'fana-dekksenter') {
-        workshopEmail = 'fanadekk@fixbil.no'
-    } else if (workshop == 'fixbil-asane') {
-        // workshopEmail = 'asane@fixbil.no'
+    let workshopEmail = "";
+    if (workshop == "fixbil-arna") {
+        workshopEmail = "arna@fixbil.no";
+    } else if (workshop == "fixbil-damsgaard-karosseri") {
+        workshopEmail = "damsgaardkarosseri@fixbil.no";
+    } else if (workshop == "fixbil-fana-bilverksted") {
+        workshopEmail = "fana@fixbil.no";
+    } else if (workshop == "fana-dekksenter") {
+        workshopEmail = "fanadekk@fixbil.no";
+    } else if (workshop == "fixbil-knarvik") {
+        workshopEmail = "knarvik@fixbil.no";
+    } else if (workshop == "fixbil-landas") {
+        workshopEmail = "landaas@fixbil.no";
+    } else if (workshop == "fixbil-mollendalsveien") {
+        workshopEmail = "hartveit@fixbil.no";
+    } else if (workshop == "fixbil-nesttun") {
+        workshopEmail = "nesttun@fixbil.no";
+    } else if (workshop == "fixbil-olsvik") {
+        workshopEmail = "olsvik@fixbil.no";
+    } else if (workshop == "fixbil-sotra") {
+        workshopEmail = "sotra@fixbil.no";
+    } else if (workshop == "fana-dekksenter") {
+        workshopEmail = "fanadekk@fixbil.no";
+    } else if (workshop == "fixbil-asane") {
+        workshopEmail = "asane@fixbil.no";
     }
+    const servicesLi1 = services.map((service) => `<li>${service}</li>`);
+    const servicesLi = servicesLi1.join("");
+
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
-        to: [process.env.TO_EMAIL, workshopEmail],
-        subject: `${fullName}`,
-        text: `
-Name: ${fullName}
-Phone: ${telefon}
-Date: ${date}
-Services: ${services.join(", ")}
-License plate number: ${licensePlate}
-Workshop: ${workshop}
-Email: ${email}
-Message:
-${message}
-`,
+        to: ["post@netmark.no", workshopEmail],
+        subject: `Bestillingsskjema ${licensePlate} ${fullName}`,
+        html: `<table border="0"
+        cellpadding="0"
+        cellspacing="0"
+        height="100%"
+        width="100%" style="background-color: #F8F8F8; padding-top: 60px;">
+        <tbody>
+            <tr>
+                <td align="center"
+                    valign="top">
+                    <font color="#888888">
+                    </font>
+                    <table border="0"
+                        cellpadding="0"
+                        cellspacing="0"
+                        width="600"
+                        style="background-color:#ffffff;border:1px solid #eee;margin-bottom:25px">
+                        <tbody>
+                            <tr>
+                                <td align="center"
+                                    valign="top">
+                                    <table border="0"
+                                        cellpadding="0"
+                                        cellspacing="0"
+                                        width="600">
+                                        <tbody>
+                                            <tr>
+                                                <td valign="top"
+                                                    style="background-color:#ffffff">
+                                                    <table border="0"
+                                                        cellpadding="20"
+                                                        cellspacing="0"
+                                                        width="100%">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td valign="top"
+                                                                    style="padding:20px 20px">
+                                                                    <div
+                                                                        style="color:#555555;font-family:Helvetica Neue,Helvetica,Roboto,Arial,sans-serif;font-size:14px;line-height:170%;text-align:left">
+                                                                        <p style="margin:0 0 20px"></p>
+                                                                        <table width="600"
+                                                                            cellpadding="0"
+                                                                            cellspacing="0">
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Skiltnummer</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">${licensePlate}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Navn</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">${fullName}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Velg avdeling</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">${workshop}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Telefon</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">${telefon}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Mail</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line"><a href="mailto:${email}"
+                                                                                            target="_blank">${email}</a></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Dato</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">${date}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Velg service</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">
+                                                                                        <ul style="white-space:normal">
+                                                                                        ${servicesLi}
+                                                                                        </ul>
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Kommenter</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line"><span style="white-space:pre-line">${message}</span></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Noen beskjed til oss?</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line"><span style="white-space:pre-line">${noen}</span></td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <font color="#888888">
+                        <table border="0"
+                            cellpadding="10"
+                            cellspacing="0"
+                            width="600">
+                            <tbody>
+                                <tr>
+                                    <td valign="top"
+                                        style="padding:0">
+                                        <table border="0"
+                                            cellpadding="10"
+                                            cellspacing="0"
+                                            width="100%">
+                                            <tbody>
+                                                <tr>
+                                                    <td colspan="2"
+                                                        valign="middle"
+                                                        style="padding:0 48px 48px 48px;border:0;color:#999;font-family:Arial;font-size:12px;line-height:125%;text-align:center">
+                                                        <span>© <span class="il">Fixbil</span>. </span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </font>
+                </td>
+            </tr>
+        </tbody>
+    </table>`,
     });
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
@@ -151,38 +293,38 @@ const handlePristilbudFormMail = async (transporter, body) => {
         agreedRegCorrect,
         agreedTOC,
         fileUploaded,
-        imgbase64
+        imgbase64,
     } = body;
-    let workshopEmail = ''
-    if (workshop == 'fixbil-arna') {
-        workshopEmail = 'arna@fixbil.no'
-    } else if (workshop == 'fixbil-damsgaard-karosseri') {
-        workshopEmail = 'damsgaardkarosseri@fixbil.no'
-    } else if (workshop == 'fixbil-fana-bilverksted') {
-        workshopEmail = 'fana@fixbil.no'
-    } else if (workshop == 'fana-dekksenter') {
-        workshopEmail = 'fanadekk@fixbil.no'
-    } else if (workshop == 'fixbil-knarvik') {
-        workshopEmail = 'knarvik@fixbil.no'
-    } else if (workshop == 'fixbil-landas') {
-        workshopEmail = 'landaas@fixbil.no'
-    } else if (workshop == 'fixbil-mollendalsveien') {
-        workshopEmail = 'hartveit@fixbil.no'
-    } else if (workshop == 'fixbil-nesttun') {
-        workshopEmail = 'nesttun@fixbil.no'
-    } else if (workshop == 'fixbil-olsvik') {
-        workshopEmail = 'olsvik@fixbil.no'
-    } else if (workshop == 'fixbil-sotra') {
-        workshopEmail = 'sotra@fixbil.no'
-    } else if (workshop == 'fana-dekksenter') {
-        workshopEmail = 'fanadekk@fixbil.no'
-    } else if (workshop == 'fixbil-asane') {
-        workshopEmail = 'asane@fixbil.no'
+    let workshopEmail = "";
+    if (workshop == "fixbil-arna") {
+        workshopEmail = "arna@fixbil.no";
+    } else if (workshop == "fixbil-damsgaard-karosseri") {
+        workshopEmail = "damsgaardkarosseri@fixbil.no";
+    } else if (workshop == "fixbil-fana-bilverksted") {
+        workshopEmail = "fana@fixbil.no";
+    } else if (workshop == "fana-dekksenter") {
+        workshopEmail = "fanadekk@fixbil.no";
+    } else if (workshop == "fixbil-knarvik") {
+        workshopEmail = "knarvik@fixbil.no";
+    } else if (workshop == "fixbil-landas") {
+        workshopEmail = "landaas@fixbil.no";
+    } else if (workshop == "fixbil-mollendalsveien") {
+        workshopEmail = "hartveit@fixbil.no";
+    } else if (workshop == "fixbil-nesttun") {
+        workshopEmail = "nesttun@fixbil.no";
+    } else if (workshop == "fixbil-olsvik") {
+        workshopEmail = "olsvik@fixbil.no";
+    } else if (workshop == "fixbil-sotra") {
+        workshopEmail = "sotra@fixbil.no";
+    } else if (workshop == "fana-dekksenter") {
+        workshopEmail = "fanadekk@fixbil.no";
+    } else if (workshop == "fixbil-asane") {
+        workshopEmail = "asane@fixbil.no";
     }
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
-        to: [process.env.TO_EMAIL, workshopEmail],
-        subject: `${fullName}`,
+        to: ["post@netmark.no", workshopEmail],
+        subject: `Pristilbud - ${fullName}`,
         text: `
 Name: ${fullName}
 Phone: ${telefon}
@@ -190,16 +332,16 @@ Distance: ${distance}
 License plate number: ${licensePlate}
 Workshop: ${workshop}
 Email: ${email}
-Registration Correct Confirmation: ${agreedRegCorrect && 'Agreed'}
+Registration Correct Confirmation: ${agreedRegCorrect && "Agreed"}
 Agreed with TOC: ${agreedTOC}
 Message:
 ${message}
 `,
         attachments: [
             {
-                path: imgbase64
-            }
-        ]
+                path: imgbase64,
+            },
+        ],
     });
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
@@ -300,19 +442,176 @@ ${message}
 
 // function for sending out emails from contact page
 const handleHeroFormMail = async (transporter, body) => {
-    const { date, licensePlate, telefon, email, services, message } = body;
+    const { date, licensePlate, telefon, email, services, message, workshop } = body;
+    const servicesLi1 = services.map(service => `<li>${service}</li>`)
+    const servicesLi = servicesLi1.join('')
+    let workshopEmail = ''
+    if (workshop == 'fixbil-arna') {
+        workshopEmail = 'arna@fixbil.no'
+    } else if (workshop == 'fixbil-damsgaard-karosseri') {
+        workshopEmail = 'damsgaardkarosseri@fixbil.no'
+    } else if (workshop == 'fixbil-fana-bilverksted') {
+        workshopEmail = 'fana@fixbil.no'
+    } else if (workshop == 'fana-dekksenter') {
+        workshopEmail = 'fanadekk@fixbil.no'
+    } else if (workshop == 'fixbil-knarvik') {
+        workshopEmail = 'knarvik@fixbil.no'
+    } else if (workshop == 'fixbil-landas') {
+        workshopEmail = 'landaas@fixbil.no'
+    } else if (workshop == 'fixbil-mollendalsveien') {
+        workshopEmail = 'hartveit@fixbil.no'
+    } else if (workshop == 'fixbil-nesttun') {
+        workshopEmail = 'nesttun@fixbil.no'
+    } else if (workshop == 'fixbil-olsvik') {
+        workshopEmail = 'olsvik@fixbil.no'
+    } else if (workshop == 'fixbil-sotra') {
+        workshopEmail = 'sotra@fixbil.no'
+    } else if (workshop == 'fana-dekksenter') {
+        workshopEmail = 'fanadekk@fixbil.no'
+    } else if (workshop == 'fixbil-asane') {
+        workshopEmail = 'asane@fixbil.no'
+    }
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
-        to: process.env.TO_EMAIL,
-        subject: `${licensePlate}`,
-        text: `
-Date: ${date}
-Skiltnummer: ${licensePlate}
-Phone: ${telefon}
-Mail: ${email}
-Services: ${services}
-Message: ${message}
-    `,
+        to: ["post@netmark.no", workshopEmail],
+        subject: `HERO Bestillingsskjema ${licensePlate}`,
+        html: `<table border="0"
+        cellpadding="0"
+        cellspacing="0"
+        height="100%"
+        width="100%" style="background-color: #F8F8F8; padding-top: 60px;">
+        <tbody>
+            <tr>
+                <td align="center"
+                    valign="top">
+                    <font color="#888888">
+                    </font>
+                    <table border="0"
+                        cellpadding="0"
+                        cellspacing="0"
+                        width="600"
+                        style="background-color:#ffffff;border:1px solid #eee;margin-bottom:25px">
+                        <tbody>
+                            <tr>
+                                <td align="center"
+                                    valign="top">
+                                    <table border="0"
+                                        cellpadding="0"
+                                        cellspacing="0"
+                                        width="600">
+                                        <tbody>
+                                            <tr>
+                                                <td valign="top"
+                                                    style="background-color:#ffffff">
+                                                    <table border="0"
+                                                        cellpadding="20"
+                                                        cellspacing="0"
+                                                        width="100%">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td valign="top"
+                                                                    style="padding:20px 20px">
+                                                                    <div
+                                                                        style="color:#555555;font-family:Helvetica Neue,Helvetica,Roboto,Arial,sans-serif;font-size:14px;line-height:170%;text-align:left">
+                                                                        <p style="margin:0 0 20px"></p>
+                                                                        <table width="600"
+                                                                            cellpadding="0"
+                                                                            cellspacing="0">
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Skiltnummer</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">${licensePlate}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Velg avdeling</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">${workshop}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Telefon</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">${telefon}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Mail</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line"><a href="mailto:${email}"
+                                                                                            target="_blank">${email}</a></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Dato</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">${date}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Velg service</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line">
+                                                                                        <ul style="white-space:normal">
+                                                                                        ${servicesLi}
+                                                                                        </ul>
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <th style="padding:6px 12px;background-color:#f8f8f8;text-align:left"><strong>Kommenter</strong></th>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="padding:6px 12px 12px 12px;white-space:pre-line"><span style="white-space:pre-line">${message}</span></td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <font color="#888888">
+                        <table border="0"
+                            cellpadding="10"
+                            cellspacing="0"
+                            width="600">
+                            <tbody>
+                                <tr>
+                                    <td valign="top"
+                                        style="padding:0">
+                                        <table border="0"
+                                            cellpadding="10"
+                                            cellspacing="0"
+                                            width="100%">
+                                            <tbody>
+                                                <tr>
+                                                    <td colspan="2"
+                                                        valign="middle"
+                                                        style="padding:0 48px 48px 48px;border:0;color:#999;font-family:Arial;font-size:12px;line-height:125%;text-align:center">
+                                                        <span>© <span class="il">Fixbil</span>. </span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </font>
+                </td>
+            </tr>
+        </tbody>
+    </table>`,
     });
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",

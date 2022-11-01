@@ -24,6 +24,7 @@ import TextPrimary from '../components/atoms/TextPrimary'
 import blogImg from './../images/blogg.png'
 import BlogGridItem from '../components/molecules/Blog/BlogGridItem'
 import ThreeBlogItems from '../sections/Landing/ThreeBlogItems'
+import Script from 'next/script'
 
 export default function Home({ services, workshops, testimonials, featuredServices }) {
     return (
@@ -62,7 +63,7 @@ export default function Home({ services, workshops, testimonials, featuredServic
                             <Flex bg='white' px={6} pt={5} pb={8} justify='center' color='#000000' borderRadius={4} boxShadow='0px 4px 8px rgba(0, 0, 0, 0.08)' flexDirection='column' maxW='800px' width='100%'>
                                 <SectionTitle mb={2}>Bestill Time</SectionTitle>
                                 <TextBlock pt='0'>Alle garantier blir ivaretatt</TextBlock>
-                                <HeroFormNew services={services} />
+                                <HeroFormNew services={services} workshops={workshops} />
                             </Flex>
                         </Flex>
                     </Box>
@@ -89,6 +90,7 @@ export default function Home({ services, workshops, testimonials, featuredServic
                 </Container>
             </Box>
             <FrontendFooter services={services} workshops={workshops} />
+
         </>
     )
 }

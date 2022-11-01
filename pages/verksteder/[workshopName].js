@@ -66,7 +66,7 @@ export default function Home({ workshops, featuredServices, testimonials, servic
                 </Container>
             </Box>
             <InfoSec workshop={thisWorkshop[0]} />
-            <VerkstederService title={thisWorkshop[0]?.secTitle} description={thisWorkshop[0]?.description} secondTitle={thisWorkshop[0]?.secondSecTitile} secondDesc={thisWorkshop[0]?.secDescription} />
+            <VerkstederService name={thisWorkshop[0].name} title={thisWorkshop[0]?.secTitle} description={thisWorkshop[0]?.description} secondTitle={thisWorkshop[0]?.secondTitle} secondSecTitle={thisWorkshop[0]?.secondSecTitile} secDescription={thisWorkshop[0]?.secDescription} omoss={thisWorkshop[0]?.omoss} />
             <FeaturedServices featuredServices={featuredServices} />
             <FinancialFixbil pb={16} />
             <EUKontroll pb={8} order={3} />

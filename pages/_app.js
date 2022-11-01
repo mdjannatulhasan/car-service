@@ -6,6 +6,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import Head from 'next/head';
+import "react-datepicker/dist/react-datepicker.css";
 import CookieConsent from 'react-cookie-consent';
 function MyApp({ Component, pageProps }) {
 

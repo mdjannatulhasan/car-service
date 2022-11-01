@@ -37,6 +37,7 @@ import React, { useState } from "react";
 import * as yup from "yup";
 import axios from "axios";
 import { useRouter } from "next/router";
+import InputDatePicker from "./InputDatePicker";
 
 /**
  * Exported Component
@@ -48,6 +49,9 @@ export const FormMultistep = ({
     step,
     workshopData,
 }) => {
+    // React Datepicker
+    const [startDate, setStartDate] = useState(null);
+
     const toast = useToast();
     const initialValues = {
         services: [],
@@ -58,6 +62,7 @@ export const FormMultistep = ({
         email: "",
         telefon: "",
         date: "",
+        noen: "",
         agreedTOC: false,
     },
         validationRules = {
@@ -66,7 +71,7 @@ export const FormMultistep = ({
             workshop: yup.string().required("*velg en avdeling"),
             telefon: yup.string().required("*obligatorisk"),
             // dato: yup.date().required("*obligatorisk"),
-            agreedTOC: yup.boolean().oneOf([true], 'Must Accept Terms and Conditions'),
+            agreedTOC: yup.boolean().oneOf([true], '*obligatorisk'),
         };
 
     // chakra for handling radio
@@ -78,17 +83,20 @@ export const FormMultistep = ({
         initialValues,
         validationSchema: yup.object().shape(validationRules),
         onSubmit: async (data) => {
+            data.date = `${startDate.getDate()}/${startDate.getMonth() + 1
+                }/${startDate.getFullYear()}`;
             setIsLoading(true);
             try {
+                //console.log(data)
                 await axios({
                     method: "POST",
                     url: "/api/submit-form?type=bestill",
                     data,
                 });
-                // toast({
-                //     status: "success",
-                //     title: "Success! Thank you for contacting us.",
-                // });
+                toast({
+                    status: "success",
+                    title: "Success! Thank you for contacting us.",
+                });
                 router.push("/takk-for-bestilling")
 
             } catch (err) {
@@ -126,14 +134,15 @@ export const FormMultistep = ({
                                 base: `repeat(${1}, 1fr)`,
                                 sm: `repeat(${1}, 1fr)`,
                                 md: `repeat(${2}, 1fr)`,
-                                lg: `repeat(${4}, 1fr)`,
+                                lg: `repeat(${5}, 1fr)`,
                             }}
-                            gap={10}
+                            gap={7}
                             my={5}
                         >
                             {servicesData?.map((service) => (
                                 <GridItem key={service?.id}>
                                     <Checkbox
+                                        boxShadow='0px 10px 12px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)'
                                         value={service?.name}
                                         height="100%"
                                         width="100%"
@@ -152,8 +161,10 @@ export const FormMultistep = ({
                                                 );
                                             }
                                         }}
+
+                                        borderRadius="8px"
                                     >
-                                        <Flex
+                                        {/* <Flex
                                             direction="column"
                                             justify="center"
                                             align="center"
@@ -171,6 +182,25 @@ export const FormMultistep = ({
                                                 color="#262125"
                                                 fontWeight={500}
                                                 mt={4}
+                                            >
+                                                {service?.name}
+                                            </Text>
+                                        </Flex> */}
+                                        <Flex gap={2}
+                                            p={2}
+                                            align="center"
+                                            borderRadius="8px"
+                                            height="100%"
+                                            width="100%"
+                                            padding={5}
+                                        >
+                                            <Flex borderRadius={100} width='25px' height='25px'>
+                                                <Image as={NextImage} src={`${service?.imageIcon2}`} alt=''></Image>
+                                            </Flex>
+                                            <Text
+                                                fontSize={{ base: 18, lg: 20 }}
+                                                color="#262125"
+                                                fontWeight={400}
                                             >
                                                 {service?.name}
                                             </Text>
@@ -305,6 +335,8 @@ export const FormMultistep = ({
                             type={"text"}
                             placeholder={"Noen beskjed til oss?"}
                             _placeholder={{ color: "#cccccc" }}
+                            name='noen'
+                            {...formik.getFieldProps("noen")}
                             bg="#F1F1F3"
                         />
 
@@ -312,17 +344,7 @@ export const FormMultistep = ({
                 </GridItem>
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input
-                            type={"date"}
-                            placeholder={"Dato"}
-                            _placeholder={{ color: "#cccccc" }}
-                            bg="#F1F1F3"
-                            {...formik.getFieldProps("date")}
-                            name='dato'
-                            onChange={(e) => {
-                                formik.setFieldValue("date", e.target.value);
-                            }}
-                        />
+                        <InputDatePicker setStartDate={setStartDate} startDate={startDate} />
                         {formik.errors.dato && formik.touched.dato ? (
                             <Text color='red'>{formik.errors.dato}</Text>
                         ) : null}

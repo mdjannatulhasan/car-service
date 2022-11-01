@@ -1,7 +1,7 @@
 /**
  * Import UI Components
  */
-import { Box, Button, Checkbox, Flex, FormControl, FormLabel, Grid, GridItem, HStack, Image, Input, Link, Spinner, Text, Textarea, useToast } from "@chakra-ui/react";
+import { Box, Button, Checkbox, Flex, FormControl, FormLabel, Grid, GridItem, HStack, Image, Input, Link, Select, Spinner, Text, Textarea, useToast } from "@chakra-ui/react";
 
 /**
  * Import Hooks
@@ -15,6 +15,7 @@ import { Image as NextImage } from 'next/image';
 import * as yup from "yup";
 import axios from "axios";
 import { useRouter } from "next/router";
+import InputDatePicker from "./InputDatePicker";
 
 /**
  * Exported Component
@@ -28,6 +29,10 @@ export const HeroFormMultistep = ({
     path = ''
 }) => {
     const toast = useToast();
+
+    // React Datepicker
+    const [startDate, setStartDate] = useState(null);
+
     const initialValues = {
         services: [],
         message: "",
@@ -43,11 +48,13 @@ export const HeroFormMultistep = ({
             licensePlate: yup.string().required("*obligatorisk"),
             email: yup.string().email().required("*obligatorisk"),
             telefon: yup.string().required("*obligatorisk"),
-            agreedTOC: yup.boolean().oneOf([true], 'Must Accept Terms and Conditions'),
+            workshop: yup.string().required("*velg en avdeling"),
+            agreedTOC: yup.boolean().oneOf([true], '*obligatorisk'),
         };
 
     // chakra for handling radio
     const [value, setValue] = useState("1");
+
 
     // formik for handling forms
     const [isLoading, setIsLoading] = useState(false);
@@ -56,6 +63,9 @@ export const HeroFormMultistep = ({
         initialValues,
         validationSchema: yup.object().shape(validationRules),
         onSubmit: async (data) => {
+            data.date = `${startDate.getDate()}/${startDate.getMonth() + 1
+                }/${startDate.getFullYear()}`;
+            //console.log(data)
             setIsLoading(true);
             try {
                 await axios({
@@ -93,17 +103,7 @@ export const HeroFormMultistep = ({
             >
                 <GridItem colSpan={1}>
                     <FormControl>
-                        <Input
-                            type={"date"}
-                            placeholder={"Dato"}
-                            _placeholder={{ color: "#cccccc" }}
-                            bg="#F1F1F3"
-                            {...formik.getFieldProps("date")}
-                            name='dato'
-                            onChange={(e) => {
-                                formik.setFieldValue("date", e.target.value);
-                            }}
-                        />
+                        <InputDatePicker setStartDate={setStartDate} startDate={startDate} />
                         {formik.errors.dato && formik.touched.dato ? (
                             <Text color='red'>{formik.errors.dato}</Text>
                         ) : null}
@@ -191,12 +191,11 @@ export const HeroFormMultistep = ({
                                 md: `repeat(${3}, 1fr)`,
                                 lg: `repeat(${4}, 1fr)`,
                             }}
-                            gap={2}
+                            gap={4}
                             my={5}
                         >
                             {servicesData?.map((service) => (
                                 <GridItem key={service?.id}>
-
                                     <Checkbox
                                         value={service?.name}
                                         height="100%"
@@ -218,11 +217,12 @@ export const HeroFormMultistep = ({
                                         }}
                                     >
                                         <Flex gap={2}
-                                            p={2}
+                                            p={3}
                                             align="center"
                                             borderRadius="8px"
                                             height="100%"
                                             width="100%"
+                                            boxShadow='0px 10px 12px -3px rgba(0, 0, 0, 0.1), 0px 4px 6px -2px rgba(0, 0, 0, 0.05)'
                                         >
                                             <Flex borderRadius={100} width='25px' height='25px'>
                                                 <Image as={NextImage} src={`${path}${service?.imageIcon2}`} alt=''></Image>
@@ -239,6 +239,27 @@ export const HeroFormMultistep = ({
                                 </GridItem>
                             ))}
                         </Grid>
+                    </FormControl>
+                </GridItem>
+                <GridItem colSpan={2}>
+                    <FormControl>
+                        <FormLabel color={"sectionText.500"}>Velg avdeling</FormLabel>
+                        <Select
+                            name="workshop"
+                            placeholder="Velg avdeling"
+                            onChange={(e) => {
+                                formik.setFieldValue("workshop", e.target.value);
+                            }}
+                        >
+                            {workshopData?.map((workshop) => (
+                                <option key={workshop?.id} value={workshop?.slug}>
+                                    {workshop?.name}
+                                </option>
+                            ))}
+                        </Select>
+                        {formik.errors.workshop && formik.touched.workshop ? (
+                            <Text color='red'>{formik.errors.workshop}</Text>
+                        ) : null}
                     </FormControl>
                 </GridItem>
                 <GridItem colSpan={2}>

@@ -6,9 +6,15 @@ import favicon from './../../images/favicon.svg'
 
 const FloatingButton = () => {
     const [scrollY, setScrollY] = useState(0);
-
+    const [scrollDown, setScrollDown] = useState(true)
+    // console.log(scrollDown)
     useEffect(() => {
         const handleScroll = () => {
+            if (scrollY > window.scrollY) {
+                setScrollDown(false)
+            } else if (scrollY < window.scrollY) {
+                setScrollDown(true)
+            }
             setScrollY(window.scrollY);
         };
         handleScroll();
@@ -17,9 +23,9 @@ const FloatingButton = () => {
         return () => {
             window.removeEventListener("scroll", handleScroll);
         };
-    }, []);
+    }, [scrollY]);
     return (
-        <Box position='absolute' right='0' transform='translateX(-30%)' zIndex={80} top={'88vh'} >
+        <Box position='absolute' right='0' transform='translateX(-30%)' zIndex={80} top={{ base: scrollDown ? '88vh' : '78vh', lg: '88vh' }} >
             <Menu>
                 <MenuButton bg='#000000' className='menuBtn' borderRadius={100}>
                     <Flex boxShadow='0 0.0625rem 0.375rem rgb(0 0 0 / 16%)' p={2} align='center' borderRadius={100} border='3px solid #000000' _hover={{ borderColor: 'brand.btn' }}>

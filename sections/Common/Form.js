@@ -224,6 +224,7 @@ export const Form = ({
             </Grid>
             {!button?.colSpanBase && (
                 <Button
+                    boxShadow={'0px 10px 12px -3px rgb(0 0 0 / 10%), 0px 4px 6px -2px rgb(0 0 0 / 5%)'}
                     type="submit"
                     mt={8}
                     w={button.width || 'full'}

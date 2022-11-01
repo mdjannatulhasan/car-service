@@ -4,7 +4,7 @@ import axios from 'axios';
 
 export const getTestimonials = () => {
     return axios
-        .get("https://fixbil-v2.vercel.app/api/testimonials")
+        .get("https://fixbil.no/api/testimonials")
         .then((res) => res.data);
 };
 

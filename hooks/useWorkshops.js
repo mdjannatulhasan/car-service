@@ -4,7 +4,7 @@ import axios from 'axios';
 
 export const getWorkshops = () => {
     return axios
-        .get("https://fixbil-v2.vercel.app/api/workshops")
+        .get("https://fixbil.no/api/workshops")
         .then((res) => res.data);
 };
 

@@ -10,6 +10,7 @@ import automester from './../../images/logo-auto.png'
 import * as yup from 'yup'
 import { Form } from './Form';
 import { Image as NextImage } from 'next/image';
+import Script from 'next/script';
 
 export default function FrontendFooter({ services, workshops }) {
     return (
@@ -67,6 +68,18 @@ export default function FrontendFooter({ services, workshops }) {
             <Container maxW='container.2xl' textAlign={{ lg: 'center' }} pb={4} pt={9}>
                 <Text fontSize={14} color='#dbdbdb'>2022 © Fixbil - Alle rettigheter forbeholdt.</Text>
             </Container>
+            <Script strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}`} />
+
+            <Script strategy="lazyOnload" id='analyticsForGoogle'>
+                {`
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}', {
+        page_path: window.location.pathname,
+        });
+    `}
+            </Script>
         </Box>
     );
 };

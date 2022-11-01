@@ -50,7 +50,7 @@ const Testimonial = ({ testimonials }) => {
                 </Hide>
                 <Show below='md'>
                     <Swiper
-                        className='allServiceSlider'
+                        className='allServiceSlider testimonial'
                         modules={[Navigation, Autoplay]}
                         spaceBetween={30}
                         slidesPerView={4}
