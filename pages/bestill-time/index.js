@@ -17,7 +17,7 @@ const Index = ({ services, workshops }) => {
     const [step, setStep] = useState(1);
     const thisWorkshop = {
         location: 'Fanavegen 15, 5221 Nesttun',
-        mail: 'fanadekk@fixbil.no',
+        mail: 'post@fixbil.no',
         mobile: '06066',
         openingHours: 'Mandag til Fredag 08:00 - 16:00',
     }

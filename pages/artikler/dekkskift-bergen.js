@@ -21,7 +21,7 @@ import ThreeBlogItems from '../../sections/Landing/ThreeBlogItems';
 const artikler1 = ({ services, workshops }) => {
     const thisWorkshop = {
         location: 'Fanavegen 15, 5221 Nesttun',
-        mail: 'fanadekk@fixbil.no',
+        mail: 'post@fixbil.no',
         mobile: '06066',
         openingHours: 'Mandag til Fredag 08:00 - 16:00',
     }
@@ -56,7 +56,7 @@ const artikler1 = ({ services, workshops }) => {
                         <BlogOrangeTitle>Slitasje</BlogOrangeTitle>
                         <Text color='#4B4B4B' my={3}>Dekk slites fort ut, og redusert spordybde på dekkene betyr dårligere veigrep og risiko for vannplaning. Derfor er minstekravet for mønsterdekk 3 mm om vinteren og 1.6 mm om sommeren. Sjekk derfor spordybden jevnlig og bytt dekk i god tid før du når minstekravet.</Text>
                         <BlogOrangeTitle>Aldring</BlogOrangeTitle>
-                        <Text color='#4B4B4B' my={3}>Gummi blir hardere jo eldre det blir. Det betyr at dekkene får et dårligere feste på veien. Derfor burde ikke dekkene være eldre enn fem år. Du kan selv sjekke hvor gamle de er. På rammen nærmest felgen står det fire sifre. De to første er uken de ble produsert, og de to siste er året. Dekkene kan holde lenger hvis de er lagret forsvarlig. Spør derfor om dokumentasjon ved kjøp av eldre dekk.</Text>
+                        <Text color='#4B4B4B' my={3}>Gummi blir hardere jo eldre det blir. Det betyr at dekkene får et dårligere feste på veien. Derfor burde ikke dekkene være eldre enn fem år. Du kan selv sjekke hvor gamle de er. På dekkets sidevegg står det fire sifre. De to første er uken de ble produsert, og de to siste er året. Dekkene kan holde lenger hvis de er lagret forsvarlig. Spør derfor om dokumentasjon ved kjøp av eldre dekk.</Text>
                         <Text color='#4B4B4B' my={3}>Hos Fixbil skifter vi dekk til alle person- og varebiler. Mange Fixbil-verksteder tilbyr også dekkhotell, sikker lagring og vedlikehold av dekkene. Finn din nærmeste Fixbil og bestill dekkskift her.</Text>
                     </Box>
                     <Divider borderTop='1px solid #000000' mt={12} mb={10}></Divider>

@@ -18,7 +18,7 @@ import ThreeBlogItems from '../../sections/Landing/ThreeBlogItems';
 const artikler2 = ({ services, workshops }) => {
     const thisWorkshop = {
         location: 'Fanavegen 15, 5221 Nesttun',
-        mail: 'fanadekk@fixbil.no',
+        mail: 'post@fixbil.no',
         mobile: '06066',
         openingHours: 'Mandag til Fredag 08:00 - 16:00',
     }
@@ -60,7 +60,7 @@ const artikler2 = ({ services, workshops }) => {
                             <ListItem>Ha en ren og ryddig bil</ListItem>
                             <ListItem>Sørg for at du har refleksvest i bilen</ListItem>
                         </UnorderedList>
-                        <Text color='#4B4B4B' my={5}>Bestill EU-kontroll hos Fixbil?</Text>
+                        <Text color='#4B4B4B' my={5}><Link href='/bestill-time' textDecoration={'underline'}>TRYKK HER</Link> for bestilling av eu-kontroll til din bil hos Fixbil</Text>
 
                         <Box pl={4} borderLeft='4px solid' borderLeftColor='brand.btn'>
                             <BlogOrangeTitle>FAKTABOKS</BlogOrangeTitle>

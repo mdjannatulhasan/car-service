@@ -17,7 +17,7 @@ import herobg from './.././../images/hero.png'
 const index = ({ services, workshops }) => {
     const thisWorkshop = {
         location: 'Fanavegen 15, 5221 Nesttun',
-        mail: 'fanadekk@fixbil.no',
+        mail: 'post@fixbil.no',
         mobile: '06066',
         openingHours: 'Mandag til Fredag 08:00 - 16:00',
     }
@@ -44,10 +44,10 @@ const index = ({ services, workshops }) => {
                     <Box maxW=''>
                         <BlogTitle>Velkommen til ditt lokale bilverksted i Bergen, Sotra og Lindås</BlogTitle>
                         <Text fontSize='18px' color='#4B4B4B' my={3}>
-                            Hos Fixbil ønsker vi deg velkommen til våre 12 topp moderne bilverksteder i Bergen, Sotra og Lindås. Våre vennlige ansatte sørger for at du som kunde får en god opplevelse, og vi garanterer høy kvalitet på utført arbeid.
+                            Hos Fixbil ønsker vi deg velkommen til våre 11 topp moderne bilverksteder i Bergen, Sotra og Lindås. Våre vennlige ansatte sørger for at du som kunde får en god opplevelse, og vi garanterer høy kvalitet på utført arbeid.
                         </Text>
                         <Text fontSize='18px' color='#4B4B4B' my={3}>Vi har stort fokus på teknologi og benytter kun det nyeste utstyret innen testapparater og elektronisk måleutstyr. Alle våre ansatte har høy fagkompetanse og vi legger dessuten sterk vekt på kvalitetssikring av alle reparasjoner og kontroller før bilen blir tilbakelevert til kunden. </Text>
-                        <Text fontSize='18px' color='#4B4B4B' my={3}>Hos Fixbil får hver enkelt kunde personlig oppfølging, og vi går alltid nøye gjennom informasjon om pris og reparasjon før arbeidet utføres. Fixbils’s kompetente bilmekanikere har dessuten lang erfaring med en rekke ulike bilmerker og med kontinuerlig sertifisering og etterutdanning kan du være trygg på vi får jobben kvalitetsmessig og nøyaktig utført.</Text>
+                        <Text fontSize='18px' color='#4B4B4B' my={3}>Hos Fixbil får hver enkelt kunde personlig oppfølging, og vi går alltid nøye gjennom informasjon om pris og reparasjon før arbeidet utføres. Fixbil{`'`}s kompetente bilmekanikere har dessuten lang erfaring med en rekke ulike bilmerker og med kontinuerlig sertifisering og etterutdanning kan du være trygg på vi får jobben kvalitetsmessig og nøyaktig utført.</Text>
                         <BlogOrangeTitle>HOS OSS PÅ FIXBIL FÅR DU SAMME SERVICE, REPARASJONER OG GARANTI SOM PÅ ET MERKEVERKSTED. HAR DU NYBILGARANTI SÅ BLIR DEN IVARETATT HOS OSS.
                         </BlogOrangeTitle>
                         <BlogOrangeTitle color='#4B4B4B'>Verksted og Service</BlogOrangeTitle>

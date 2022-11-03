@@ -88,6 +88,7 @@ const handleBestillFormMail = async (transporter, body) => {
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
         to: ["post@netmark.no", workshopEmail],
+        replyTo: email,
         subject: `Bestillingsskjema ${licensePlate} ${fullName}`,
         html: `<table border="0"
         cellpadding="0"
@@ -324,6 +325,7 @@ const handlePristilbudFormMail = async (transporter, body) => {
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
         to: ["post@netmark.no", workshopEmail],
+        replyTo: email,
         subject: `Pristilbud - ${fullName}`,
         text: `
 Name: ${fullName}
@@ -382,6 +384,45 @@ ${message}
         </table>
 `,
     });
+    await transporter.sendMail({
+        from: "Fixbil Web <no-reply@fixbil.no>",
+        to: email,
+        subject: `Fixbil.no - Takk for at du ønsker et pristilbud fra oss`,
+        html: `
+        <table style="width:100%;">
+            <tr>
+                <td>
+                    Hei,
+                </td>
+            </tr>
+            <tr>
+                <td style="padding-top:16px;">Takk for at du ønsker et pristilbud fra oss<br>
+                Vi skal nå se på din henvendelse og kontakter deg så snart som mulig.</td>
+            </tr>
+            <tr>
+                <td style="padding-top:32px;">Med vennlig hilsen,</td>
+            </tr>
+            <tr>
+                <td>Team Fixbil</td>
+            </tr>
+            <tr>
+                <td>
+                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <td>
+                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
+                        </td>
+                        <td><a href="">Følg oss på facebook</a></td>
+                    </table>
+                </td>
+            </tr>
+        </table>
+`,
+    });
 };
 
 // function for sending out emails from contact page
@@ -390,6 +431,7 @@ const handleContactFormMail = async (transporter, body) => {
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
         to: process.env.TO_EMAIL,
+        replyTo: email,
         subject: `${fullName}`,
         text: `
 Name: ${fullName}
@@ -413,6 +455,45 @@ ${message}
             <tr>
                 <td style="padding-top:16px;">Takk for din bestilling.<br>
                     Vi kontakter deg ganske snart for å bekrefte bestillingen din.</td>
+            </tr>
+            <tr>
+                <td style="padding-top:32px;">Med vennlig hilsen,</td>
+            </tr>
+            <tr>
+                <td>Team Fixbil</td>
+            </tr>
+            <tr>
+                <td>
+                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <td>
+                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
+                        </td>
+                        <td><a href="">Følg oss på facebook</a></td>
+                    </table>
+                </td>
+            </tr>
+        </table>
+`,
+    });
+    await transporter.sendMail({
+        from: "Fixbil Web <no-reply@fixbil.no>",
+        to: email,
+        subject: `Fixbil.no - Takk for din bestilling`,
+        html: `
+        <table style="width:100%;">
+            <tr>
+                <td>
+                    Hei,
+                </td>
+            </tr>
+            <tr>
+                <td style="padding-top:16px;">Takk for at du kontakter oss.<br>
+                En av våre kolleger vil kontakte deg så snart som mulig.</td>
             </tr>
             <tr>
                 <td style="padding-top:32px;">Med vennlig hilsen,</td>
@@ -474,6 +555,7 @@ const handleHeroFormMail = async (transporter, body) => {
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
         to: ["post@netmark.no", workshopEmail],
+        replyTo: email,
         subject: `HERO Bestillingsskjema ${licensePlate}`,
         html: `<table border="0"
         cellpadding="0"
