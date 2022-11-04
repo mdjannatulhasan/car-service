@@ -348,45 +348,6 @@ ${message}
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
         to: email,
-        subject: `Fixbil.no - Takk for din bestilling`,
-        html: `
-        <table style="width:100%;">
-            <tr>
-                <td>
-                    Hei ${fullName},
-                </td>
-            </tr>
-            <tr>
-                <td style="padding-top:16px;">Takk for din bestilling.<br>
-                    Vi kontakter deg ganske snart for å bekrefte bestillingen din.</td>
-            </tr>
-            <tr>
-                <td style="padding-top:32px;">Med vennlig hilsen,</td>
-            </tr>
-            <tr>
-                <td>Team Fixbil</td>
-            </tr>
-            <tr>
-                <td>
-                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <table>
-                        <td>
-                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
-                        </td>
-                        <td><a href="">Følg oss på facebook</a></td>
-                    </table>
-                </td>
-            </tr>
-        </table>
-`,
-    });
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: email,
         subject: `Fixbil.no - Takk for at du ønsker et pristilbud fra oss`,
         html: `
         <table style="width:100%;">
@@ -427,12 +388,39 @@ ${message}
 
 // function for sending out emails from contact page
 const handleContactFormMail = async (transporter, body) => {
-    const { fullName, email, telefon, message } = body;
+    const { fullName, email, telefon, message, workshop } = body;
+    let workshopEmail = "";
+    if (workshop == "fixbil-arna") {
+        workshopEmail = "arna@fixbil.no";
+    } else if (workshop == "fixbil-damsgaard-karosseri") {
+        workshopEmail = "damsgaardkarosseri@fixbil.no";
+    } else if (workshop == "fixbil-fana-bilverksted") {
+        workshopEmail = "fana@fixbil.no";
+    } else if (workshop == "fana-dekksenter") {
+        workshopEmail = "fanadekk@fixbil.no";
+    } else if (workshop == "fixbil-knarvik") {
+        workshopEmail = "knarvik@fixbil.no";
+    } else if (workshop == "fixbil-landas") {
+        workshopEmail = "landaas@fixbil.no";
+    } else if (workshop == "fixbil-mollendalsveien") {
+        workshopEmail = "hartveit@fixbil.no";
+    } else if (workshop == "fixbil-nesttun") {
+        workshopEmail = "nesttun@fixbil.no";
+    } else if (workshop == "fixbil-olsvik") {
+        workshopEmail = "olsvik@fixbil.no";
+    } else if (workshop == "fixbil-sotra") {
+        workshopEmail = "sotra@fixbil.no";
+    } else if (workshop == "fana-dekksenter") {
+        workshopEmail = "fanadekk@fixbil.no";
+    } else if (workshop == "fixbil-asane") {
+        workshopEmail = "asane@fixbil.no";
+    }
+
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",
-        to: process.env.TO_EMAIL,
+        to: ["post@netmark.no", workshopEmail],
         replyTo: email,
-        subject: `${fullName}`,
+        subject: `Kontakt -${fullName}`,
         text: `
 Name: ${fullName}
 Email: ${email}
@@ -440,45 +428,6 @@ Phone: ${telefon}
 Message:
 ${message}
     `,
-    });
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: email,
-        subject: `Fixbil.no - Takk for din bestilling`,
-        html: `
-        <table style="width:100%;">
-            <tr>
-                <td>
-                    Hei ${fullName},
-                </td>
-            </tr>
-            <tr>
-                <td style="padding-top:16px;">Takk for din bestilling.<br>
-                    Vi kontakter deg ganske snart for å bekrefte bestillingen din.</td>
-            </tr>
-            <tr>
-                <td style="padding-top:32px;">Med vennlig hilsen,</td>
-            </tr>
-            <tr>
-                <td>Team Fixbil</td>
-            </tr>
-            <tr>
-                <td>
-                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <table>
-                        <td>
-                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
-                        </td>
-                        <td><a href="">Følg oss på facebook</a></td>
-                    </table>
-                </td>
-            </tr>
-        </table>
-`,
     });
     await transporter.sendMail({
         from: "Fixbil Web <no-reply@fixbil.no>",

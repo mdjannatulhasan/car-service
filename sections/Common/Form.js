@@ -223,28 +223,47 @@ export const Form = ({
                 )}
             </Grid>
             {!button?.colSpanBase && (
-                <Button
-                    boxShadow={'0px 10px 12px -3px rgb(0 0 0 / 10%), 0px 4px 6px -2px rgb(0 0 0 / 5%)'}
-                    type="submit"
-                    mt={8}
-                    w={button.width || 'full'}
-                    bg={button?.bg || "brand.btn"}
-                    color="white"
-                    borderRadius={4}
-                    size="lg"
-                    onClick={formik.handleSubmit}
-                    _hover={{ bg: "transparent", color: "brand.btn" }}
-                    border="1px solid"
-                    borderColor="brand.btn">
-                    <HStack>
-                        {isLoading && <Spinner size="sm" />}
-                        {isLoading ? (
-                            <span>{button.loadingText}</span>
-                        ) : (
-                            <span>{button.text}</span>
-                        )}
-                    </HStack>
-                </Button>
+                <Box textAlign="center">
+                    {!isLoading ?
+                        <Button
+                            boxShadow={'0px 10px 12px -3px rgb(0 0 0 / 10%), 0px 4px 6px -2px rgb(0 0 0 / 5%)'}
+                            type="submit"
+                            mt={8}
+                            w={button.width || 'full'}
+                            bg={button?.bg || "brand.btn"}
+                            color="white"
+                            borderRadius={4}
+                            size="lg"
+                            onClick={formik.handleSubmit}
+                            _hover={{ bg: "transparent", color: "brand.btn" }}
+                            border="1px solid"
+                            borderColor="brand.btn"
+                        >
+                            <HStack>
+                                <span>Send</span>
+                            </HStack>
+                        </Button>
+                        :
+                        <Button
+                            boxShadow={'0px 10px 12px -3px rgb(0 0 0 / 10%), 0px 4px 6px -2px rgb(0 0 0 / 5%)'}
+
+                            mt={8}
+                            w={button.width || 'full'}
+                            bg={button?.bg || "brand.btn"}
+                            color="white"
+                            borderRadius={4}
+                            size="lg"
+                            _hover={{ bg: "transparent", color: "brand.btn" }}
+                            border="1px solid"
+                            borderColor="brand.btn"
+                        >
+                            <HStack>
+                                <Spinner size="sm" />
+                                <span>Sending...</span>
+                            </HStack>
+                        </Button>
+                    }
+                </Box>
             )}
         </form >
     );

@@ -51,8 +51,9 @@ const index = ({ services, workshops }) => {
                         <BlogOrangeTitle>HOS OSS PÅ FIXBIL FÅR DU SAMME SERVICE, REPARASJONER OG GARANTI SOM PÅ ET MERKEVERKSTED. HAR DU NYBILGARANTI SÅ BLIR DEN IVARETATT HOS OSS.
                         </BlogOrangeTitle>
                         <BlogOrangeTitle color='#4B4B4B'>Verksted og Service</BlogOrangeTitle>
-                        <Text fontSize='18px' color='#4B4B4B' my={3}>Fixbil er et bilverkstedkjede som dekker hele spekteret av service og reparasjoner på alle bilmerker. Vårt arbeid utføres av spesialiserte mekanikere og vi garanterer både arbeid og bildeler til konkurransedyktige priser. Dessuten har vi spesialkompetansen og du kan være sikker på at det blir brukt utstyr av topp kvalitet når vi skal reparere bilen din. <br />
-                            Du kan stole på at vi finner feilen og reparerer den til avtalt tid og pris!</Text>
+                        <Text fontSize='18px' color='#4B4B4B' my={3}>
+                            Fixbil er en bilverkstedkjede som dekker hele spekteret av service og reparasjoner på alle bilmerker. Vårt arbeid utføres av spesialiserte mekanikere og vi garanterer både arbeid og bildeler til konkurransedyktige priser. Dessuten har vi spesialkompetansen og du kan være sikker på at det blir brukt utstyr av topp kvalitet når vi skal reparere bilen din. Du kan stole på at vi finner feilen og reparerer den til avtalt tid og pris!
+                        </Text>
 
                         <BlogOrangeTitle color='#4B4B4B'>EU-Kontroll</BlogOrangeTitle>
                         <Text fontSize='18px' color='#4B4B4B' my={3}>Ved EU-kontroll gir våre sertifiserte mekanikere en nøyaktig og objektiv vurdering om bilens tilstand. Når du bestiller avtale på forhånd bruker vi ca. 60 minutter på å utføre kontrollen, og du kan alltid stole på at vi får jobben gjort til oppsatt tidspunkt. Dersom du ønsker dette kan vi også gi et uforpliktende tilbud på utbedring av eventuelle feil eller mangler som oppdages. <br />

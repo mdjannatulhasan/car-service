@@ -312,23 +312,41 @@ export const HeroFormMultistep = ({
                 </Flex>
                 {step == 2 && (
                     <Box textAlign="center">
-                        <Button
-                            type="submit"
-                            textAlign="center"
-                            bg={"brand.btn"}
-                            color="white"
-                            borderRadius={8}
-                            size="lg"
-                            onClick={formik.handleSubmit}
-                            _hover={{ bg: "transparent", color: "brand.btn" }}
-                            border="1px solid"
-                            borderColor="brand.btn"
-                        >
-                            <HStack>
-                                {isLoading && <Spinner size="sm" />}
-                                {isLoading ? <span>Submitting</span> : <span>Send</span>}
-                            </HStack>
-                        </Button>
+                        {!isLoading ?
+                            <Button
+                                type="submit"
+                                textAlign="center"
+                                bg={"brand.btn"}
+                                color="white"
+                                borderRadius={8}
+                                size="lg"
+                                onClick={formik.handleSubmit}
+                                _hover={{ bg: "transparent", color: "brand.btn" }}
+                                border="1px solid"
+                                borderColor="brand.btn"
+                            >
+                                <HStack>
+                                    <span>Send</span>
+                                </HStack>
+                            </Button>
+                            :
+                            <Button
+                                textAlign="center"
+                                bg={"brand.btn"}
+                                color="white"
+                                borderRadius={8}
+                                size="lg"
+                                opacity={.7}
+                                _hover={{ bg: "transparent", color: "brand.btn" }}
+                                border="1px solid"
+                                borderColor="brand.btn"
+                            >
+                                <HStack>
+                                    <Spinner size="sm" />
+                                    <span>Sending...</span>
+                                </HStack>
+                            </Button>
+                        }
                     </Box>
                 )}
             </Flex>
