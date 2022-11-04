@@ -9,7 +9,7 @@ import { getServices } from '../../hooks/useServices';
 import { getWorkshops } from '../../hooks/useWorkshops';
 import FrontendFooter from '../../sections/Common/FrontendFooter';
 import FrontendHeader from '../../sections/Common/FrontendHeader';
-import { KontaktForm } from '../../sections/Common/kontaktForm';
+import { KontaktForm } from '../../sections/Common/KontaktForm';
 import InfoSec from '../../sections/verksteder/InfoSec';
 import herobg from './.././../images/hero.png'
 
