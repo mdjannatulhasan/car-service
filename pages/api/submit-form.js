@@ -2,95 +2,85 @@ import nc from "next-connect";
 import nodemailer from "nodemailer";
 
 const handler = nc({
-    onError: (err, req, res) => {
-        console.error(err.stack);
-        res.status(500).end({ status: "error" });
-    },
-    onNoMatch: (req, res) => {
-        res.status(404).end("Method not allowed!");
-    },
+	onError: (err, req, res) => {
+		console.error(err.stack);
+		res.status(500).end({ status: "error" });
+	},
+	onNoMatch: (req, res) => {
+		res.status(404).end("Method not allowed!");
+	},
 }).post(async (req, res) => {
-    // extract the type of mail
-    const { type } = req.query;
+	// extract the type of mail
+	const { type } = req.query;
 
-    // create a transporter with the credentials
-    const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: process.env.SMTP_PORT,
-        auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASS,
-        },
-    });
+	// create a transporter with the credentials
+	const transporter = nodemailer.createTransport({
+		host: process.env.SMTP_HOST,
+		port: process.env.SMTP_PORT,
+		auth: {
+			user: process.env.SMTP_USER,
+			pass: process.env.SMTP_PASS,
+		},
+	});
 
-    switch (type) {
-        case "bestill":
-            await handleBestillFormMail(transporter, req.body);
-            break;
-        case "contact":
-            await handleContactFormMail(transporter, req.body);
-            break;
-        case "heroBestill":
-            await handleHeroFormMail(transporter, req.body);
-            break;
-        case "pristilbud":
-            await handlePristilbudFormMail(transporter, req.body);
-            break;
-    }
+	switch (type) {
+		case "bestill":
+			await handleBestillFormMail(transporter, req.body);
+			break;
+		case "contact":
+			await handleContactFormMail(transporter, req.body);
+			break;
+		case "heroBestill":
+			await handleHeroFormMail(transporter, req.body);
+			break;
+		case "pristilbud":
+			await handlePristilbudFormMail(transporter, req.body);
+			break;
+	}
 
-    return res.send({
-        status: "success",
-    });
+	return res.send({
+		status: "success",
+	});
 });
 
 // function for sending out emails from bestill page
 const handleBestillFormMail = async (transporter, body) => {
-    const {
-        services,
-        message,
-        licensePlate,
-        fullName,
-        workshop,
-        email,
-        telefon,
-        date,
-        noen,
-    } = body;
-    let workshopEmail = "";
-    if (workshop == "fixbil-arna") {
-        workshopEmail = "arna@fixbil.no";
-    } else if (workshop == "fixbil-damsgaard-karosseri") {
-        workshopEmail = "damsgaardkarosseri@fixbil.no";
-    } else if (workshop == "fixbil-fana-bilverksted") {
-        workshopEmail = "fana@fixbil.no";
-    } else if (workshop == "fana-dekksenter") {
-        workshopEmail = "fanadekk@fixbil.no";
-    } else if (workshop == "fixbil-knarvik") {
-        workshopEmail = "knarvik@fixbil.no";
-    } else if (workshop == "fixbil-landas") {
-        workshopEmail = "landaas@fixbil.no";
-    } else if (workshop == "fixbil-mollendalsveien") {
-        workshopEmail = "hartveit@fixbil.no";
-    } else if (workshop == "fixbil-nesttun") {
-        workshopEmail = "nesttun@fixbil.no";
-    } else if (workshop == "fixbil-olsvik") {
-        workshopEmail = "olsvik@fixbil.no";
-    } else if (workshop == "fixbil-sotra") {
-        workshopEmail = "sotra@fixbil.no";
-    } else if (workshop == "fana-dekksenter") {
-        workshopEmail = "fanadekk@fixbil.no";
-    } else if (workshop == "fixbil-asane") {
-        workshopEmail = "asane@fixbil.no";
-    }
-    const servicesLi1 = services.map((service) => `<li>${service}</li>`);
-    const servicesLi = servicesLi1.join("");
+	const { services, message, licensePlate, fullName, workshop, email, telefon, date, noen } = body;
+	let workshopEmail = "";
+	if (workshop == "fixbil-arna") {
+		workshopEmail = "arna@fixbil.no";
+	} else if (workshop == "fixbil-damsgaard-karosseri") {
+		workshopEmail = "damsgaardkarosseri@fixbil.no";
+	} else if (workshop == "fixbil-fana-bilverksted") {
+		workshopEmail = "fana@fixbil.no";
+	} else if (workshop == "fana-dekksenter") {
+		workshopEmail = "fanadekk@fixbil.no";
+	} else if (workshop == "fixbil-knarvik") {
+		workshopEmail = "knarvik@fixbil.no";
+	} else if (workshop == "fixbil-landas") {
+		workshopEmail = "landaas@fixbil.no";
+	} else if (workshop == "fixbil-mollendalsveien") {
+		workshopEmail = "hartveit@fixbil.no";
+	} else if (workshop == "fixbil-nesttun") {
+		workshopEmail = "nesttun@fixbil.no";
+	} else if (workshop == "fixbil-olsvik") {
+		workshopEmail = "olsvik@fixbil.no";
+	} else if (workshop == "fixbil-sotra") {
+		workshopEmail = "sotra@fixbil.no";
+	} else if (workshop == "fana-dekksenter") {
+		workshopEmail = "fanadekk@fixbil.no";
+	} else if (workshop == "fixbil-asane") {
+		workshopEmail = "asane@fixbil.no";
+	}
+	const servicesLi1 = services.map((service) => `<li>${service}</li>`);
+	const servicesLi = servicesLi1.join("");
 
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: ["post@netmark.no", workshopEmail],
-        replyTo: email,
-        subject: `Bestillingsskjema ${licensePlate} ${fullName}`,
-        html: `<table border="0"
+	await transporter.sendMail({
+		from: "Fixbil Web <no-reply@fixbil.no>",
+		to: ["post@netmark.no", workshopEmail],
+		replyTo: email,
+		subject: `Bestillingsskjema ${licensePlate} ${fullName}`,
+		html: `<table border="0"
         cellpadding="0"
         cellspacing="0"
         height="100%"
@@ -239,12 +229,12 @@ const handleBestillFormMail = async (transporter, body) => {
             </tr>
         </tbody>
     </table>`,
-    });
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: email,
-        subject: `Fixbil.no - Takk for din bestilling`,
-        html: `
+	});
+	await transporter.sendMail({
+		from: "Fixbil Web <no-reply@fixbil.no>",
+		to: email,
+		subject: `Fixbil.no - Takk for din bestilling`,
+		html: `
         <table style="width:100%;">
             <tr>
                 <td>
@@ -263,14 +253,14 @@ const handleBestillFormMail = async (transporter, body) => {
             </tr>
             <tr>
                 <td>
-                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
+                    <a href='https://fixbil-v2.vercel.app'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
                 </td>
             </tr>
             <tr>
                 <td>
                     <table>
                         <td>
-                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
+                            <a href='https://fixbil-v2.vercel.app'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
                         </td>
                         <td><a href="">Følg oss på facebook</a></td>
                     </table>
@@ -278,56 +268,44 @@ const handleBestillFormMail = async (transporter, body) => {
             </tr>
         </table>
 `,
-    });
+	});
 };
 
 // function for sending out emails from bestill page
 const handlePristilbudFormMail = async (transporter, body) => {
-    const {
-        message,
-        licensePlate,
-        fullName,
-        workshop,
-        email,
-        distance,
-        telefon,
-        agreedRegCorrect,
-        agreedTOC,
-        fileUploaded,
-        imgbase64,
-    } = body;
-    let workshopEmail = "";
-    if (workshop == "fixbil-arna") {
-        workshopEmail = "arna@fixbil.no";
-    } else if (workshop == "fixbil-damsgaard-karosseri") {
-        workshopEmail = "damsgaardkarosseri@fixbil.no";
-    } else if (workshop == "fixbil-fana-bilverksted") {
-        workshopEmail = "fana@fixbil.no";
-    } else if (workshop == "fana-dekksenter") {
-        workshopEmail = "fanadekk@fixbil.no";
-    } else if (workshop == "fixbil-knarvik") {
-        workshopEmail = "knarvik@fixbil.no";
-    } else if (workshop == "fixbil-landas") {
-        workshopEmail = "landaas@fixbil.no";
-    } else if (workshop == "fixbil-mollendalsveien") {
-        workshopEmail = "hartveit@fixbil.no";
-    } else if (workshop == "fixbil-nesttun") {
-        workshopEmail = "nesttun@fixbil.no";
-    } else if (workshop == "fixbil-olsvik") {
-        workshopEmail = "olsvik@fixbil.no";
-    } else if (workshop == "fixbil-sotra") {
-        workshopEmail = "sotra@fixbil.no";
-    } else if (workshop == "fana-dekksenter") {
-        workshopEmail = "fanadekk@fixbil.no";
-    } else if (workshop == "fixbil-asane") {
-        workshopEmail = "asane@fixbil.no";
-    }
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: ["post@netmark.no", workshopEmail],
-        replyTo: email,
-        subject: `Pristilbud - ${fullName}`,
-        text: `
+	const { message, licensePlate, fullName, workshop, email, distance, telefon, agreedRegCorrect, agreedTOC, fileUploaded, imgbase64 } = body;
+	let workshopEmail = "";
+	if (workshop == "fixbil-arna") {
+		workshopEmail = "arna@fixbil.no";
+	} else if (workshop == "fixbil-damsgaard-karosseri") {
+		workshopEmail = "damsgaardkarosseri@fixbil.no";
+	} else if (workshop == "fixbil-fana-bilverksted") {
+		workshopEmail = "fana@fixbil.no";
+	} else if (workshop == "fana-dekksenter") {
+		workshopEmail = "fanadekk@fixbil.no";
+	} else if (workshop == "fixbil-knarvik") {
+		workshopEmail = "knarvik@fixbil.no";
+	} else if (workshop == "fixbil-landas") {
+		workshopEmail = "landaas@fixbil.no";
+	} else if (workshop == "fixbil-mollendalsveien") {
+		workshopEmail = "hartveit@fixbil.no";
+	} else if (workshop == "fixbil-nesttun") {
+		workshopEmail = "nesttun@fixbil.no";
+	} else if (workshop == "fixbil-olsvik") {
+		workshopEmail = "olsvik@fixbil.no";
+	} else if (workshop == "fixbil-sotra") {
+		workshopEmail = "sotra@fixbil.no";
+	} else if (workshop == "fana-dekksenter") {
+		workshopEmail = "fanadekk@fixbil.no";
+	} else if (workshop == "fixbil-asane") {
+		workshopEmail = "asane@fixbil.no";
+	}
+	await transporter.sendMail({
+		from: "Fixbil Web <no-reply@fixbil.no>",
+		to: ["post@netmark.no", workshopEmail],
+		replyTo: email,
+		subject: `Pristilbud - ${fullName}`,
+		text: `
 Name: ${fullName}
 Phone: ${telefon}
 Distance: ${distance}
@@ -339,17 +317,17 @@ Agreed with TOC: ${agreedTOC}
 Message:
 ${message}
 `,
-        attachments: [
-            {
-                path: imgbase64,
-            },
-        ],
-    });
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: email,
-        subject: `Fixbil.no - Takk for at du ønsker et pristilbud fra oss`,
-        html: `
+		attachments: [
+			{
+				path: imgbase64,
+			},
+		],
+	});
+	await transporter.sendMail({
+		from: "Fixbil Web <no-reply@fixbil.no>",
+		to: email,
+		subject: `Fixbil.no - Takk for at du ønsker et pristilbud fra oss`,
+		html: `
         <table style="width:100%;">
             <tr>
                 <td>
@@ -368,14 +346,14 @@ ${message}
             </tr>
             <tr>
                 <td>
-                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
+                    <a href='https://fixbil-v2.vercel.app'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
                 </td>
             </tr>
             <tr>
                 <td>
                     <table>
                         <td>
-                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
+                            <a href='https://fixbil-v2.vercel.app'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
                         </td>
                         <td><a href="">Følg oss på facebook</a></td>
                     </table>
@@ -383,57 +361,57 @@ ${message}
             </tr>
         </table>
 `,
-    });
+	});
 };
 
 // function for sending out emails from contact page
 const handleContactFormMail = async (transporter, body) => {
-    const { fullName, email, telefon, message, workshop } = body;
-    let workshopEmail = "";
-    if (workshop == "fixbil-arna") {
-        workshopEmail = "arna@fixbil.no";
-    } else if (workshop == "fixbil-damsgaard-karosseri") {
-        workshopEmail = "damsgaardkarosseri@fixbil.no";
-    } else if (workshop == "fixbil-fana-bilverksted") {
-        workshopEmail = "fana@fixbil.no";
-    } else if (workshop == "fana-dekksenter") {
-        workshopEmail = "fanadekk@fixbil.no";
-    } else if (workshop == "fixbil-knarvik") {
-        workshopEmail = "knarvik@fixbil.no";
-    } else if (workshop == "fixbil-landas") {
-        workshopEmail = "landaas@fixbil.no";
-    } else if (workshop == "fixbil-mollendalsveien") {
-        workshopEmail = "hartveit@fixbil.no";
-    } else if (workshop == "fixbil-nesttun") {
-        workshopEmail = "nesttun@fixbil.no";
-    } else if (workshop == "fixbil-olsvik") {
-        workshopEmail = "olsvik@fixbil.no";
-    } else if (workshop == "fixbil-sotra") {
-        workshopEmail = "sotra@fixbil.no";
-    } else if (workshop == "fana-dekksenter") {
-        workshopEmail = "fanadekk@fixbil.no";
-    } else if (workshop == "fixbil-asane") {
-        workshopEmail = "asane@fixbil.no";
-    }
+	const { fullName, email, telefon, message, workshop } = body;
+	let workshopEmail = "";
+	if (workshop == "fixbil-arna") {
+		workshopEmail = "arna@fixbil.no";
+	} else if (workshop == "fixbil-damsgaard-karosseri") {
+		workshopEmail = "damsgaardkarosseri@fixbil.no";
+	} else if (workshop == "fixbil-fana-bilverksted") {
+		workshopEmail = "fana@fixbil.no";
+	} else if (workshop == "fana-dekksenter") {
+		workshopEmail = "fanadekk@fixbil.no";
+	} else if (workshop == "fixbil-knarvik") {
+		workshopEmail = "knarvik@fixbil.no";
+	} else if (workshop == "fixbil-landas") {
+		workshopEmail = "landaas@fixbil.no";
+	} else if (workshop == "fixbil-mollendalsveien") {
+		workshopEmail = "hartveit@fixbil.no";
+	} else if (workshop == "fixbil-nesttun") {
+		workshopEmail = "nesttun@fixbil.no";
+	} else if (workshop == "fixbil-olsvik") {
+		workshopEmail = "olsvik@fixbil.no";
+	} else if (workshop == "fixbil-sotra") {
+		workshopEmail = "sotra@fixbil.no";
+	} else if (workshop == "fana-dekksenter") {
+		workshopEmail = "fanadekk@fixbil.no";
+	} else if (workshop == "fixbil-asane") {
+		workshopEmail = "asane@fixbil.no";
+	}
 
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: ["post@netmark.no", workshopEmail],
-        replyTo: email,
-        subject: `Kontakt -${fullName}`,
-        text: `
+	await transporter.sendMail({
+		from: "Fixbil Web <no-reply@fixbil.no>",
+		to: ["post@netmark.no", workshopEmail],
+		replyTo: email,
+		subject: `Kontakt -${fullName}`,
+		text: `
 Name: ${fullName}
 Email: ${email}
 Phone: ${telefon}
 Message:
 ${message}
     `,
-    });
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: email,
-        subject: `Fixbil.no - Takk for din bestilling`,
-        html: `
+	});
+	await transporter.sendMail({
+		from: "Fixbil Web <no-reply@fixbil.no>",
+		to: email,
+		subject: `Fixbil.no - Takk for din bestilling`,
+		html: `
         <table style="width:100%;">
             <tr>
                 <td>
@@ -452,14 +430,14 @@ ${message}
             </tr>
             <tr>
                 <td>
-                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
+                    <a href='https://fixbil-v2.vercel.app'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
                 </td>
             </tr>
             <tr>
                 <td>
                     <table>
                         <td>
-                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
+                            <a href='https://fixbil-v2.vercel.app'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
                         </td>
                         <td><a href="">Følg oss på facebook</a></td>
                     </table>
@@ -467,46 +445,46 @@ ${message}
             </tr>
         </table>
 `,
-    });
+	});
 };
 
 // function for sending out emails from contact page
 const handleHeroFormMail = async (transporter, body) => {
-    const { date, licensePlate, telefon, email, services, message, workshop } = body;
-    const servicesLi1 = services.map(service => `<li>${service}</li>`)
-    const servicesLi = servicesLi1.join('')
-    let workshopEmail = ''
-    if (workshop == 'fixbil-arna') {
-        workshopEmail = 'arna@fixbil.no'
-    } else if (workshop == 'fixbil-damsgaard-karosseri') {
-        workshopEmail = 'damsgaardkarosseri@fixbil.no'
-    } else if (workshop == 'fixbil-fana-bilverksted') {
-        workshopEmail = 'fana@fixbil.no'
-    } else if (workshop == 'fana-dekksenter') {
-        workshopEmail = 'fanadekk@fixbil.no'
-    } else if (workshop == 'fixbil-knarvik') {
-        workshopEmail = 'knarvik@fixbil.no'
-    } else if (workshop == 'fixbil-landas') {
-        workshopEmail = 'landaas@fixbil.no'
-    } else if (workshop == 'fixbil-mollendalsveien') {
-        workshopEmail = 'hartveit@fixbil.no'
-    } else if (workshop == 'fixbil-nesttun') {
-        workshopEmail = 'nesttun@fixbil.no'
-    } else if (workshop == 'fixbil-olsvik') {
-        workshopEmail = 'olsvik@fixbil.no'
-    } else if (workshop == 'fixbil-sotra') {
-        workshopEmail = 'sotra@fixbil.no'
-    } else if (workshop == 'fana-dekksenter') {
-        workshopEmail = 'fanadekk@fixbil.no'
-    } else if (workshop == 'fixbil-asane') {
-        workshopEmail = 'asane@fixbil.no'
-    }
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: ["post@netmark.no", workshopEmail],
-        replyTo: email,
-        subject: `HERO Bestillingsskjema ${licensePlate}`,
-        html: `<table border="0"
+	const { date, licensePlate, telefon, email, services, message, workshop } = body;
+	const servicesLi1 = services.map((service) => `<li>${service}</li>`);
+	const servicesLi = servicesLi1.join("");
+	let workshopEmail = "";
+	if (workshop == "fixbil-arna") {
+		workshopEmail = "arna@fixbil.no";
+	} else if (workshop == "fixbil-damsgaard-karosseri") {
+		workshopEmail = "damsgaardkarosseri@fixbil.no";
+	} else if (workshop == "fixbil-fana-bilverksted") {
+		workshopEmail = "fana@fixbil.no";
+	} else if (workshop == "fana-dekksenter") {
+		workshopEmail = "fanadekk@fixbil.no";
+	} else if (workshop == "fixbil-knarvik") {
+		workshopEmail = "knarvik@fixbil.no";
+	} else if (workshop == "fixbil-landas") {
+		workshopEmail = "landaas@fixbil.no";
+	} else if (workshop == "fixbil-mollendalsveien") {
+		workshopEmail = "hartveit@fixbil.no";
+	} else if (workshop == "fixbil-nesttun") {
+		workshopEmail = "nesttun@fixbil.no";
+	} else if (workshop == "fixbil-olsvik") {
+		workshopEmail = "olsvik@fixbil.no";
+	} else if (workshop == "fixbil-sotra") {
+		workshopEmail = "sotra@fixbil.no";
+	} else if (workshop == "fana-dekksenter") {
+		workshopEmail = "fanadekk@fixbil.no";
+	} else if (workshop == "fixbil-asane") {
+		workshopEmail = "asane@fixbil.no";
+	}
+	await transporter.sendMail({
+		from: "Fixbil Web <no-reply@fixbil.no>",
+		to: ["post@netmark.no", workshopEmail],
+		replyTo: email,
+		subject: `HERO Bestillingsskjema ${licensePlate}`,
+		html: `<table border="0"
         cellpadding="0"
         cellspacing="0"
         height="100%"
@@ -643,12 +621,12 @@ const handleHeroFormMail = async (transporter, body) => {
             </tr>
         </tbody>
     </table>`,
-    });
-    await transporter.sendMail({
-        from: "Fixbil Web <no-reply@fixbil.no>",
-        to: email,
-        subject: `Fixbil.no - Takk for din bestilling`,
-        html: `
+	});
+	await transporter.sendMail({
+		from: "Fixbil Web <no-reply@fixbil.no>",
+		to: email,
+		subject: `Fixbil.no - Takk for din bestilling`,
+		html: `
         <table style="width:100%;">
             <tr>
                 <td>
@@ -667,14 +645,14 @@ const handleHeroFormMail = async (transporter, body) => {
             </tr>
             <tr>
                 <td>
-                    <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
+                    <a href='https://fixbil-v2.vercel.app'><img src="https://fixbil-v2.vercel.app/_next/static/media/Logo_Fixbil.7c2697d8.png" alt="" width="80px"></a>
                 </td>
             </tr>
             <tr>
                 <td>
                     <table>
                         <td>
-                            <a href='https://fixbil.no'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
+                            <a href='https://fixbil-v2.vercel.app'><img src="https://fixbil-v2.vercel.app/_next/static/media/fb.1eae54bf.png" alt="" width="20px"></a>
                         </td>
                         <td><a href="">Følg oss på facebook</a></td>
                     </table>
@@ -682,7 +660,7 @@ const handleHeroFormMail = async (transporter, body) => {
             </tr>
         </table>
 `,
-    });
+	});
 };
 
 export default handler;
